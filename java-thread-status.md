@@ -7,3 +7,6 @@ java线程状态分为六种，分别是NEW,RUNNABLE,BLOCKED,WAITING,TIME_WAITIN
 运行状态，源码的总结为Thread state for a runnable thread，即现在线程进入了可运行状态，但是值得注意的是，操作系统中线程的就绪状态和运行中状态，在java线程中均对应为RUNNABLE状态，也就是说，一个处于RUNNABLE状态的线程，它可能并未被操作系统真正在执行中，他可能由于时间片用完处于就绪状态。
 ### BLOCKED
 阻塞状态，
+
+## java线程各种切换状态图
+![](image/threadstatus1.png)
