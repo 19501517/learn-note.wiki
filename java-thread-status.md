@@ -1,5 +1,5 @@
 # java线程状态（非操作系统线程状态）
-java线程状态分为六种，分别是NEW,RUNNABLE,BLOCKED,WAITING,TIME_WAITING和TERMINATED，六种状态可以从```java Thread$State```类看到具体的描述信息，个人理解的各种状态解释如下：
+java线程状态分为六种，分别是NEW,RUNNABLE,BLOCKED,WAITING,TIME_WAITING和TERMINATED，六种状态可以从```Thread$State```类看到具体的描述信息，个人理解的各种状态解释如下：
 
 ### NEW
 新建状态，源码中解释为Thread state for a thread which has not yet started，意思就是线程还没有进入运行的状态，也就是可以理解为，代码中刚把线程new好还没有调用run方法的时候的状态，但是此状态非操作系统线程状态的就绪状态。
