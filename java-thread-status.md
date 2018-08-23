@@ -15,4 +15,4 @@ java线程状态分为六种，分别是NEW,RUNNABLE,BLOCKED,WAITING,TIME_WAITIN
 终止状态，线程运行完毕。
 
 ## java线程状态切换状态图
-![](image/threadstatus1.png)
+![](image/java_thread_status/threadstatus1.png)
