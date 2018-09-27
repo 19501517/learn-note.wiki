@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<!-- saved from url=(0016)http://localhost -->
+<html>
+  <head>
+    <meta charset="utf-8"/>
+    <meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+    <title>线程</title>
+    <style>
+        body{
+            margin: 0;
+        }
+        #content-info{
+            width: auto;
+            margin: 0 auto;
+            text-align: center;
+        }
+        #author-info{
+            white-space: nowrap;
+            text-overflow: ellipsis;
+            overflow: hidden;
+        }
+        #title{
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            overflow: hidden;
+            padding-top: 10px;
+            margin-bottom: 2px;
+            font-size: 34px;
+            color: #505050;
+        }
+        .text{
+            white-space:nowrap;
+            text-overflow: ellipsis;
+            display: inline-block;
+            margin-right: 20px;
+            margin-bottom: 2px;
+            font-size: 20px;
+            color: #8c8c8c;
+        }
+        #navBar{
+            width: auto;
+            height: auto;
+            position: fixed;
+            right:0;
+            bottom: 0;
+            background-color: #f0f3f4;
+            overflow-y: auto;
+            text-align: center;
+        }
+        #svg-container{
+            width: 100%;
+            overflow-x: scroll;
+            min-width: 0px;
+            margin: 0 10px;
+        }
+        #nav-thumbs{
+            overflow-y: scroll;
+            padding: 0 5px;
+        }
+        .nav-thumb{
+            position: relative;
+            margin: 10px auto;
+        }
+        .nav-thumb >p{
+            text-align: center;
+            font-size: 12px;
+            margin: 4px 0 0 0;
+        }
+        .nav-thumb >div{
+            position: relative;
+            display: inline-block;
+            border: 1px solid #c6cfd5;
+        }
+        .nav-thumb img{
+            display: block;
+        }
+        #main-content{
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: #d0cfd8;
+            display: flex;
+            height: auto;
+            flex-flow: row wrap;
+            text-align:center;
+        }
+        #svg-container >svg{
+            display: block;
+            margin:10px auto;
+            margin-bottom: 0;
+        }
+        #copyright{
+            bottom: 0;
+            left: 50%;
+            margin: 5px auto;
+            font-size: 16px;
+            color: #515151;
+        }
+        #copyright >a{
+            text-decoration: none;
+            color: #77C;
+        }
+        .number{
+            position: absolute;
+            top:0;
+            left:0;
+            border-top:22px solid #08a1ef;
+            border-right: 22px solid transparent;
+        }
+        .pagenum{
+            font-size: 12px;
+            color: #fff;
+            position: absolute;
+            top: -23px;
+            left: 2px;
+        }
+            #navBar::-webkit-scrollbar{
+            width: 8px;
+            background-color: #f5f5f5;
+        }
+            #navBar::-webkit-scrollbar-track{
+            -webkit-box-shadow: inset 0 0 4px rgba(0,0,0,.3);
+            border-radius: 8px;
+            background-color: #fff;
+        }
+            #navBar::-webkit-scrollbar-thumb{
+            border-radius: 8px;
+            -webkit-box-shadow: inset 0 0 4px rgba(0,0,0,.3);
+            background-color: #6b6b70;
+        }
+        #navBar::-webkit-scrollbar-thumb:hover{
+            background-color: #4a4a4f;
+        }
+</style>
+  </head>
+  <body>
+    <div id="main-area">
+      <div id="content-info">
+        <div id="content-info">
+          <div id="title">线程</div>
+        </div>
+        <div id="author-info">
+          <div class="text" id="author-name">Administrator</div>
+          <div class="text" id="share-time">2018-08-23</div>
+        </div>
+      </div>
+      <div id="main-content">
+        <div id="svg-container"><svg xmlns:ev="http://www.w3.org/2001/xml-events" height="1417" xmlns="http://www.w3.org/2000/svg" ed:hSpacing="30" ed:name="Page-1" viewBox="0 0 1984 1418" xmlns:ed="http://www.edrawsoft.cn/xml/2017/SVGExtensions/" ed:vSpacing="30" id="page1" xmlns:xlink="http://www.w3.org/1999/xlink" width="1984" preserveAspectRadio="xMinYMin meet">
+    <style type="text/css"><![CDATA[
+g[ed\:togtopicid],g[ed\:hyperlink],g[ed\:comment],g[ed\:note] {cursor:pointer;}
+g[id] {-moz-user-select: none;-ms-user-select: none;user-select: none;}
+svg text::selection,svg tspan::selection{background-color: #4285f4;color: #ffffff;fill: #ffffff;}
+.st11 {fill:#303030;font-family:微软雅黑;font-size:10pt}
+.st10 {fill:#303030;font-family:微软雅黑;font-size:12pt}
+.st12 {fill:#303030;font-family:微软雅黑;font-size:14pt}
+]]></style>
+    <defs>
+        <linearGradient y1="0%" x2="0%" x1="0%" y2="100%" id="lg2">
+            <stop offset="0" stop-color="#ffffff"/>
+            <stop offset="0.25" stop-color="#f0f5f0"/>
+            <stop offset="0.75" stop-color="#e1ebe1"/>
+            <stop offset="1" stop-color="#c8d7c8"/>
+        </linearGradient>
+    </defs>
+    <rect height="1418" y="0" x="0" width="1984" fill="#ffffff"/>
+    <g transform="translate(1144,254.2)" ed:width="75" ed:parentid="101" ed:height="43" ed:layout="rightmap" id="302">
+        <path stroke-linejoin="round" stroke="#4486b1" d="M4,0L71,0C73.2,0,75,1.8,75,4L75,39C75,41.2,73.2,43,71,43L4,43C1.8,43,0,41.2,0,39L0,4C0,1.8,1.8,0,4,0z" fill="#f5f9fe"/>
+        <path transform="translate(-54.25,238.05)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="371" d="M-27.3,184.1C1.4,83.4,-36,-216.6,54.3,-216.6" fill="none"/>
+        <text class="st10">
+            <tspan textLength="32" lengthAdjust="spacing" y="27.5" x="22" style="white-space:pre">问题</tspan>
+        </text>
+    </g>
+    <g transform="translate(1248,230.25)" ed:width="151" ed:parentid="302" ed:height="24.5" ed:layout="rightmap" id="303">
+        <path transform="translate(-14.5,34.98)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="242" d="M-14.5,10.5C-0.5,10.5,0.1,-10.5,14.5,-10.5" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L151,24.5" fill="none"/>
+        <text class="st11">
+            <tspan textLength="143" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">了解如何新建一个线程？</tspan>
+        </text>
+    </g>
+    <g transform="translate(1248,263.45)" ed:width="151" ed:parentid="302" ed:height="24.5" ed:layout="rightmap" id="304">
+        <path transform="translate(-14.5,18.38)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="243" d="M-14.5,-6.1C-1.5,-6.1,2.4,6.1,14.5,6.1" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L151,24.5" fill="none"/>
+        <text class="st11">
+            <tspan textLength="143" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">线程状态是怎样转换的？</tspan>
+        </text>
+    </g>
+    <g transform="translate(1248,296.65)" ed:width="190" ed:parentid="302" ed:height="24.5" ed:layout="rightmap" id="305">
+        <path transform="translate(-14.5,1.77)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="244" d="M-14.5,-22.7C2.1,-22.7,-5.9,22.7,14.5,22.7" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L190,24.5" fill="none"/>
+        <text class="st11">
+            <tspan textLength="182" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">关于线程状态的操作是怎样的？</tspan>
+        </text>
+    </g>
+    <g transform="translate(1144,406.7)" ed:width="281" ed:parentid="101" ed:height="43" ed:layout="rightmap" id="306">
+        <path stroke-linejoin="round" stroke="#4486b1" d="M4,0L277,0C279.2,0,281,1.8,281,4L281,39C281,41.2,279.2,43,277,43L4,43C1.8,43,0,41.2,0,39L0,4C0,1.8,1.8,0,4,0z" fill="#f5f9fe"/>
+        <path transform="translate(-54.25,161.8)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="372" d="M-23.9,107.8C-1.4,33.9,-22.3,-140.3,54.3,-140.3" fill="none"/>
+        <text class="st10">
+            <tspan textLength="238" lengthAdjust="spacing" y="27.5" x="22" style="white-space:pre">java程序天生就是一个多线程程序</tspan>
+        </text>
+    </g>
+    <g transform="translate(1454,366.15)" ed:width="191" ed:parentid="306" ed:height="24.5" ed:layout="rightmap" id="307">
+        <path d="M0,0L191,0L191,24.5L0,24.5L0,0z" fill="#ff0000"/>
+        <path transform="translate(-14.5,43.28)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="245" d="M-14.5,18.8C1.3,18.8,-4.1,-18.8,14.5,-18.8" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L191,24.5" fill="none"/>
+        <text class="st11">
+            <tspan textLength="183" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">分发处理发送给JVM信号的线程</tspan>
+        </text>
+    </g>
+    <g transform="translate(1454,399.35)" ed:width="180" ed:parentid="306" ed:height="24.5" ed:layout="rightmap" id="308">
+        <path d="M0,0L180,0L180,24.5L0,24.5L0,0z" fill="#ff0000"/>
+        <path transform="translate(-14.5,26.68)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="246" d="M-14.5,2.2C-2.4,2.2,4.6,-2.2,14.5,-2.2" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L180,24.5" fill="none"/>
+        <text class="st11">
+            <tspan textLength="172" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">调用对象的finalize方法的线程</tspan>
+        </text>
+    </g>
+    <g transform="translate(1454,432.55)" ed:width="187" ed:parentid="306" ed:height="24.5" ed:layout="rightmap" id="309">
+        <path transform="translate(-14.5,10.07)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="247" d="M-14.5,-14.4C0.4,-14.4,-1.9,14.4,14.5,14.4" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L187,24.5" fill="none"/>
+        <text class="st11">
+            <tspan textLength="179" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">清除Reference的线程(GC线程)</tspan>
+        </text>
+    </g>
+    <g transform="translate(1454,465.75)" ed:width="168" ed:parentid="306" ed:height="24.5" ed:layout="rightmap" id="310">
+        <path transform="translate(-14.5,-6.52)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="248" d="M-14.5,-31C3.6,-31,-9.3,31,14.5,31" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L168,24.5" fill="none"/>
+        <text class="st11">
+            <tspan textLength="160" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">main线程，用户程序的入口</tspan>
+        </text>
+    </g>
+    <g transform="translate(1144,618.5)" ed:width="139" ed:parentid="101" ed:height="43" ed:layout="rightmap" id="311">
+        <path stroke-linejoin="round" stroke="#4486b1" d="M4,0L135,0C137.2,0,139,1.8,139,4L139,39C139,41.2,137.2,43,135,43L4,43C1.8,43,0,41.2,0,39L0,4C0,1.8,1.8,0,4,0z" fill="#f5f9fe"/>
+        <path transform="translate(-54.25,55.9)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="373" d="M-8.8,10.3C9,-9.5,23.4,-34.4,54.3,-34.4" fill="none"/>
+        <text class="st10">
+            <tspan textLength="96" lengthAdjust="spacing" y="27.5" x="22" style="white-space:pre">新建一个线程</tspan>
+        </text>
+    </g>
+    <g transform="translate(1312,535.25)" ed:width="343" ed:parentid="311" ed:height="24.5" ed:layout="rightmap" id="312">
+        <path transform="translate(-14.5,64.63)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="249" d="M-14.5,40.1C4.8,40.1,-12.2,-40.1,14.5,-40.1" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L343,24.5" fill="none"/>
+        <text class="st11">
+            <tspan textLength="335" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">通过继承Thread类，重写run方法(不可以抛异常 无返回值)</tspan>
+        </text>
+    </g>
+    <g transform="translate(1312,568.45)" ed:width="371" ed:parentid="311" ed:height="24.5" ed:layout="rightmap" id="313">
+        <path transform="translate(-14.5,48.02)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="250" d="M-14.5,23.5C2.3,23.5,-6.3,-23.5,14.5,-23.5" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L371,24.5" fill="none"/>
+        <text class="st11">
+            <tspan textLength="363" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">通过实现Runnable接口，实现run方法(不可以抛异常 无返回值)</tspan>
+        </text>
+    </g>
+    <g transform="translate(1312,601.65)" ed:width="347" ed:parentid="311" ed:height="24.5" ed:layout="rightmap" id="314">
+        <path transform="translate(-14.5,31.42)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="251" d="M-14.5,6.9C-1.3,6.9,2,-6.9,14.5,-6.9" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L347,24.5" fill="none"/>
+        <text class="st11">
+            <tspan textLength="339" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">通过实现Callable接口，实现call方法(可以抛异常 有返回值)</tspan>
+        </text>
+    </g>
+    <g transform="translate(1312,701.25)" ed:width="320" ed:parentid="311" ed:height="43.5" ed:layout="rightmap" id="315">
+        <path transform="translate(-14.5,-8.88)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="252" d="M-14.5,-52.4C5.7,-52.4,-14.3,52.4,14.5,52.4" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,43.5L320,43.5" fill="none"/>
+        <text class="st11">
+            <tspan y="17.8" x="3" style="white-space:pre">注:由于java不能多继承可以实现多个接口，</tspan>
+            <tspan y="36.8" x="3" style="white-space:pre">因此在创建线程的时候尽量多考虑采用实现接口的形式</tspan>
+        </text>
+    </g>
+    <g transform="translate(1312,651.45)" ed:width="242" ed:parentid="311" ed:height="24.5" ed:layout="rightmap" id="316">
+        <path transform="translate(-14.5,6.52)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="253" d="M-14.5,-18C1.2,-18,-3.7,18,14.5,18" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L242,24.5" fill="none"/>
+        <text class="st11">
+            <tspan textLength="234" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">通过Executors将Runable转换成Callable</tspan>
+        </text>
+    </g>
+    <g transform="translate(1583,634.85)" ed:width="250" ed:parentid="316" ed:height="24.5" ed:layout="rightmap" id="317">
+        <path transform="translate(-14.5,32.8)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="254" d="M-14.5,8.3C-1,8.3,1.3,-8.3,14.5,-8.3" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L250,24.5" fill="none"/>
+        <text class="st11">
+            <tspan textLength="242" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">Callable callable(Runnable task, T result)</tspan>
+        </text>
+    </g>
+    <g transform="translate(1583,668.05)" ed:width="198" ed:parentid="316" ed:height="24.5" ed:layout="rightmap" id="318">
+        <path transform="translate(-14.5,16.2)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="255" d="M-14.5,-8.3C-1,-8.3,1.3,8.3,14.5,8.3" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L198,24.5" fill="none"/>
+        <text class="st11">
+            <tspan textLength="190" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">Callable callable(Runnable task)</tspan>
+        </text>
+    </g>
+    <g transform="translate(1144,880.1)" ed:width="75" ed:parentid="101" ed:height="43" ed:layout="rightmap" id="319">
+        <path stroke-linejoin="round" stroke="#4486b1" d="M4,0L71,0C73.2,0,75,1.8,75,4L75,39C75,41.2,73.2,43,71,43L4,43C1.8,43,0,41.2,0,39L0,4C0,1.8,1.8,0,4,0z" fill="#f5f9fe"/>
+        <path transform="translate(-54.25,-74.9)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="374" d="M-20.7,-63.9C-1.3,-9,-5.9,96.4,54.3,96.4" fill="none"/>
+        <text class="st10">
+            <tspan textLength="32" lengthAdjust="spacing" y="27.5" x="22" style="white-space:pre">状态</tspan>
+        </text>
+    </g>
+    <g transform="translate(1248,789.75)" ed:width="71" ed:parentid="319" ed:height="24.5" ed:layout="rightmap" id="320">
+        <path transform="translate(-14.5,68.18)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="256" d="M-14.5,43.7C5.2,43.7,-13,-43.7,14.5,-43.7" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L71,24.5" fill="none"/>
+        <text class="st11">
+            <tspan textLength="63" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">新建-NEW</tspan>
+        </text>
+    </g>
+    <g transform="translate(1356,822.95)" ed:width="204" ed:parentid="240" ed:height="24.5" ed:layout="rightmap" id="321">
+        <path transform="translate(-14.5,32.8)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="257" d="M-14.5,8.3C-1,8.3,1.3,-8.3,14.5,-8.3" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L204,24.5" fill="none"/>
+        <text class="st11">
+            <tspan textLength="196" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">就绪/可运行-READY/RUNNABLE</tspan>
+        </text>
+    </g>
+    <g transform="translate(1356,856.15)" ed:width="118" ed:parentid="240" ed:height="24.5" ed:layout="rightmap" id="322">
+        <path transform="translate(-14.5,16.2)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="258" d="M-14.5,-8.3C-1,-8.3,1.3,8.3,14.5,8.3" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L118,24.5" fill="none"/>
+        <text class="st11">
+            <tspan textLength="110" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">运行中-RUNNING</tspan>
+        </text>
+    </g>
+    <g transform="translate(1248,889.35)" ed:width="98" ed:parentid="319" ed:height="24.5" ed:layout="rightmap" id="323">
+        <path transform="translate(-14.5,18.38)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="259" d="M-14.5,-6.1C-1.5,-6.1,2.4,6.1,14.5,6.1" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L98,24.5" fill="none"/>
+        <text class="st11">
+            <tspan textLength="90" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">等待-WAITING</tspan>
+        </text>
+    </g>
+    <g transform="translate(1248,922.55)" ed:width="171" ed:parentid="319" ed:height="24.5" ed:layout="rightmap" id="324">
+        <path transform="translate(-14.5,1.78)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="260" d="M-14.5,-22.7C2.1,-22.7,-5.9,22.7,14.5,22.7" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L171,24.5" fill="none"/>
+        <text class="st11">
+            <tspan textLength="163" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">超时等待-TIMED_WAITING</tspan>
+        </text>
+    </g>
+    <g transform="translate(1248,955.75)" ed:width="100" ed:parentid="319" ed:height="24.5" ed:layout="rightmap" id="325">
+        <path transform="translate(-14.5,-14.83)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="261" d="M-14.5,-39.3C4.7,-39.3,-12,39.3,14.5,39.3" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L100,24.5" fill="none"/>
+        <text class="st11">
+            <tspan textLength="92" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">阻塞-BLOCKED</tspan>
+        </text>
+    </g>
+    <g transform="translate(1248,988.95)" ed:width="123" ed:parentid="319" ed:height="24.5" ed:layout="rightmap" id="326">
+        <path transform="translate(-14.5,-31.43)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="262" d="M-14.5,-55.9C5.8,-55.9,-14.5,55.9,14.5,55.9" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L123,24.5" fill="none"/>
+        <text class="st11">
+            <tspan textLength="115" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">终止-TERMINATED</tspan>
+        </text>
+    </g>
+    <g transform="translate(852,224.75)" ed:width="75" ed:parentid="101" ed:height="43" ed:layout="leftmap" id="327">
+        <path stroke-linejoin="round" stroke="#4486b1" d="M4,0L71,0C73.2,0,75,1.8,75,4L75,39C75,41.2,73.2,43,71,43L4,43C1.8,43,0,41.2,0,39L0,4C0,1.8,1.8,0,4,0z" fill="#f5f9fe"/>
+        <path transform="translate(129.25,252.77)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="375" d="M27.9,198.8C-1.9,93.5,36.7,-231.3,-54.3,-231.3" fill="none"/>
+        <text class="st10">
+            <tspan textLength="32" lengthAdjust="spacing" y="27.5" x="22" style="white-space:pre">中断</tspan>
+        </text>
+    </g>
+    <g transform="translate(698,151)" ed:width="125" ed:parentid="327" ed:height="24.5" ed:layout="leftmap" id="328">
+        <path transform="translate(139.5,59.88)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="263" d="M14.5,35.4C-4.2,35.4,10.8,-35.4,-14.5,-35.4" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L125,24.5" fill="none"/>
+        <text class="st11">
+            <tspan textLength="117" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">线程间一种通信方式</tspan>
+        </text>
+    </g>
+    <g transform="translate(427,151)" ed:width="242" ed:parentid="328" ed:height="24.5" ed:layout="leftmap" id="329">
+        <path transform="translate(256.5,24.5)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="264" d="M14.5,0C2.9,0,-5.8,0,-14.5,0" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L242,24.5" fill="none"/>
+        <text class="st11">
+            <tspan textLength="234" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">中断好比其他线程对该线程打了一个招呼</tspan>
+        </text>
+    </g>
+    <g transform="translate(750,250.6)" ed:width="73" ed:parentid="327" ed:height="24.5" ed:layout="leftmap" id="330">
+        <path transform="translate(87.5,10.07)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="265" d="M14.5,-14.4C-0.4,-14.4,1.9,14.4,-14.5,14.4" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L73,24.5" fill="none"/>
+        <text class="st11">
+            <tspan textLength="65" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">相关的方法</tspan>
+        </text>
+    </g>
+    <g transform="translate(594,217.4)" ed:width="127" ed:parentid="330" ed:height="24.5" ed:layout="leftmap" id="331">
+        <path transform="translate(141.5,41.1)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="266" d="M14.5,16.6C-0.9,16.6,3,-16.6,-14.5,-16.6" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L127,24.5" fill="none"/>
+        <text class="st11">
+            <tspan textLength="119" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">该线程.interrupted()</tspan>
+        </text>
+    </g>
+    <g transform="translate(591,250.6)" ed:width="130" ed:parentid="330" ed:height="24.5" ed:layout="leftmap" id="332">
+        <path d="M0,0L130,0L130,24.5L0,24.5L0,0z" fill="#ff0000"/>
+        <path transform="translate(144.5,24.5)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="267" d="M14.5,0C2.9,0,-5.8,0,-14.5,0" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L130,24.5" fill="none"/>
+        <text class="st11">
+            <tspan textLength="122" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">Thread.interrupted()</tspan>
+        </text>
+    </g>
+    <g transform="translate(584,283.8)" ed:width="137" ed:parentid="330" ed:height="24.5" ed:layout="leftmap" id="333">
+        <path transform="translate(151.5,7.9)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="268" d="M14.5,-16.6C-0.9,-16.6,3,16.6,-14.5,16.6" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L137,24.5" fill="none"/>
+        <text class="st11">
+            <tspan textLength="129" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">该线程.isInterrupted()</tspan>
+        </text>
+    </g>
+    <g transform="translate(463,250.6)" ed:width="99" ed:parentid="332" ed:height="24.5" ed:layout="leftmap" id="334">
+        <path transform="translate(113.5,24.5)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="269" d="M14.5,0C2.9,0,-5.8,0,-14.5,0" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L99,24.5" fill="none"/>
+        <text class="st11">
+            <tspan textLength="91" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">清除中断标志位</tspan>
+        </text>
+    </g>
+    <g transform="translate(456,283.8)" ed:width="99" ed:parentid="333" ed:height="24.5" ed:layout="leftmap" id="335">
+        <path transform="translate(113.5,24.5)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="270" d="M14.5,0C2.9,0,-5.8,0,-14.5,0" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L99,24.5" fill="none"/>
+        <text class="st11">
+            <tspan textLength="91" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">检测中断标志位</tspan>
+        </text>
+    </g>
+    <g transform="translate(659,317)" ed:width="164" ed:parentid="327" ed:height="24.5" ed:layout="leftmap" id="336">
+        <path transform="translate(178.5,-23.13)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="271" d="M14.5,-47.6C-5.5,-47.6,13.7,47.6,-14.5,47.6" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L164,24.5" fill="none"/>
+        <text class="st11">
+            <tspan textLength="156" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">抛出InterruptedException</tspan>
+        </text>
+    </g>
+    <g transform="translate(531,317)" ed:width="99" ed:parentid="336" ed:height="24.5" ed:layout="leftmap" id="337">
+        <path transform="translate(113.5,24.5)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="272" d="M14.5,0C2.9,0,-5.8,0,-14.5,0" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L99,24.5" fill="none"/>
+        <text class="st11">
+            <tspan textLength="91" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">清除中断标志位</tspan>
+        </text>
+    </g>
+    <g transform="translate(620,184.2)" ed:width="203" ed:parentid="327" ed:height="24.5" ed:layout="leftmap" id="338">
+        <path transform="translate(217.5,43.28)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="273" d="M14.5,18.8C-1.3,18.8,4.1,-18.8,-14.5,-18.8" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L203,24.5" fill="none"/>
+        <text class="st11">
+            <tspan textLength="195" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">中断可以理解为线程的一个标志位</tspan>
+        </text>
+    </g>
+    <g transform="translate(856,403.35)" ed:width="71" ed:parentid="101" ed:height="43" ed:layout="leftmap" id="339">
+        <path stroke-linejoin="round" stroke="#4486b1" d="M4,0L67,0C69.2,0,71,1.8,71,4L71,39C71,41.2,69.2,43,67,43L4,43C1.8,43,0,41.2,0,39L0,4C0,1.8,1.8,0,4,0z" fill="#f5f9fe"/>
+        <path transform="translate(125.25,163.48)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="376" d="M24,109.5C1.4,34.9,22.8,-142,-54.3,-142" fill="none"/>
+        <text class="st10">
+            <tspan textLength="28" lengthAdjust="spacing" y="27.5" x="22" style="white-space:pre">join</tspan>
+        </text>
+    </g>
+    <g transform="translate(576,386.5)" ed:width="251" ed:parentid="339" ed:height="24.5" ed:layout="leftmap" id="340">
+        <path transform="translate(265.5,31.42)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="274" d="M14.5,6.9C1.3,6.9,-2,-6.9,-14.5,-6.9" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L251,24.5" fill="none"/>
+        <text class="st11">
+            <tspan textLength="243" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">join方法可以看做是线程间协作的一种方式</tspan>
+        </text>
+    </g>
+    <g transform="translate(586,429.2)" ed:width="241" ed:parentid="339" ed:height="24.5" ed:layout="leftmap" id="341">
+        <path transform="translate(255.5,10.08)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="275" d="M14.5,-14.4C-0.4,-14.4,1.9,14.4,-14.5,14.4" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L241,24.5" fill="none"/>
+        <text class="st11">
+            <tspan textLength="233" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">如果一个线程实例A执行了threadB.join()</tspan>
+        </text>
+    </g>
+    <g transform="translate(209,419.7)" ed:width="348" ed:parentid="341" ed:height="43.5" ed:layout="leftmap" id="342">
+        <path transform="translate(362.5,38.75)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="276" d="M14.5,-4.8C1.8,-4.8,-3.2,4.8,-14.5,4.8" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,43.5L348,43.5" fill="none"/>
+        <text class="st11">
+            <tspan y="17.8" x="3" style="white-space:pre">其含义是：</tspan>
+            <tspan y="36.8" x="3" style="white-space:pre">当前线程A会等待threadB线程终止后threadA才会继续执行</tspan>
+        </text>
+    </g>
+    <g transform="translate(448,386.5)" ed:width="99" ed:parentid="340" ed:height="24.5" ed:layout="leftmap" id="343">
+        <path transform="translate(113.5,24.5)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="277" d="M14.5,0C2.9,0,-5.8,0,-14.5,0" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L99,24.5" fill="none"/>
+        <text class="st11">
+            <tspan textLength="91" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">让线程顺序执行</tspan>
+        </text>
+    </g>
+    <g transform="translate(845,631.85)" ed:width="82" ed:parentid="101" ed:height="43" ed:layout="leftmap" id="344">
+        <path stroke-linejoin="round" stroke="#4486b1" d="M4,0L78,0C80.2,0,82,1.8,82,4L82,39C82,41.2,80.2,43,78,43L4,43C1.8,43,0,41.2,0,39L0,4C0,1.8,1.8,0,4,0z" fill="#f5f9fe"/>
+        <path transform="translate(136.25,49.23)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="377" d="M8.7,8.6C-10,-7.4,-25.4,-27.7,-54.3,-27.7" fill="none"/>
+        <text class="st10">
+            <tspan textLength="39" lengthAdjust="spacing" y="27.5" x="22" style="white-space:pre">sleep</tspan>
+        </text>
+    </g>
+    <g transform="translate(522,508.2)" ed:width="294" ed:parentid="344" ed:height="24.5" ed:layout="leftmap" id="345">
+        <path transform="translate(308.5,84.83)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="278" d="M14.5,60.3C-5.8,60.3,14.5,-60.3,-14.5,-60.3" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L294,24.5" fill="none"/>
+        <text class="st11">
+            <tspan textLength="286" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">其休眠时间的精度取决于处理器的计时器和调度器</tspan>
+        </text>
+    </g>
+    <g transform="translate(711,657.7)" ed:width="105" ed:parentid="344" ed:height="24.5" ed:layout="leftmap" id="346">
+        <path transform="translate(119.5,10.07)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="279" d="M14.5,-14.4C-0.4,-14.4,1.9,14.4,-14.5,14.4" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L105,24.5" fill="none"/>
+        <text class="st11">
+            <tspan textLength="97" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">sleep() VS wait()</tspan>
+        </text>
+    </g>
+    <g transform="translate(332,541.4)" ed:width="350" ed:parentid="346" ed:height="24.5" ed:layout="leftmap" id="347">
+        <path transform="translate(364.5,82.65)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="280" d="M14.5,58.1C-5.8,58.1,14.5,-58.2,-14.5,-58.2" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L350,24.5" fill="none"/>
+        <text class="st11">
+            <tspan textLength="342" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">sleep()方法是Thread的静态方法，而wait是Object实例方法</tspan>
+        </text>
+    </g>
+    <g transform="translate(375,574.6)" ed:width="307" ed:parentid="346" ed:height="62.5" ed:layout="leftmap" id="348">
+        <path transform="translate(321.5,85.05)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="281" d="M14.5,22.6C-2.1,22.6,5.8,-22.5,-14.5,-22.5" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,62.5L307,62.5" fill="none"/>
+        <text class="st11">
+            <tspan y="17.8" x="3" style="white-space:pre">wait()方法必须要在同步方法或者同步块中调用，</tspan>
+            <tspan y="36.8" x="3" style="white-space:pre">也就是必须已经获得对象锁(Object的monitor)。</tspan>
+            <tspan y="55.8" x="3" style="white-space:pre">而sleep()方法没有这个限制可以在任何地方种使用。</tspan>
+        </text>
+    </g>
+    <g transform="translate(387,645.8)" ed:width="295" ed:parentid="346" ed:height="81.5" ed:layout="leftmap" id="349">
+        <path transform="translate(309.5,58.95)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="282" d="M14.5,-22.6C-2.1,-22.6,5.8,22.5,-14.5,22.5" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,81.5L295,81.5" fill="none"/>
+        <text class="st11">
+            <tspan y="17.8" x="3" style="white-space:pre">wait()方法会释放占有的对象锁，</tspan>
+            <tspan y="36.8" x="3" style="white-space:pre">使得该线程进入等待池中(WaitSet)，</tspan>
+            <tspan y="55.8" x="3" style="white-space:pre">等待下一次获取资源。</tspan>
+            <tspan y="74.8" x="3" style="white-space:pre">而sleep()方法只是会让出CPU并不会释放掉对象锁</tspan>
+        </text>
+    </g>
+    <g transform="translate(270,736)" ed:width="412" ed:parentid="346" ed:height="62.5" ed:layout="leftmap" id="350">
+        <path transform="translate(426.5,4.35)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="283" d="M14.5,-58.1C-5.8,-58.1,14.5,58.2,-14.5,58.2" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,62.5L412,62.5" fill="none"/>
+        <text class="st11">
+            <tspan y="17.8" x="3" style="white-space:pre">sleep()方法在休眠时间达到后如果再次获得CPU时间片就会继续执行，</tspan>
+            <tspan y="36.8" x="3" style="white-space:pre">而wait()方法必须等待Object.notift/Object.notifyAll通知后，</tspan>
+            <tspan y="55.8" x="3" style="white-space:pre">才会离开等待池，并且再次获得CPU时间片才会继续执行</tspan>
+        </text>
+    </g>
+    <g transform="translate(849,1033.55)" ed:width="78" ed:parentid="101" ed:height="43" ed:layout="leftmap" id="351">
+        <path stroke-linejoin="round" stroke="#4486b1" d="M4,0L74,0C76.2,0,78,1.8,78,4L78,39C78,41.2,76.2,43,74,43L4,43C1.8,43,0,41.2,0,39L0,4C0,1.8,1.8,0,4,0z" fill="#f5f9fe"/>
+        <path transform="translate(132.25,-151.63)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="378" d="M25.5,-140.6C0.3,-54.5,30.6,173.1,-54.3,173.1" fill="none"/>
+        <text class="st10">
+            <tspan textLength="35" lengthAdjust="spacing" y="27.5" x="22" style="white-space:pre">yield</tspan>
+        </text>
+    </g>
+    <g transform="translate(759,974)" ed:width="61" ed:parentid="351" ed:height="24.5" ed:layout="leftmap" id="352">
+        <path transform="translate(75.5,52.77)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="284" d="M14.5,28.3C-3.1,28.3,8.3,-28.3,-14.5,-28.3" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L61,24.5" fill="none"/>
+        <text class="st11">
+            <tspan textLength="53" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">让出CPU</tspan>
+        </text>
+    </g>
+    <g transform="translate(423,843.5)" ed:width="307" ed:parentid="352" ed:height="24.5" ed:layout="leftmap" id="353">
+        <path transform="translate(321.5,89.75)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="285" d="M14.5,65.3C-5.8,65.3,14.5,-65.3,-14.5,-65.3" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L307,24.5" fill="none"/>
+        <text class="st11">
+            <tspan textLength="299" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">让出的时间片只会分配给当前线程相同优先级的线程</tspan>
+        </text>
+    </g>
+    <g transform="translate(436,990.6)" ed:width="294" ed:parentid="352" ed:height="24.5" ed:layout="leftmap" id="354">
+        <path transform="translate(308.5,16.2)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="286" d="M14.5,-8.3C1,-8.3,-1.3,8.3,-14.5,8.3" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L294,24.5" fill="none"/>
+        <text class="st11">
+            <tspan textLength="286" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">现代操作系统基本采用时分的形式调度运行的线程</tspan>
+        </text>
+    </g>
+    <g transform="translate(360,876.7)" ed:width="47" ed:parentid="354" ed:height="24.5" ed:layout="leftmap" id="355">
+        <path transform="translate(61.5,81.45)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="287" d="M14.5,57C-5.8,57,14.5,-56.9,-14.5,-56.9" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L47,24.5" fill="none"/>
+        <text class="st11">
+            <tspan textLength="39" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">时间片</tspan>
+        </text>
+    </g>
+    <g transform="translate(347,909.9)" ed:width="60" ed:parentid="354" ed:height="24.5" ed:layout="leftmap" id="356">
+        <path transform="translate(74.5,64.85)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="288" d="M14.5,40.3C-4.8,40.3,12.2,-40.3,-14.5,-40.3" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L60,24.5" fill="none"/>
+        <text class="st11">
+            <tspan textLength="52" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">线程调度</tspan>
+        </text>
+    </g>
+    <g transform="translate(217,943.1)" ed:width="190" ed:parentid="354" ed:height="62.5" ed:layout="leftmap" id="357">
+        <path d="M0,0L190,0L190,62.5L0,62.5L0,0z" fill="#ff0000"/>
+        <path transform="translate(204.5,67.25)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="289" d="M14.5,4.8C1.8,4.8,-3.2,-4.8,-14.5,-4.8" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,62.5L190,62.5" fill="none"/>
+        <text class="st11">
+            <tspan y="17.8" x="3" style="white-space:pre">线程优先级就是决定线程需要</tspan>
+            <tspan y="36.8" x="3" style="white-space:pre">或多或少</tspan>
+            <tspan y="55.8" x="3" style="white-space:pre">分配一些处理器资源的线程属性</tspan>
+        </text>
+    </g>
+    <g transform="translate(178,1014.3)" ed:width="229" ed:parentid="354" ed:height="43.5" ed:layout="leftmap" id="358">
+        <path transform="translate(243.5,22.15)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="290" d="M14.5,-21.3C-1.9,-21.3,5.3,21.4,-14.5,21.4" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,43.5L229,43.5" fill="none"/>
+        <text class="st11">
+            <tspan y="17.8" x="3" style="white-space:pre">优先级高的线程相较于优先级低的线程</tspan>
+            <tspan y="36.8" x="3" style="white-space:pre">优先获得处理器时间片</tspan>
+        </text>
+    </g>
+    <g transform="translate(151,1066.5)" ed:width="256" ed:parentid="354" ed:height="62.5" ed:layout="leftmap" id="359">
+        <path transform="translate(270.5,5.55)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="291" d="M14.5,-57C-5.8,-57,14.5,57,-14.5,57" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,62.5L256,62.5" fill="none"/>
+        <text class="st11">
+            <tspan y="17.8" x="3" style="white-space:pre">需要注意的是在不同JVM以及操作系统上，</tspan>
+            <tspan y="36.8" x="3" style="white-space:pre">线程规划存在差异，</tspan>
+            <tspan y="55.8" x="3" style="white-space:pre">有些操作系统甚至会忽略线程优先级的设定</tspan>
+        </text>
+    </g>
+    <g transform="translate(724,1189.9)" ed:width="96" ed:parentid="351" ed:height="24.5" ed:layout="leftmap" id="360">
+        <path transform="translate(110.5,-55.17)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="292" d="M14.5,-79.7C-5.8,-79.7,14.5,79.7,-14.5,79.7" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L96,24.5" fill="none"/>
+        <text class="st11">
+            <tspan textLength="88" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">sleep()和yield()</tspan>
+        </text>
+    </g>
+    <g transform="translate(648,1137.7)" ed:width="47" ed:parentid="360" ed:height="24.5" ed:layout="leftmap" id="361">
+        <path transform="translate(61.5,50.6)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="293" d="M14.5,26.1C-2.8,26.1,7.4,-26.1,-14.5,-26.1" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L47,24.5" fill="none"/>
+        <text class="st11">
+            <tspan textLength="39" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">相同点</tspan>
+        </text>
+    </g>
+    <g transform="translate(520,1137.7)" ed:width="99" ed:parentid="361" ed:height="24.5" ed:layout="leftmap" id="362">
+        <path transform="translate(113.5,24.5)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="294" d="M14.5,0C2.9,0,-5.8,0,-14.5,0" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L99,24.5" fill="none"/>
+        <text class="st11">
+            <tspan textLength="91" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">交出处理器资源</tspan>
+        </text>
+    </g>
+    <g transform="translate(648,1206.5)" ed:width="47" ed:parentid="360" ed:height="24.5" ed:layout="leftmap" id="363">
+        <path transform="translate(61.5,16.2)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="295" d="M14.5,-8.3C1,-8.3,-1.3,8.3,-14.5,8.3" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L47,24.5" fill="none"/>
+        <text class="st11">
+            <tspan textLength="39" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">不同点</tspan>
+        </text>
+    </g>
+    <g transform="translate(344,1170.9)" ed:width="275" ed:parentid="363" ed:height="24.5" ed:layout="leftmap" id="364">
+        <path transform="translate(289.5,42.3)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="296" d="M14.5,17.8C-1.1,17.8,3.6,-17.8,-14.5,-17.8" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L275,24.5" fill="none"/>
+        <text class="st11">
+            <tspan textLength="267" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">sleep()交出来的时间片, 所有线程都可以去竞争</tspan>
+        </text>
+    </g>
+    <g transform="translate(377,1204.1)" ed:width="242" ed:parentid="363" ed:height="62.5" ed:layout="leftmap" id="365">
+        <path d="M0,0L242,0L242,62.5L0,62.5L0,0z" fill="#ff0000"/>
+        <path transform="translate(256.5,44.7)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="297" d="M14.5,-17.8C-1.1,-17.8,3.6,17.8,-14.5,17.8" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,62.5L242,62.5" fill="none"/>
+        <text class="st11">
+            <tspan y="17.8" x="3" style="white-space:pre">yield()方法</tspan>
+            <tspan y="36.8" x="3" style="white-space:pre">只允许与当前线程具有相同优先级的线程</tspan>
+            <tspan y="55.8" x="3" style="white-space:pre">能够获得释放出来的CPU时间片</tspan>
+        </text>
+    </g>
+    <g transform="translate(1144,1101.4)" ed:width="172" ed:parentid="101" ed:height="43" ed:layout="rightmap" id="366">
+        <path stroke-linejoin="round" stroke="#4486b1" d="M4,0L168,0C170.2,0,172,1.8,172,4L172,39C172,41.2,170.2,43,168,43L4,43C1.8,43,0,41.2,0,39L0,4C0,1.8,1.8,0,4,0z" fill="#f5f9fe"/>
+        <path transform="translate(-54.25,-185.55)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="379" d="M-26.9,-174.5C1,-76.9,-35.4,207,54.3,207" fill="none"/>
+        <text class="st10">
+            <tspan textLength="129" lengthAdjust="spacing" y="27.5" x="22" style="white-space:pre">守护线程Daemon</tspan>
+        </text>
+    </g>
+    <g transform="translate(1345,1058.45)" ed:width="159" ed:parentid="366" ed:height="24.5" ed:layout="rightmap" id="367">
+        <path transform="translate(-14.5,44.48)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="298" d="M-14.5,20C1.6,20,-4.7,-20,14.5,-20" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L159,24.5" fill="none"/>
+        <text class="st11">
+            <tspan textLength="151" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">eg.垃圾回收线程，JIT线程</tspan>
+        </text>
+    </g>
+    <g transform="translate(1345,1091.65)" ed:width="322" ed:parentid="366" ed:height="62.5" ed:layout="rightmap" id="368">
+        <path transform="translate(-14.5,46.88)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="299" d="M-14.5,-15.6C0.7,-15.6,-2.5,15.6,14.5,15.6" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,62.5L322,62.5" fill="none"/>
+        <text class="st11">
+            <tspan y="17.8" x="3" style="white-space:pre">守护线程在退出的时候并不会执行finnaly块中的代码，</tspan>
+            <tspan y="36.8" x="3" style="white-space:pre">所以将释放资源等操作不要放在finnaly块中执行，</tspan>
+            <tspan y="55.8" x="3" style="white-space:pre">这种操作是不安全的</tspan>
+        </text>
+    </g>
+    <g transform="translate(1345,1162.85)" ed:width="187" ed:parentid="366" ed:height="24.5" ed:layout="rightmap" id="369">
+        <path transform="translate(-14.5,-7.73)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="300" d="M-14.5,-32.2C3.8,-32.2,-9.8,32.2,14.5,32.2" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L187,24.5" fill="none"/>
+        <text class="st11">
+            <tspan textLength="179" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">设置守护线程要先于start()方法</tspan>
+        </text>
+    </g>
+    <g transform="translate(1561,1162.85)" ed:width="229" ed:parentid="369" ed:height="24.5" ed:layout="rightmap" id="370">
+        <path transform="translate(-14.5,24.5)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="301" d="M-14.5,0C-2.9,0,5.8,0,14.5,0" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L229,24.5" fill="none"/>
+        <text class="st11">
+            <tspan textLength="221" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">否则会报IllegalThreadStateException</tspan>
+        </text>
+    </g>
+    <g transform="translate(1248,839.55)" ed:width="79" ed:parentid="319" ed:height="24.5" ed:layout="rightmap" id="240">
+        <path transform="translate(-14.5,43.27)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="241" d="M-14.5,18.8C1.3,18.8,-4.1,-18.8,14.5,-18.8" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L79,24.5" fill="none"/>
+        <text class="st11">
+            <tspan textLength="71" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">RUNNABLE</tspan>
+        </text>
+    </g>
+    <g transform="translate(990,676.3)" ed:width="91" ed:topictype="mainidea" ed:height="65" ed:layout="map" id="101">
+        <path stroke-linejoin="round" stroke-width="3" stroke="#4486b1" d="M8,0L83,0C87.4,0,91,3.6,91,8L91,57C91,61.4,87.4,65,83,65L8,65C3.6,65,0,61.4,0,57L0,8C0,3.6,3.6,0,8,0z" fill="#eaf3fc"/>
+        <text class="st12">
+            <tspan textLength="38" lengthAdjust="spacing" y="39.5" x="27" style="white-space:pre">线程</tspan>
+        </text>
+    </g>
+    <g transform="translate(1082,702.8)" ed:togtopicid="101">
+        <use xlink:href="#minus"/>
+    </g>
+    <g transform="translate(1220,269.7)" ed:togtopicid="302">
+        <use xlink:href="#minus"/>
+    </g>
+    <g transform="translate(1426,422.2)" ed:togtopicid="306">
+        <use xlink:href="#minus"/>
+    </g>
+    <g transform="translate(1284,634)" ed:togtopicid="311">
+        <use xlink:href="#minus"/>
+    </g>
+    <g transform="translate(1555,657.7)" ed:togtopicid="316">
+        <use xlink:href="#minus"/>
+    </g>
+    <g transform="translate(1220,895.6)" ed:togtopicid="319">
+        <use xlink:href="#minus"/>
+    </g>
+    <g transform="translate(839,240.25)" ed:togtopicid="327">
+        <use xlink:href="#minus"/>
+    </g>
+    <g transform="translate(685,157.25)" ed:togtopicid="328">
+        <use xlink:href="#minus"/>
+    </g>
+    <g transform="translate(737,256.85)" ed:togtopicid="330">
+        <use xlink:href="#minus"/>
+    </g>
+    <g transform="translate(578,256.85)" ed:togtopicid="332">
+        <use xlink:href="#minus"/>
+    </g>
+    <g transform="translate(571,290.05)" ed:togtopicid="333">
+        <use xlink:href="#minus"/>
+    </g>
+    <g transform="translate(646,323.25)" ed:togtopicid="336">
+        <use xlink:href="#minus"/>
+    </g>
+    <g transform="translate(843,418.85)" ed:togtopicid="339">
+        <use xlink:href="#minus"/>
+    </g>
+    <g transform="translate(563,392.75)" ed:togtopicid="340">
+        <use xlink:href="#minus"/>
+    </g>
+    <g transform="translate(573,435.45)" ed:togtopicid="341">
+        <use xlink:href="#minus"/>
+    </g>
+    <g transform="translate(832,647.35)" ed:togtopicid="344">
+        <use xlink:href="#minus"/>
+    </g>
+    <g transform="translate(698,663.95)" ed:togtopicid="346">
+        <use xlink:href="#minus"/>
+    </g>
+    <g transform="translate(836,1049.05)" ed:togtopicid="351">
+        <use xlink:href="#minus"/>
+    </g>
+    <g transform="translate(746,980.25)" ed:togtopicid="352">
+        <use xlink:href="#minus"/>
+    </g>
+    <g transform="translate(423,996.85)" ed:togtopicid="354">
+        <use xlink:href="#minus"/>
+    </g>
+    <g transform="translate(711,1196.15)" ed:togtopicid="360">
+        <use xlink:href="#minus"/>
+    </g>
+    <g transform="translate(635,1143.95)" ed:togtopicid="361">
+        <use xlink:href="#minus"/>
+    </g>
+    <g transform="translate(635,1212.75)" ed:togtopicid="363">
+        <use xlink:href="#minus"/>
+    </g>
+    <g transform="translate(1317,1116.9)" ed:togtopicid="366">
+        <use xlink:href="#minus"/>
+    </g>
+    <g transform="translate(1533,1169.1)" ed:togtopicid="369">
+        <use xlink:href="#minus"/>
+    </g>
+    <g transform="translate(1328,845.8)" ed:togtopicid="240">
+        <use xlink:href="#minus"/>
+    </g>
+    <symbol id="plus">
+        <path d="M11,6C11,8.8,8.8,11,6,11C3.2,11,1,8.8,1,6C1,3.2,3.2,1,6,1C8.8,1,11,3.2,11,6z" fill="url(#lg2)"/>
+        <path stroke="#46a000" d="M11,6C11,8.8,8.8,11,6,11C3.2,11,1,8.8,1,6C1,3.2,3.2,1,6,1C8.8,1,11,3.2,11,6zM3,6L9,6M6,3L6,9" fill="none"/>
+    </symbol>
+    <symbol id="minus">
+        <path d="M11,6C11,8.8,8.8,11,6,11C3.2,11,1,8.8,1,6C1,3.2,3.2,1,6,1C8.8,1,11,3.2,11,6z" fill="url(#lg2)"/>
+        <path stroke="#46a000" d="M11,6C11,8.8,8.8,11,6,11C3.2,11,1,8.8,1,6C1,3.2,3.2,1,6,1C8.8,1,11,3.2,11,6zM3,6L9,6" fill="none"/>
+    </symbol>
+</svg>
+</div>
+        <div id="copyright">Created With  <a href="https://www.edrawsoft.com/" target="_blank" title="edrawsoft">MindMaster</a></div>
+      </div>
+    </div>
+    <script>eval(atob('dmFyIG11YT13aW5kb3cubmF2aWdhdG9yLnVzZXJBZ2VudDsNCnZhciB1YT0obXVhLmluZGV4T2YoJ3J2OjExJykrbXVhLmluZGV4T2YoJ01TSUUnKSk+PTA7DQpOdW1iZXIucHJvdG90eXBlLnRvc3VpdHN2Zz1mdW5jdGlvbiAoKSB7DQogICAgdmFyIG51bT10aGlzLnZhbHVlT2YoKTsNCiAgICBpZihudW0lMT09PTApew0KICAgICAgICByZXR1cm4gbnVtKzAuNQ0KICAgIH1lbHNlIHJldHVybiBudW07DQp9Ow0KTnVtYmVyLnByb3RvdHlwZS5wbHVzej1mdW5jdGlvbigpIHsNCiAgICB2YXIgbnVtPXRoaXMudmFsdWVPZigpOw0KICAgIHJldHVybiBudW08MTA/JzAnK251bTpudW07DQp9Ow0KZnVuY3Rpb24gcGFyc2VEYXRlKG51bSkgew0KICAgIHZhciBkYXRlID0gbmV3IERhdGUobnVtKTsNCiAgICB2YXIgWSA9IGRhdGUuZ2V0RnVsbFllYXIoKSArICctJzsNCiAgICB2YXIgTSA9IChkYXRlLmdldE1vbnRoKCkrMSkucGx1c3ooKSArICctJzsNCiAgICB2YXIgRCA9IGRhdGUuZ2V0RGF0ZSgpLnBsdXN6KCkgKyAnICc7DQogICAgdmFyIGggPSBkYXRlLmdldEhvdXJzKCkucGx1c3ooKSArICc6JzsNCiAgICB2YXIgbW0gPSBkYXRlLmdldE1pbnV0ZXMoKS5wbHVzeigpICsgJzonOw0KICAgIHZhciBzID0gZGF0ZS5nZXRTZWNvbmRzKCkucGx1c3ooKTsNCiAgICByZXR1cm4gWStNK0QraCttbStzOw0KfQ0KLy8tLXByZWRlZmluZWQNCi8vY29tbWVudC0tDQp2YXIgY29tbWVudHM9ZG9jdW1lbnQucXVlcnlTZWxlY3RvckFsbCgnZz5nW2VkXFw6Y29tbWVudF0nKTsNCmZ1bmN0aW9uIGdldGN3aChwb3B1cCkgew0KICAgIGRvY3VtZW50LmJvZHkuZ2V0RWxlbWVudHNCeVRhZ05hbWUoJ3N2ZycpWzBdLmFwcGVuZENoaWxkKHBvcHVwKTsNCiAgICB2YXIgdz1wb3B1cC5nZXRCb3VuZGluZ0NsaWVudFJlY3QoKS53aWR0aDsNCiAgICB2YXIgaD1wb3B1cC5nZXRCb3VuZGluZ0NsaWVudFJlY3QoKS5oZWlnaHQ7DQogICAgcmV0dXJuIFt3LGhdDQp9DQpmb3IodmFyIGk9MDtpPGNvbW1lbnRzLmxlbmd0aDtpKyspew0KICAgIHZhciBwb3B1cD1kb2N1bWVudC5jcmVhdGVFbGVtZW50TlMoJ2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJywnZycpOw0KICAgIHZhciBob3Zlcj1kb2N1bWVudC5jcmVhdGVFbGVtZW50TlMoJ2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJywncmVjdCcpOw0KICAgIHZhciBvbGluZT1kb2N1bWVudC5jcmVhdGVFbGVtZW50TlMoJ2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJywncmVjdCcpOw0KICAgIGhvdmVyLnNldEF0dHJpYnV0ZSgnZmlsbCcsJyNjZGNkZmYnKTsNCiAgICBob3Zlci5zZXRBdHRyaWJ1dGUoJ3gnLCcwJyk7DQogICAgaG92ZXIuc2V0QXR0cmlidXRlKCd5JywnMCcpOw0KICAgIGhvdmVyLnNldEF0dHJpYnV0ZSgnaGVpZ2h0JywnMTYnKTsNCiAgICBob3Zlci5zZXRBdHRyaWJ1dGUoJ3dpZHRoJywnMTYnKTsNCiAgICBob3Zlci5zZXRBdHRyaWJ1dGUoJ2ZpbGwtb3BhY2l0eScsJzAuNicpOw0KICAgIGhvdmVyLnNldEF0dHJpYnV0ZSgndHJhbnNmb3JtJyxjb21tZW50c1tpXS5xdWVyeVNlbGVjdG9yKCd1c2UnKS5nZXRBdHRyaWJ1dGUoJ3RyYW5zZm9ybScpKTsNCiAgICBob3Zlci5zdHlsZS5kaXNwbGF5PSdub25lJzsNCiAgICBjb21tZW50c1tpXS5hcHBlbmRDaGlsZChob3Zlcik7DQogICAgdmFyIGE9SlNPTi5wYXJzZShjb21tZW50c1tpXS5nZXRBdHRyaWJ1dGUoJ2VkOmNvbW1lbnQnKSk7DQogICAgdmFyIGhlaWdodD0wOw0KICAgIHZhciBjYXJyPVtdOw0KICAgIGZvcih2YXIgaj0wO2o8YS5sZW5ndGg7aisrKXsNCiAgICAgICAgdmFyIHN0YW1wPU51bWJlcihhW2pdLkRhdGUpKjEwMDA7DQogICAgICAgIHZhciB0aW1lPXBhcnNlRGF0ZShzdGFtcCk7DQogICAgICAgIHZhciBuYW1lPWFbal0uTmFtZTsNCiAgICAgICAgdmFyIG1lc3NhZ2U9YVtqXS5NZXNzYWdlOw0KICAgICAgICB2YXIgbWVzc2FnZUFycj1tZXNzYWdlLnNwbGl0KC9cbi8pOw0KICAgICAgICB2YXIgbz1kb2N1bWVudC5jcmVhdGVFbGVtZW50TlMoJ2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJywnZycpOw0KICAgICAgICB2YXIgbj1kb2N1bWVudC5jcmVhdGVFbGVtZW50TlMoJ2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJywndGV4dCcpOw0KICAgICAgICB2YXIgdD1kb2N1bWVudC5jcmVhdGVFbGVtZW50TlMoJ2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJywndGV4dCcpOw0KICAgICAgICB2YXIgbT1kb2N1bWVudC5jcmVhdGVFbGVtZW50TlMoJ2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJywndGV4dCcpOw0KICAgICAgICBuLnNldEF0dHJpYnV0ZSgneCcsNSk7DQogICAgICAgIG4uc2V0QXR0cmlidXRlKCd5JywxMik7DQogICAgICAgIG4uc2V0QXR0cmlidXRlKCdmaWxsJywnIzAwNmVmZicpOw0KICAgICAgICBuLnRleHRDb250ZW50PW5hbWUrJ++8mic7DQogICAgICAgIG4uc2V0QXR0cmlidXRlKCdmb250LXNpemUnLCcxMicpOw0KICAgICAgICB0LnNldEF0dHJpYnV0ZSgneCcsMjAwKTsNCiAgICAgICAgdC5zZXRBdHRyaWJ1dGUoJ3knLDEyKTsNCiAgICAgICAgdC5zZXRBdHRyaWJ1dGUoJ2ZpbGwnLCcjOTY5Njk2Jyk7DQogICAgICAgIHQudGV4dENvbnRlbnQ9dGltZTsNCiAgICAgICAgdC5zZXRBdHRyaWJ1dGUoJ2ZvbnQtc2l6ZScsJzEwJyk7DQogICAgICAgIG0uc2V0QXR0cmlidXRlKCd0cmFuc2Zvcm0nLCd0cmFuc2xhdGUoMjAsMjcpJyk7DQogICAgICAgIG0uc2V0QXR0cmlidXRlKCdmb250LXNpemUnLCcxMicpOw0KICAgICAgICBmb3IodmFyIGs9MDtrPG1lc3NhZ2VBcnIubGVuZ3RoO2srKyl7DQogICAgICAgICAgICB2YXIgdHM9ZG9jdW1lbnQuY3JlYXRlRWxlbWVudE5TKCdodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZycsJ3RzcGFuJyk7DQogICAgICAgICAgICB0cy5zZXRBdHRyaWJ1dGUoJ3gnLCcwJyk7DQogICAgICAgICAgICB0cy5zZXRBdHRyaWJ1dGUoJ3knLGsqMTYpOw0KICAgICAgICAgICAgdHMudGV4dENvbnRlbnQ9bWVzc2FnZUFycltrXTsNCiAgICAgICAgICAgIG0uYXBwZW5kQ2hpbGQodHMpOw0KICAgICAgICB9DQogICAgICAgIG8uc2V0QXR0cmlidXRlKCd0cmFuc2Zvcm0nLCd0cmFuc2xhdGUoMCwnK2hlaWdodCsnKScpOw0KICAgICAgICBvLmFwcGVuZENoaWxkKG4pOw0KICAgICAgICBvLmFwcGVuZENoaWxkKHQpOw0KICAgICAgICBvLmFwcGVuZENoaWxkKG0pOw0KICAgICAgICBjYXJyLnB1c2gobyk7DQogICAgICAgIHBvcHVwLmFwcGVuZENoaWxkKG8pOw0KICAgICAgICBoZWlnaHQ9KG1lc3NhZ2VBcnIubGVuZ3RoKzEpKjE2K2hlaWdodDsNCiAgICB9DQogICAgdmFyIHdhcnI9Z2V0Y3doKHBvcHVwKTsNCiAgICBvbGluZS5zZXRBdHRyaWJ1dGUoJ3gnLCcwJyk7DQogICAgb2xpbmUuc2V0QXR0cmlidXRlKCd5JywnMCcpOw0KICAgIHZhciBvdz13YXJyWzBdKzEwLjU7DQogICAgdmFyIG9oPXdhcnJbMV0rMzsNCiAgICBvbGluZS5zZXRBdHRyaWJ1dGUoJ3dpZHRoJyxvdyk7DQogICAgb2xpbmUuc2V0QXR0cmlidXRlKCdoZWlnaHQnLG9oKTsNCiAgICBvbGluZS5zZXRBdHRyaWJ1dGUoJ2ZpbGwnLCd3aGl0ZScpOw0KICAgIG9saW5lLnNldEF0dHJpYnV0ZSgnc3Ryb2tlJywnIzY1NjU2NScpOw0KICAgIHBvcHVwLmFwcGVuZENoaWxkKG9saW5lKTsNCiAgICB2YXIgbD1jYXJyLmxlbmd0aDsNCiAgICB3aGlsZShsLS0pew0KICAgICAgICBwb3B1cC5hcHBlbmRDaGlsZChjYXJyW2xdKTsNCiAgICB9DQogICAgcG9wdXAub25tb3VzZW92ZXI9ZnVuY3Rpb24gKCkgew0KICAgICAgICB0aGlzLnN0eWxlLmRpc3BsYXk9J2Jsb2NrJzsNCiAgICB9Ow0KICAgIHBvcHVwLm9ubW91c2VvdXQ9ZnVuY3Rpb24gKCkgew0KICAgICAgICB0aGlzLnN0eWxlLmRpc3BsYXkgPSAnbm9uZSc7DQogICAgfTsNCiAgICB2YXIgY3M9Y29tbWVudHNbaV0ucXVlcnlTZWxlY3RvcigndXNlJykuZ2V0QXR0cmlidXRlKCd0cmFuc2Zvcm0nKS5tYXRjaCgvXCgoXFMqfFxTKlxzXFMqKVwpLylbMV0uc3BsaXQoLyB8LC8pOw0KICAgIHZhciBwcz1jb21tZW50c1tpXS5wYXJlbnROb2RlLmdldEF0dHJpYnV0ZSgndHJhbnNmb3JtJykubWF0Y2goL1woKFxTKnxcUypcc1xTKilcKS8pWzFdLnNwbGl0KC8gfCwvKTsNCiAgICB2YXIgeD1wYXJzZUZsb2F0KGNzWzBdKStwYXJzZUZsb2F0KHBzWzBdKTsNCiAgICB2YXIgeT1wYXJzZUZsb2F0KHBzWzFdKTsNCiAgICB4PXgudG9zdWl0c3ZnKCk7DQogICAgeT15LnRvc3VpdHN2ZygpOw0KICAgIHBvcHVwLnNldEF0dHJpYnV0ZSgndHJhbnNmb3JtJywndHJhbnNsYXRlKCcreCsnLCcreSsnKScpOw0KICAgIHBvcHVwLnNldEF0dHJpYnV0ZSgnY29tbWVudCcsJycpOw0KICAgIHBvcHVwLnN0eWxlLmRpc3BsYXk9J25vbmUnOw0KICAgIHBvcHVwLnNldEF0dHJpYnV0ZSgnZWQ6Y29tbWVudGlkJyxjb21tZW50c1tpXS5wYXJlbnROb2RlLmlkKTsNCiAgICBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKCcjc3ZnLWNvbnRhaW5lciA+IHN2ZycpLmFwcGVuZENoaWxkKHBvcHVwKTsNCiAgICBjb21tZW50c1tpXS5vbm1vdXNlb3Zlcj1mdW5jdGlvbiAoKSB7DQogICAgICAgIHZhciBjb21tZW50aWQ9dGhpcy5wYXJlbnROb2RlLmlkOw0KICAgICAgICB0aGlzLnF1ZXJ5U2VsZWN0b3IoJ3JlY3QnKS5zdHlsZS5kaXNwbGF5PSdibG9jayc7DQogICAgICAgIGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3IoImdbZWRcXDpjb21tZW50aWQ9JyIrY29tbWVudGlkKyInXVtjb21tZW50XSIpLnN0eWxlLmRpc3BsYXk9J2Jsb2NrJzsNCiAgICB9Ow0KICAgIGNvbW1lbnRzW2ldLm9ubW91c2VvdXQ9ZnVuY3Rpb24gKCkgew0KICAgICAgICB2YXIgY29tbWVudGlkPXRoaXMucGFyZW50Tm9kZS5pZDsNCi8vICAgICAgICB3aW5kb3cuZ2V0U2VsZWN0aW9uKCkucmVtb3ZlQWxsUmFuZ2VzKCk7DQogICAgICAgIHRoaXMucXVlcnlTZWxlY3RvcigncmVjdCcpLnN0eWxlLmRpc3BsYXk9J25vbmUnOw0KICAgICAgICBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKCJnW2VkXFw6Y29tbWVudGlkPSciK2NvbW1lbnRpZCsiJ11bY29tbWVudF0iKS5zdHlsZS5kaXNwbGF5PSdub25lJzsNCiAgICB9DQp9DQovLy0tY29tbWVudA0KLy9ub3RlLS0NCmlmKCF1YSl7DQogICAgdmFyIG5vdGVzPWRvY3VtZW50LnF1ZXJ5U2VsZWN0b3JBbGwoJ2c+Z1tlZFxcOm5vdGVdJyk7DQogICAgZnVuY3Rpb24gZ2V0d2gocyxwKSB7DQogICAgICAgIHZhciBtYWlucD1kb2N1bWVudC5jcmVhdGVFbGVtZW50KCdkaXYnKTsNCiAgICAgICAgbWFpbnAuc3R5bGUuY3NzVGV4dD1zOw0KICAgICAgICBtYWlucC5zdHlsZS5kaXNwbGF5PSdpbmxpbmUtYmxvY2snOw0KICAgICAgICBtYWlucC5pbm5lckhUTUw9cDsNCiAgICAgICAgZG9jdW1lbnQuYm9keS5hcHBlbmRDaGlsZChtYWlucCk7DQogICAgICAgIHZhciB3PW1haW5wLmNsaWVudFdpZHRoOw0KICAgICAgICB2YXIgaD1tYWlucC5jbGllbnRIZWlnaHQ7DQogICAgICAgIGRvY3VtZW50LmJvZHkucmVtb3ZlQ2hpbGQobWFpbnApOw0KICAgICAgICByZXR1cm4gW3csaF0NCiAgICB9DQogICAgZm9yKHZhciBpPTA7aTxub3Rlcy5sZW5ndGg7aSsrKXsNCiAgICAgICAgdmFyIGE9bm90ZXNbaV0uZ2V0QXR0cmlidXRlKCdlZDpub3RlJyk7DQogICAgICAgIHZhciBtYWlucD1hLm1hdGNoKC88cChbXFNcc10qKTxcL3A+L2cpWzBdOw0KICAgICAgICB2YXIgbWFpbnM9YS5tYXRjaCgvc3R5bGU9IiguKj8pIi8pWzFdOw0KICAgICAgICB2YXIgb3V0PWRvY3VtZW50LmNyZWF0ZUVsZW1lbnROUygnaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnLCdnJyk7DQogICAgICAgIHZhciBvbGluZT1kb2N1bWVudC5jcmVhdGVFbGVtZW50TlMoJ2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJywncmVjdCcpOw0KICAgICAgICB2YXIgcG9wdXA9ZG9jdW1lbnQuY3JlYXRlRWxlbWVudE5TKCdodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZycsJ2ZvcmVpZ25PYmplY3QnKTsNCiAgICAgICAgdmFyIGhvdmVyPWRvY3VtZW50LmNyZWF0ZUVsZW1lbnROUygnaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnLCdyZWN0Jyk7DQogICAgICAgIGhvdmVyLnNldEF0dHJpYnV0ZSgnZmlsbCcsJyNjZGNkZmYnKTsNCiAgICAgICAgaG92ZXIuc2V0QXR0cmlidXRlKCd4JywnMCcpOw0KICAgICAgICBob3Zlci5zZXRBdHRyaWJ1dGUoJ3knLCcwJyk7DQogICAgICAgIGhvdmVyLnNldEF0dHJpYnV0ZSgnaGVpZ2h0JywnMTYnKTsNCiAgICAgICAgaG92ZXIuc2V0QXR0cmlidXRlKCd3aWR0aCcsJzE2Jyk7DQogICAgICAgIGhvdmVyLnNldEF0dHJpYnV0ZSgnZmlsbC1vcGFjaXR5JywnMC42Jyk7DQogICAgICAgIGhvdmVyLnNldEF0dHJpYnV0ZSgndHJhbnNmb3JtJyxub3Rlc1tpXS5xdWVyeVNlbGVjdG9yKCd1c2UnKS5nZXRBdHRyaWJ1dGUoJ3RyYW5zZm9ybScpKTsNCiAgICAgICAgaG92ZXIuc3R5bGUuZGlzcGxheT0nbm9uZSc7DQogICAgICAgIG5vdGVzW2ldLmFwcGVuZENoaWxkKGhvdmVyKTsNCiAgICAgICAgcG9wdXAuc3R5bGUuY3NzVGV4dD1tYWluczsNCiAgICAgICAgcG9wdXAuaW5uZXJIVE1MPW1haW5wOw0KICAgICAgICB2YXIgd2g9Z2V0d2gobWFpbnMsbWFpbnApOw0KICAgICAgICBwb3B1cC5zZXRBdHRyaWJ1dGUoJ3dpZHRoJyx3aFswXSsxNik7DQogICAgICAgIHBvcHVwLnNldEF0dHJpYnV0ZSgnaGVpZ2h0Jyx3aFsxXSs4KTsNCiAgICAgICAgcG9wdXAuc2V0QXR0cmlidXRlKCd0cmFuc2Zvcm0nLCd0cmFuc2xhdGUoOCw0KScpOw0KICAgICAgICBwb3B1cC5zdHlsZS50ZXh0QWxpZ249J2xlZnQnOw0KICAgICAgICBvbGluZS5zZXRBdHRyaWJ1dGUoJ3gnLCcwJyk7DQogICAgICAgIG9saW5lLnNldEF0dHJpYnV0ZSgneScsJzAnKTsNCiAgICAgICAgb2xpbmUuc2V0QXR0cmlidXRlKCd3aWR0aCcsd2hbMF0rMTYpOw0KICAgICAgICBvbGluZS5zZXRBdHRyaWJ1dGUoJ2hlaWdodCcsd2hbMV0rOCk7DQogICAgICAgIG9saW5lLnNldEF0dHJpYnV0ZSgnc3Ryb2tlJywnI2EyN2EwMCcpOw0KICAgICAgICBvbGluZS5zZXRBdHRyaWJ1dGUoJ2ZpbGwnLCcjZmZlNzlkJyk7DQogICAgICAgIG91dC5hcHBlbmRDaGlsZChvbGluZSk7DQogICAgICAgIG91dC5hcHBlbmRDaGlsZChwb3B1cCk7DQogICAgICAgIG91dC5zZXRBdHRyaWJ1dGUoJ25vdGUnLCcnKTsNCiAgICAgICAgb3V0LnN0eWxlLmRpc3BsYXk9J25vbmUnOw0KICAgICAgICBvdXQuc2V0QXR0cmlidXRlKCdlZDpub3RlaWQnLG5vdGVzW2ldLnBhcmVudE5vZGUuaWQpOw0KICAgICAgICBvdXQub25tb3VzZW92ZXI9ZnVuY3Rpb24gKCkgew0KICAgICAgICAgICAgdGhpcy5zdHlsZS5kaXNwbGF5PSdibG9jayc7DQogICAgICAgIH07DQogICAgICAgIG91dC5vbm1vdXNlb3V0PWZ1bmN0aW9uICgpIHsNCi8vICAgICAgICB3aW5kb3cuZ2V0U2VsZWN0aW9uID8gd2luZG93LmdldFNlbGVjdGlvbigpLnJlbW92ZVJhbmdlKHdpbmRvdy5nZXRTZWxlY3Rpb24oKS5yZSk6ZG9jdW1lbnQuc2VsZWN0aW9uLmVtcHR5KCk7DQoNCiAgICAgICAgICAgIHRoaXMuc3R5bGUuZGlzcGxheT0nbm9uZSc7DQogICAgICAgIH07DQogICAgICAgIHZhciBjcz1ub3Rlc1tpXS5xdWVyeVNlbGVjdG9yKCd1c2UnKS5nZXRBdHRyaWJ1dGUoJ3RyYW5zZm9ybScpLm1hdGNoKC9cKChcUyp8XFMqXHNcUyopXCkvKVsxXS5zcGxpdCgvIHwsLyk7DQogICAgICAgIHZhciBwcz1ub3Rlc1tpXS5wYXJlbnROb2RlLmdldEF0dHJpYnV0ZSgndHJhbnNmb3JtJykubWF0Y2goL1woKFxTKnxcUypcc1xTKilcKS8pWzFdLnNwbGl0KC8gfCwvKTsNCiAgICAgICAgdmFyIHg9cGFyc2VGbG9hdChjc1swXSkrcGFyc2VGbG9hdChwc1swXSk7DQogICAgICAgIHZhciB5PXBhcnNlRmxvYXQocHNbMV0pOw0KICAgICAgICB4PXgudG9zdWl0c3ZnKCk7DQogICAgICAgIHk9eS50b3N1aXRzdmcoKTsNCiAgICAgICAgb3V0LnNldEF0dHJpYnV0ZSgndHJhbnNmb3JtJywndHJhbnNsYXRlKCcreCsnLCcreSsnKScpOw0KICAgICAgICBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKCcjc3ZnLWNvbnRhaW5lciA+IHN2ZycpLmFwcGVuZENoaWxkKG91dCk7DQogICAgICAgIG5vdGVzW2ldLm9ubW91c2VvdmVyPWZ1bmN0aW9uICgpIHsNCiAgICAgICAgICAgIHZhciBub3RlaWQ9dGhpcy5wYXJlbnROb2RlLmlkOw0KICAgICAgICAgICAgdGhpcy5xdWVyeVNlbGVjdG9yKCdyZWN0Jykuc3R5bGUuZGlzcGxheT0nYmxvY2snOw0KICAgICAgICAgICAgZG9jdW1lbnQucXVlcnlTZWxlY3RvcigiZ1tlZFxcOm5vdGVpZD0nIitub3RlaWQrIiddW25vdGVdIikuc3R5bGUuZGlzcGxheT0nYmxvY2snOw0KICAgICAgICB9Ow0KICAgICAgICBub3Rlc1tpXS5vbm1vdXNlb3V0PWZ1bmN0aW9uICgpIHsNCiAgICAgICAgICAgIHZhciBub3RlaWQ9dGhpcy5wYXJlbnROb2RlLmlkOw0KLy8gICAgICAgIHdpbmRvdy5nZXRTZWxlY3Rpb24oKS5yZW1vdmVBbGxSYW5nZXMoKTsNCiAgICAgICAgICAgIHRoaXMucXVlcnlTZWxlY3RvcigncmVjdCcpLnN0eWxlLmRpc3BsYXk9J25vbmUnOw0KICAgICAgICAgICAgZG9jdW1lbnQucXVlcnlTZWxlY3RvcigiZ1tlZFxcOm5vdGVpZD0nIitub3RlaWQrIiddW25vdGVdIikuc3R5bGUuZGlzcGxheT0nbm9uZSc7DQogICAgICAgIH0NCiAgICB9DQp9ZWxzZXsNCiAgICBjb25zb2xlLmxvZygn5oqx5q2J77yMSUXmtY/op4jlmajkuI3mlK/mjIFub3Rl6Kej5p6Q77yM6K+35L2/55So5YW25LuW5YaF5qC45rWP6KeI5Zmo44CC6LCi6LCi77yBJykNCn0NCi8vLS1ub3RlDQovL2h5cGVybGluay0tDQp2YXIgbGlua3M9ZG9jdW1lbnQucXVlcnlTZWxlY3RvckFsbCgnZz5nW2VkXFw6aHlwZXJsaW5rXScpOw0KZnVuY3Rpb24gZ2V0bWF4bGVuKGFycixicnIpIHsNCiAgICB2YXIgbD0wOw0KICAgIHZhciBsbD0wOw0KICAgIGZvcih2YXIgaj0wO2o8YXJyLmxlbmd0aDtqKyspew0KICAgICAgICB2YXIgZT1kb2N1bWVudC5jcmVhdGVFbGVtZW50TlMoJ2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJywndGV4dCcpOw0KICAgICAgICBpZighaXNOYU4obGlua2FycltqXSkpew0KICAgICAgICAgICAgZS50ZXh0Q29udGVudD0nUGFnZS0nK2FycltqXTsNCiAgICAgICAgfWVsc2V7DQogICAgICAgICAgICBlLnRleHRDb250ZW50PWFycltqXTsNCiAgICAgICAgfQ0KICAgICAgICBlLnN0eWxlLmZvbnRTaXplPScxMnB4JzsNCiAgICAgICAgZG9jdW1lbnQuYm9keS5nZXRFbGVtZW50c0J5VGFnTmFtZSgnc3ZnJylbMF0uYXBwZW5kQ2hpbGQoZSk7DQogICAgICAgIHZhciBldz1lLmdldEJCb3goKS53aWR0aDsNCiAgICAgICAgZG9jdW1lbnQuYm9keS5nZXRFbGVtZW50c0J5VGFnTmFtZSgnc3ZnJylbMF0ucmVtb3ZlQ2hpbGQoZSk7DQogICAgICAgIHZhciBoPWRvY3VtZW50LmNyZWF0ZUVsZW1lbnROUygnaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnLCd0ZXh0Jyk7DQogICAgICAgIGgudGV4dENvbnRlbnQ9YnJyW2pdOw0KICAgICAgICBoLnN0eWxlLmZvbnRTaXplPScxMnB4JzsNCiAgICAgICAgaC5zdHlsZS5mb250V2VpZ2h0PSdib2xkJzsNCiAgICAgICAgZG9jdW1lbnQuYm9keS5nZXRFbGVtZW50c0J5VGFnTmFtZSgnc3ZnJylbMF0uYXBwZW5kQ2hpbGQoaCk7DQogICAgICAgIHZhciBodz1oLmdldEJCb3goKS53aWR0aDsNCiAgICAgICAgZG9jdW1lbnQuYm9keS5nZXRFbGVtZW50c0J5VGFnTmFtZSgnc3ZnJylbMF0ucmVtb3ZlQ2hpbGQoaCk7DQogICAgICAgIGw9ZXc+aHc/ZXc6aHc7DQogICAgICAgIGxsPWw+bGw/bDpsbDsNCiAgICB9DQogICAgcmV0dXJuIGxsOw0KfQ0KZm9yKHZhciBpPTA7aTxsaW5rcy5sZW5ndGg7aSsrKXsNCiAgICB2YXIgcG9wdXA9ZG9jdW1lbnQuY3JlYXRlRWxlbWVudE5TKCdodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZycsJ2cnKTsNCiAgICB2YXIgaG92ZXI9ZG9jdW1lbnQuY3JlYXRlRWxlbWVudE5TKCdodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZycsJ3JlY3QnKTsNCiAgICB2YXIgZGVzY2Fycj1bXTsNCiAgICB2YXIgbGlua2Fycj1bXTsNCiAgICBob3Zlci5zZXRBdHRyaWJ1dGUoJ2ZpbGwnLCcjY2RjZGZmJyk7DQogICAgaG92ZXIuc2V0QXR0cmlidXRlKCd4JywnMCcpOw0KICAgIGhvdmVyLnNldEF0dHJpYnV0ZSgneScsJzAnKTsNCiAgICBob3Zlci5zZXRBdHRyaWJ1dGUoJ2hlaWdodCcsJzE2Jyk7DQogICAgaG92ZXIuc2V0QXR0cmlidXRlKCd3aWR0aCcsJzE2Jyk7DQogICAgaG92ZXIuc2V0QXR0cmlidXRlKCdmaWxsLW9wYWNpdHknLCcwLjYnKTsNCiAgICBob3Zlci5zZXRBdHRyaWJ1dGUoJ3RyYW5zZm9ybScsbGlua3NbaV0ucXVlcnlTZWxlY3RvcigndXNlJykuZ2V0QXR0cmlidXRlKCd0cmFuc2Zvcm0nKSk7DQogICAgaG92ZXIuc3R5bGUuZGlzcGxheT0nbm9uZSc7DQogICAgbGlua3NbaV0uYXBwZW5kQ2hpbGQoaG92ZXIpOw0KICAgIC8vIGNvbnNvbGUubG9nKGxpbmtzW2ldLmdldEF0dHJpYnV0ZSgnZWQ6aHlwZXJsaW5rJykpOw0KICAgIHZhciBhPUpTT04ucGFyc2UobGlua3NbaV0uZ2V0QXR0cmlidXRlKCdlZDpoeXBlcmxpbmsnKSk7DQogICAgdmFyIGNzPWxpbmtzW2ldLnF1ZXJ5U2VsZWN0b3IoJ3VzZScpLmdldEF0dHJpYnV0ZSgndHJhbnNmb3JtJykubWF0Y2goL1woKFxTKnxcUypcc1xTKilcKS8pWzFdLnNwbGl0KC8gfCwvKTsNCiAgICB2YXIgcHM9bGlua3NbaV0ucGFyZW50Tm9kZS5nZXRBdHRyaWJ1dGUoJ3RyYW5zZm9ybScpLm1hdGNoKC9cKChcUyp8XFMqXHNcUyopXCkvKVsxXS5zcGxpdCgvIHwsLyk7DQogICAgdmFyIHg9cGFyc2VGbG9hdChjc1swXSkrcGFyc2VGbG9hdChwc1swXSk7DQogICAgdmFyIHk9cGFyc2VGbG9hdChwc1sxXSk7DQogICAgeD14LnRvc3VpdHN2ZygpOw0KICAgIHk9eS50b3N1aXRzdmcoKTsNCiAgICB2YXIgYWw9YS5sZW5ndGg7DQogICAgZm9yKHZhciBqPTA7ajxhbDtqKyspew0KICAgICAgICBsaW5rYXJyLnB1c2goYVtqXS5saW5rKTsNCiAgICAgICAgZGVzY2Fyci5wdXNoKGFbal0uZGVzYyk7DQogICAgfQ0KICAgIHBvcHVwLnNldEF0dHJpYnV0ZSgndHJhbnNmb3JtJywndHJhbnNsYXRlKCcreCsnLCcreSsnKScpOw0KICAgIHZhciBtYXg9Z2V0bWF4bGVuKGxpbmthcnIsZGVzY2Fycik7DQogICAgZm9yKHZhciBrPTA7azxhbDtrKyspew0KICAgICAgICB2YXIgYz1kb2N1bWVudC5jcmVhdGVFbGVtZW50TlMoJ2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJywnYScpOw0KICAgICAgICB2YXIgZD1kb2N1bWVudC5jcmVhdGVFbGVtZW50TlMoJ2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJywncmVjdCcpOw0KICAgICAgICB2YXIgZT1kb2N1bWVudC5jcmVhdGVFbGVtZW50TlMoJ2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJywndGV4dCcpOw0KICAgICAgICB2YXIgZj1kb2N1bWVudC5jcmVhdGVFbGVtZW50TlMoJ2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJywndGV4dCcpOw0KICAgICAgICBpZihpc05hTihsaW5rYXJyW2tdKSl7DQogICAgICAgICAgICBjLnNldEF0dHJpYnV0ZSgnaHJlZicsbGlua2FycltrXSk7DQogICAgICAgICAgICBjLnNldEF0dHJpYnV0ZSgndGFyZ2V0JywnX2JsYW5rJyk7DQogICAgICAgICAgICBlLnRleHRDb250ZW50PWxpbmthcnJba107DQogICAgICAgIH1lbHNlew0KICAgICAgICAgICAgZS50ZXh0Q29udGVudD0nUGFnZS0nK2xpbmthcnJba107DQogICAgICAgICAgICBjLnNldEF0dHJpYnV0ZSgnaHJlZicsJyMnK2xpbmthcnJba10pOw0KICAgICAgICB9DQogICAgICAgIGQuc2V0QXR0cmlidXRlKCd3aWR0aCcsbWF4KzEwKTsNCiAgICAgICAgZC5zZXRBdHRyaWJ1dGUoJ2hlaWdodCcsJzMzJyk7DQogICAgICAgIGQuc2V0QXR0cmlidXRlKCdzdHJva2UnLCcjOTk5OTk5Jyk7DQogICAgICAgIGQuc2V0QXR0cmlidXRlKCdmaWxsJywnd2hpdGUnKTsNCiAgICAgICAgZC5zZXRBdHRyaWJ1dGUoJ3knLDMzKmspOw0KICAgICAgICBmLnRleHRDb250ZW50PWRlc2NhcnJba107DQogICAgICAgIGYuc3R5bGUuZm9udFNpemU9JzEycHgnOw0KICAgICAgICBmLnN0eWxlLmZvbnRXZWlnaHQ9J2JvbGQnOw0KICAgICAgICBmLnNldEF0dHJpYnV0ZSgneCcsNSk7DQogICAgICAgIGYuc2V0QXR0cmlidXRlKCd5JywzMyprKzEyKTsNCiAgICAgICAgZS5zdHlsZS5mb250U2l6ZT0nMTJweCc7DQogICAgICAgIGUuc2V0QXR0cmlidXRlKCd5JywzMyprKzI4KTsNCiAgICAgICAgZS5zZXRBdHRyaWJ1dGUoJ3gnLDUpOw0KICAgICAgICBjLmFwcGVuZENoaWxkKGQpOw0KICAgICAgICBjLmFwcGVuZENoaWxkKGYpOw0KICAgICAgICBjLmFwcGVuZENoaWxkKGUpOw0KICAgICAgICBjLm9ubW91c2VvdmVyPWZ1bmN0aW9uICgpIHsNCiAgICAgICAgICAgIHRoaXMucXVlcnlTZWxlY3RvcigncmVjdCcpLnN0eWxlLmZpbGw9JyNlMWUxZmYnDQogICAgICAgIH07DQogICAgICAgIGMub25tb3VzZW91dD1mdW5jdGlvbiAoKSB7DQogICAgICAgICAgICB0aGlzLnF1ZXJ5U2VsZWN0b3IoJ3JlY3QnKS5zdHlsZS5maWxsPSd3aGl0ZScNCiAgICAgICAgfTsNCiAgICAgICAgcG9wdXAuYXBwZW5kQ2hpbGQoYyk7DQogICAgfQ0KICAgIHBvcHVwLnN0eWxlLmRpc3BsYXk9J25vbmUnOw0KICAgIHBvcHVwLnNldEF0dHJpYnV0ZSgnaHlwZXJsaW5rJywnJyk7DQogICAgcG9wdXAuc2V0QXR0cmlidXRlKCdlZDpsaW5raWQnLGxpbmtzW2ldLnBhcmVudE5vZGUuaWQpOw0KICAgIHBvcHVwLm9ubW91c2VvdmVyPWZ1bmN0aW9uICgpIHsNCiAgICAgICAgdGhpcy5zdHlsZS5kaXNwbGF5PSdibG9jayc7DQogICAgfTsNCiAgICBwb3B1cC5vbmNsaWNrPWZ1bmN0aW9uICgpIHsNCiAgICAgICAgdGhpcy5zdHlsZS5kaXNwbGF5PSdub25lJzsNCiAgICB9Ow0KICAgIHBvcHVwLm9ubW91c2VvdXQ9ZnVuY3Rpb24gKCkgew0KICAgICAgICB0aGlzLnN0eWxlLmRpc3BsYXk9J25vbmUnOw0KICAgIH07DQogICAgZG9jdW1lbnQucXVlcnlTZWxlY3RvcignI3N2Zy1jb250YWluZXIgPiBzdmcnKS5hcHBlbmRDaGlsZChwb3B1cCk7DQogICAgbGlua3NbaV0ub25tb3VzZW92ZXI9ZnVuY3Rpb24gKCkgew0KICAgICAgICB2YXIgbGlua2lkPXRoaXMucGFyZW50Tm9kZS5pZDsNCiAgICAgICAgdGhpcy5xdWVyeVNlbGVjdG9yKCdyZWN0Jykuc3R5bGUuZGlzcGxheT0nYmxvY2snOw0KICAgICAgICBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKCJnW2VkXFw6bGlua2lkPSciK2xpbmtpZCsiJ11baHlwZXJsaW5rXSIpLnN0eWxlLmRpc3BsYXk9J2Jsb2NrJzsNCiAgICB9DQogICAgbGlua3NbaV0ub25tb3VzZW91dD1mdW5jdGlvbiAoKSB7DQogICAgICAgIHZhciBsaW5raWQ9dGhpcy5wYXJlbnROb2RlLmlkOw0KICAgICAgICB0aGlzLnF1ZXJ5U2VsZWN0b3IoJ3JlY3QnKS5zdHlsZS5kaXNwbGF5PSdub25lJzsNCiAgICAgICAgZG9jdW1lbnQucXVlcnlTZWxlY3RvcigiZ1tlZFxcOmxpbmtpZD0nIitsaW5raWQrIiddW2h5cGVybGlua10iKS5zdHlsZS5kaXNwbGF5PSdub25lJzsNCiAgICB9DQp9DQovLy0taHlwZXJsaW5rDQovL2luaXRpYWxpemUtLQ0KdmFyIHNoYXBlPWRvY3VtZW50LnF1ZXJ5U2VsZWN0b3JBbGwoJ2dbZWRcXDp0b2d0b3BpY2lkXScpOw0KdmFyIG1JZD1kb2N1bWVudC5xdWVyeVNlbGVjdG9yQWxsKCdnW2VkXFw6dG9waWN0eXBlXScpOw0KdmFyIGRhdGFUcmVlPXt9Ow0KdmFyIGV4dHJhUmVsYT17fTsNCnZhciBjaGVja0lEPScnOw0KZm9yKHZhciBpPTA7aTxtSWQubGVuZ3RoO2krKyl7DQogICAgdmFyIHR5cGU9bUlkW2ldLmdldEF0dHJpYnV0ZSgnZWQ6dG9waWN0eXBlJyk7DQogICAgdmFyIHNpZD1tSWRbaV0uaWQ7DQogICAgaWYodHlwZSE9PSdjYWxsb3V0Jyl7DQogICAgICAgIGluaXQoc2lkLGRhdGFUcmVlKQ0KICAgIH0NCn0NCmZ1bmN0aW9uIGluaXQoaWQsIG9iaikgew0KICAgIHZhciBjaGlsZHMgPSBkb2N1bWVudC5xdWVyeVNlbGVjdG9yQWxsKCJnW2VkXFw6cGFyZW50aWQ9JyIgKyBpZCArICInXTpub3QoW2VkXFw6dG9waWN0eXBlXSkiKTsNCiAgICB2YXIgY2FsbHMgPSBkb2N1bWVudC5xdWVyeVNlbGVjdG9yQWxsKCJnW2VkXFw6cGFyZW50aWQ9JyIgKyBpZCArICInXVtlZFxcOnRvcGljdHlwZV0iKTsNCiAgICB2YXIgc3VtbWFyeSA9IGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3JBbGwoInBhdGhbZWRcXDpwYXJlbnRpZCo9JyIgKyBpZCArICInXVtlZFxcOnR5cGU9J3N1bW1hcnknXSIpOw0KICAgIHZhciBib3VuZGFyeT0gZG9jdW1lbnQucXVlcnlTZWxlY3RvckFsbCgicGF0aFtlZFxcOnBhcmVudGlkKj0nIiArIGlkICsgIiddW2VkXFw6dHlwZT0nYm91bmRhcnknXSIpOw0KICAgIHZhciByZWxhZnJvbT1kb2N1bWVudC5xdWVyeVNlbGVjdG9yQWxsKCJnW2VkXFw6ZnJvbWlkKj0nIiArIGlkICsgIiddW2VkXFw6dHlwZT0ncmVsYXRpb24nXSIpOw0KICAgIHZhciByZWxhdG89ZG9jdW1lbnQucXVlcnlTZWxlY3RvckFsbCgiZ1tlZFxcOnRvaWQqPSciICsgaWQgKyAiJ11bZWRcXDp0eXBlPSdyZWxhdGlvbiddIik7DQogICAgb2JqWyJtIiArIGlkXSA9IHt9Ow0KICAgIHZhciB0eXBlID0gZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoaWQpLmdldEF0dHJpYnV0ZSgnZWQ6dG9waWN0eXBlJyk7DQogICAgdmFyIGl3PWRvY3VtZW50LmdldEVsZW1lbnRCeUlkKGlkKS5nZXRBdHRyaWJ1dGUoJ2VkOndpZHRoJyk7DQogICAgdmFyIGloPWRvY3VtZW50LmdldEVsZW1lbnRCeUlkKGlkKS5nZXRBdHRyaWJ1dGUoJ2VkOmhlaWdodCcpOw0KICAgIGlmICh0eXBlKSB7DQogICAgICAgIG9ialsibSIgKyBpZF0udHlwZSA9IHR5cGU7DQogICAgfQ0KICAgIGlmKGl3JiZpaCl7DQogICAgICAgIG9ialsibSIgKyBpZF0ud2lkdGggPWl3Ow0KICAgICAgICBvYmpbIm0iICsgaWRdLmhlaWdodCA9aWg7DQogICAgfQ0KICAgIGlmIChyZWxhZnJvbS5sZW5ndGggIT09IDApIHsNCiAgICAgICAgb2JqWyJtIiArIGlkXS5yZWxhZnJvbSA9IHt9Ow0KICAgICAgICBmb3IgKHZhciBpID0gMDsgaSA8IHJlbGFmcm9tLmxlbmd0aDsgaSsrKSB7DQogICAgICAgICAgICB2YXIgaW5kZXhpZCA9IHJlbGFmcm9tW2ldLmlkOw0KICAgICAgICAgICAgdmFyIHRvaWQgPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZChpbmRleGlkKS5nZXRBdHRyaWJ1dGUoJ2VkOnRvaWQnKTsNCiAgICAgICAgICAgIGlmIChleHRyYVJlbGFbaW5kZXhpZF0gPT09IHVuZGVmaW5lZCkgew0KICAgICAgICAgICAgICAgIGV4dHJhUmVsYVtpbmRleGlkXSA9IHsNCiAgICAgICAgICAgICAgICAgICAgaWQ6IGluZGV4aWQsDQogICAgICAgICAgICAgICAgICAgIGZyb21pZDogaWQsDQogICAgICAgICAgICAgICAgICAgIHRvaWQ6IHRvaWQsDQogICAgICAgICAgICAgICAgICAgIGlzQzogZmFsc2UNCiAgICAgICAgICAgICAgICB9Ow0KICAgICAgICAgICAgfQ0KICAgICAgICAgICAgb2JqWyJtIiArIGlkXS5yZWxhZnJvbVtpbmRleGlkXT17fTsNCiAgICAgICAgICAgIG9ialsibSIgKyBpZF0ucmVsYWZyb20uZGlzcGxheT1kb2N1bWVudC5nZXRFbGVtZW50QnlJZChpZCkuc3R5bGUuZGlzcGxheSAhPT0gJ25vbmUnPydibG9jayc6J25vbmUnOw0KICAgICAgICB9DQogICAgfQ0KICAgIGlmIChyZWxhdG8ubGVuZ3RoICE9PSAwKSB7DQogICAgICAgIG9ialsibSIgKyBpZF0ucmVsYXRvID0ge307DQogICAgICAgIGZvciAodmFyIGkgPSAwOyBpIDwgcmVsYXRvLmxlbmd0aDsgaSsrKSB7DQogICAgICAgICAgICB2YXIgaW5kZXhpZD1yZWxhdG9baV0uaWQ7DQogICAgICAgICAgICB2YXIgZnJvbWlkPWRvY3VtZW50LmdldEVsZW1lbnRCeUlkKGluZGV4aWQpLmdldEF0dHJpYnV0ZSgnZWQ6ZnJvbWlkJyk7DQogICAgICAgICAgICBpZihleHRyYVJlbGFbaW5kZXhpZF0gPT09IHVuZGVmaW5lZCl7DQogICAgICAgICAgICAgICAgZXh0cmFSZWxhW2luZGV4aWRdPXsNCiAgICAgICAgICAgICAgICAgICAgaWQ6aW5kZXhpZCwNCiAgICAgICAgICAgICAgICAgICAgZnJvbWlkOmZyb21pZCwNCiAgICAgICAgICAgICAgICAgICAgdG9pZDppZCwNCiAgICAgICAgICAgICAgICAgICAgaXNDOmZhbHNlDQogICAgICAgICAgICAgICAgfTsNCiAgICAgICAgICAgIH0NCiAgICAgICAgICAgIG9ialsibSIgKyBpZF0ucmVsYXRvW2luZGV4aWRdPXt9Ow0KICAgICAgICAgICAgb2JqWyJtIiArIGlkXS5yZWxhdG8uZGlzcGxheT1kb2N1bWVudC5nZXRFbGVtZW50QnlJZChpZCkuc3R5bGUuZGlzcGxheSAhPT0gJ25vbmUnPydibG9jayc6J25vbmUnOw0KICAgICAgICB9DQogICAgfQ0KICAgIGlmIChjaGlsZHMubGVuZ3RoICE9PSAwKSB7DQogICAgICAgIG9ialsibSIgKyBpZF0uY2hpbGQgPSB7fTsNCiAgICAgICAgaWYgKGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3IoImdbZWRcXDp0b2d0b3BpY2lkPSciICsgaWQgKyAiJ10iKSkgew0KICAgICAgICAgICAgLy8gY29uc29sZS5sb2coZG9jdW1lbnQucXVlcnlTZWxlY3RvcigiZ1tlZFxcOnRvZ3RvcGljaWQ9JyIgKyBpZCArICInXSIpLmNoaWxkTm9kZXNbMF0uZ2V0QXR0cmlidXRlKCd4bGluazpocmVmJykpOw0KICAgICAgICAgICAgdmFyIHRvZyA9IGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3IoImdbZWRcXDp0b2d0b3BpY2lkPSciICsgaWQgKyAiJ10iKS5jaGlsZHJlblswXS5nZXRBdHRyaWJ1dGUoJ3hsaW5rOmhyZWYnKS5zbGljZSgxKTsNCiAgICAgICAgICAgIG9ialsibSIgKyBpZF0udG9ndHlwZSA9IHRvZzsNCiAgICAgICAgfQ0KICAgICAgICBmb3IgKHZhciBpID0gMDsgaSA8IGNoaWxkcy5sZW5ndGg7IGkrKykgew0KICAgICAgICAgICAgdmFyIGNpZCA9IGNoaWxkc1tpXS5pZDsNCiAgICAgICAgICAgIGluaXQoY2lkLCBvYmpbIm0iICsgaWRdLmNoaWxkKTsNCiAgICAgICAgfQ0KICAgIH0NCiAgICBpZiAoY2FsbHMubGVuZ3RoICE9PSAwKSB7DQogICAgICAgIG9ialsibSIgKyBpZF0uY2FsbCA9IHt9Ow0KICAgICAgICBmb3IgKHZhciBpID0gMDsgaSA8IGNhbGxzLmxlbmd0aDsgaSsrKSB7DQogICAgICAgICAgICB2YXIgY2lkID0gY2FsbHNbaV0uaWQ7DQogICAgICAgICAgICBpbml0KGNpZCwgb2JqWyJtIiArIGlkXS5jYWxsKTsNCiAgICAgICAgfQ0KICAgIH0NCiAgICBpZiAoYm91bmRhcnkubGVuZ3RoICE9PSAwKSB7DQogICAgICAgIG9ialsibSIgKyBpZF0uYm91bmRhcnkgPSB7fTsNCiAgICAgICAgZm9yICh2YXIgaSA9IDA7IGkgPCBib3VuZGFyeS5sZW5ndGg7IGkrKykgew0KICAgICAgICAgICAgdmFyIGNpZCA9Ym91bmRhcnlbaV0uaWQ7DQogICAgICAgICAgICBpbml0KGNpZCwgb2JqWyJtIiArIGlkXS5ib3VuZGFyeSk7DQogICAgICAgIH0NCiAgICB9DQogICAgaWYgKHN1bW1hcnkubGVuZ3RoICE9PSAwKSB7DQogICAgICAgIG9ialsibSIgKyBpZF0uc3VtbWFyeSA9IHt9Ow0KICAgICAgICBmb3IgKHZhciBpID0gMDsgaSA8IHN1bW1hcnkubGVuZ3RoOyBpKyspIHsNCiAgICAgICAgICAgIHZhciBjaWQgPSBzdW1tYXJ5W2ldLmlkOw0KICAgICAgICAgICAgaW5pdChjaWQsIG9ialsibSIgKyBpZF0uc3VtbWFyeSk7DQogICAgICAgIH0NCiAgICB9DQp9DQovLy0taW5pdGlhbGl6ZQ0KLy90b2dnbGVkaXNwbGF5LS0NCnZhciBjaGFpbkFycj1bXTsNCmZ1bmN0aW9uIGdldGNoYWluKGlkKXsNCiAgICBjaGFpbkFyci51bnNoaWZ0KCdtJytpZCk7DQogICAgdmFyIHBhcmVudD1kb2N1bWVudC5nZXRFbGVtZW50QnlJZChpZCkuZ2V0QXR0cmlidXRlKCdlZDpwYXJlbnRpZCcpOw0KICAgIGlmKCFwYXJlbnQpew0KICAgICAgICByZXR1cm47DQogICAgfQ0KICAgIGdldGNoYWluKHBhcmVudCk7DQp9DQpmdW5jdGlvbiBnZXRvYmooaWQpIHsNCiAgICBjaGFpbkFycj1bXTsNCiAgICBnZXRjaGFpbihpZCk7DQogICAgdmFyIG1haW49Y2hhaW5BcnJbMF07DQogICAgaWYoY2hhaW5BcnIubGVuZ3RoPjEpew0KICAgICAgICB2YXIgb2JqPWRhdGFUcmVlW21haW5dOw0KICAgICAgICAvLyBjb25zb2xlLmxvZyhjaGFpbkFycik7DQogICAgICAgIGZvcih2YXIgaT0xO2k8Y2hhaW5BcnIubGVuZ3RoO2krKykgew0KICAgICAgICAgICAgdmFyIGEgPSBjaGFpbkFycltpXTsNCiAgICAgICAgICAgIGZvcih2YXIgaj0wO2o8T2JqZWN0LmtleXMob2JqKS5sZW5ndGg7aisrKXsNCiAgICAgICAgICAgICAgICB2YXIgY29iaj0gb2JqW09iamVjdC5rZXlzKG9iailbal1dW2FdOw0KICAgICAgICAgICAgICAgIGlmKGNvYmopew0KICAgICAgICAgICAgICAgICAgICBvYmo9Y29iajsNCiAgICAgICAgICAgICAgICAgICAgY29udGludWUNCiAgICAgICAgICAgICAgICB9DQogICAgICAgICAgICB9DQogICAgICAgIH0NCiAgICAgICAgcmV0dXJuIG9iag0KICAgIH1lbHNlew0KICAgICAgICB2YXIgb2JqPWRhdGFUcmVlW21haW5dOw0KICAgICAgICByZXR1cm4gb2JqDQogICAgfQ0KDQp9DQpmb3IodmFyIGk9MDtpPHNoYXBlLmxlbmd0aDtpKyspew0KICAgIHNoYXBlW2ldLm9uY2xpY2s9ZnVuY3Rpb24gKCkgew0KICAgICAgICB2YXIgaWQ9TnVtYmVyKHRoaXMuZ2V0QXR0cmlidXRlKCdlZDp0b2d0b3BpY2lkJykpOw0KICAgICAgICB2YXIgb2JqPWdldG9iaihpZCk7DQoNCiAgICAgICAgdmFyIHR5cGU9b2JqLnRvZ3R5cGU9PT0nbWludXMnPydwbHVzJzonbWludXMnOw0KICAgICAgICB2YXIgZGlzcGxheT1vYmoudG9ndHlwZT09PSdtaW51cyc/J25vbmUnOidibG9jayc7DQogICAgICAgIHRoaXMuY2hpbGRyZW5bMF0uc2V0QXR0cmlidXRlKCd4bGluazpocmVmJywnIycrdHlwZSk7DQogICAgICAgIG9iai50b2d0eXBlPXR5cGU7DQogICAgICAgIGNoZWNrSUQ9b2JqOw0KDQogICAgICAgIHV0ZChvYmosaWQsZGlzcGxheSk7DQogICAgICAgIGV4dHJhUmVsYUZpbigpOw0KICAgIH0NCn0NCmZ1bmN0aW9uIHV0ZChvYmosaWQsc2hvdyxvYykgew0KDQogICAgdmFyIHBzaG93PWRvY3VtZW50LmdldEVsZW1lbnRCeUlkKGlkKS5zdHlsZS5kaXNwbGF5IT09ICdub25lJz8nYmxvY2snOidub25lJzsNCiAgICBpZiAob2JqLnJlbGFmcm9tKXsNCiAgICAgICAgaWYob2JqLnJlbGFmcm9tLmRpc3BsYXkhPT0gcHNob3cpew0KICAgICAgICAgICAgdmFyIHJlbGFmcm9tcz1PYmplY3Qua2V5cyhvYmoucmVsYWZyb20pOw0KICAgICAgICAgICAgcmVsYWZyb21zLnNwbGljZShyZWxhZnJvbXMuaW5kZXhPZignZGlzcGxheScpLDEpOw0KICAgICAgICAgICAgZm9yKHZhciBrPTA7azxyZWxhZnJvbXMubGVuZ3RoO2srKyl7DQogICAgICAgICAgICAgICAgdmFyIGQ9cmVsYWZyb21zW2tdOw0KICAgICAgICAgICAgICAgIGV4dHJhUmVsYVtkXS5pc0M9dHJ1ZTsNCiAgICAgICAgICAgIH0NCiAgICAgICAgICAgIG9iai5yZWxhZnJvbS5kaXNwbGF5ID0gcHNob3c7DQogICAgICAgIH0NCiAgICB9DQogICAgaWYgKG9iai5yZWxhdG8pew0KICAgICAgICBpZihvYmoucmVsYXRvLmRpc3BsYXkhPT0gcHNob3cpew0KICAgICAgICAgICAgdmFyIHJlbGF0b3M9T2JqZWN0LmtleXMob2JqLnJlbGF0byk7DQogICAgICAgICAgICByZWxhdG9zLnNwbGljZShyZWxhdG9zLmluZGV4T2YoJ2Rpc3BsYXknKSwxKTsNCiAgICAgICAgICAgIGZvcih2YXIgaz0wO2s8cmVsYXRvcy5sZW5ndGg7aysrKXsNCiAgICAgICAgICAgICAgICB2YXIgZD1yZWxhdG9zW2tdOw0KICAgICAgICAgICAgICAgIGV4dHJhUmVsYVtkXS5pc0M9dHJ1ZTsNCiAgICAgICAgICAgIH0NCiAgICAgICAgICAgIG9iai5yZWxhdG8uZGlzcGxheSA9IHBzaG93Ow0KICAgICAgICB9DQogICAgfQ0KICAgIGlmKG9iai5jYWxsKXsNCiAgICAgICAgdmFyIGNhbGxzPU9iamVjdC5rZXlzKG9iai5jYWxsKTsNCiAgICAgICAgaWYoY2hlY2tJRCE9PW9iail7DQogICAgICAgICAgICBmb3IodmFyIGk9MDtpIDwgY2FsbHMubGVuZ3RoO2krKyl7DQogICAgICAgICAgICAgICAgdmFyIGE9Y2FsbHNbaV0uc2xpY2UoMSk7DQogICAgICAgICAgICAgICAgdmFyIGI9b2JqLmNhbGxbY2FsbHNbaV1dOw0KICAgICAgICAgICAgICAgIHZhciBjPWIudG9ndHlwZTsNCiAgICAgICAgICAgICAgICBkb2N1bWVudC5nZXRFbGVtZW50QnlJZChhKS5zdHlsZS5kaXNwbGF5PXNob3c7DQogICAgICAgICAgICAgICAgaWYgKGIucmVsYWZyb20mJiFjKXsNCiAgICAgICAgICAgICAgICAgICAgaWYoYi5yZWxhZnJvbS5kaXNwbGF5IT09IHNob3cpew0KICAgICAgICAgICAgICAgICAgICAgICAgdmFyIHJlbGFmcm9tcz1PYmplY3Qua2V5cyhiLnJlbGFmcm9tKTsNCiAgICAgICAgICAgICAgICAgICAgICAgIHJlbGFmcm9tcy5zcGxpY2UocmVsYWZyb21zLmluZGV4T2YoJ2Rpc3BsYXknKSwxKTsNCiAgICAgICAgICAgICAgICAgICAgICAgIGZvcih2YXIgaz0wO2s8cmVsYWZyb21zLmxlbmd0aDtrKyspew0KICAgICAgICAgICAgICAgICAgICAgICAgICAgIHZhciBkPXJlbGFmcm9tc1trXTsNCiAgICAgICAgICAgICAgICAgICAgICAgICAgICBleHRyYVJlbGFbZF0uaXNDPXRydWU7DQogICAgICAgICAgICAgICAgICAgICAgICB9DQogICAgICAgICAgICAgICAgICAgICAgICBiLnJlbGFmcm9tLmRpc3BsYXkgPSBzaG93Ow0KICAgICAgICAgICAgICAgICAgICB9DQogICAgICAgICAgICAgICAgfQ0KICAgICAgICAgICAgICAgIGlmIChiLnJlbGF0byYmIWMpew0KICAgICAgICAgICAgICAgICAgICBpZihiLnJlbGF0by5kaXNwbGF5IT09IHNob3cpew0KICAgICAgICAgICAgICAgICAgICAgICAgdmFyIHJlbGF0b3M9T2JqZWN0LmtleXMoYi5yZWxhdG8pOw0KICAgICAgICAgICAgICAgICAgICAgICAgcmVsYXRvcy5zcGxpY2UocmVsYXRvcy5pbmRleE9mKCdkaXNwbGF5JyksMSk7DQogICAgICAgICAgICAgICAgICAgICAgICBmb3IodmFyIGs9MDtrPHJlbGF0b3MubGVuZ3RoO2srKyl7DQogICAgICAgICAgICAgICAgICAgICAgICAgICAgdmFyIGQ9cmVsYXRvc1trXTsNCiAgICAgICAgICAgICAgICAgICAgICAgICAgICBleHRyYVJlbGFbZF0uaXNDPXRydWU7DQogICAgICAgICAgICAgICAgICAgICAgICB9DQogICAgICAgICAgICAgICAgICAgICAgICBiLnJlbGF0by5kaXNwbGF5ID0gc2hvdzsNCiAgICAgICAgICAgICAgICAgICAgfQ0KICAgICAgICAgICAgICAgIH0NCiAgICAgICAgICAgICAgICBpZihjKXsNCiAgICAgICAgICAgICAgICAgICAgZG9jdW1lbnQucXVlcnlTZWxlY3RvcigiZ1tlZFxcOnRvZ3RvcGljaWQ9JyIrYSsiJ10iKS5zdHlsZS5kaXNwbGF5PXNob3c7DQogICAgICAgICAgICAgICAgICAgIGlmKGM9PT0nbWludXMnKXsNCiAgICAgICAgICAgICAgICAgICAgICAgIHV0ZChiLGEsc2hvdykNCiAgICAgICAgICAgICAgICAgICAgfQ0KICAgICAgICAgICAgICAgICAgICBpZiAoKGIuY2FsbHx8Yi5ib3VuZGFyeXx8Yi5zdW1tYXJ5KSYmYz09PSdwbHVzJykgew0KICAgICAgICAgICAgICAgICAgICAgICAgdXRkKGIsYSxzaG93LHRydWUpDQogICAgICAgICAgICAgICAgICAgIH0NCiAgICAgICAgICAgICAgICB9DQogICAgICAgICAgICAgICAgaWYoYi5jYWxsJiYhYykgew0KICAgICAgICAgICAgICAgICAgICB1dGQoYixhLHNob3csdHJ1ZSkNCiAgICAgICAgICAgICAgICB9DQogICAgICAgICAgICAgICAgaWYgKGIuc3VtbWFyeSYmIWMpIHsNCiAgICAgICAgICAgICAgICAgICAgdXRkKGIsYSxzaG93KQ0KICAgICAgICAgICAgICAgIH0NCiAgICAgICAgICAgICAgICBpZiAoYi5ib3VuZGFyeSYmIWMpIHsNCiAgICAgICAgICAgICAgICAgICAgdXRkKGIsYSxzaG93KQ0KICAgICAgICAgICAgICAgIH0NCg0KICAgICAgICAgICAgfQ0KICAgICAgICB9DQogICAgfQ0KICAgIGlmKG9iai5zdW1tYXJ5KXsNCiAgICAgICAgdmFyIHN1bW1hcnlzPU9iamVjdC5rZXlzKG9iai5zdW1tYXJ5KTsNCiAgICAgICAgaWYoKGNoZWNrSUQhPT1vYmomJihvYmoudG9ndHlwZT09PSdtaW51cyd8fCFvYmoudG9ndHlwZSkpfHxjaGVja0lEPT09b2JqKXsNCiAgICAgICAgICAgIGZvcih2YXIgaT0wO2k8c3VtbWFyeXMubGVuZ3RoO2krKyl7DQogICAgICAgICAgICAgICAgdmFyIGE9c3VtbWFyeXNbaV0uc2xpY2UoMSk7DQogICAgICAgICAgICAgICAgdmFyIGI9b2JqLnN1bW1hcnlbc3VtbWFyeXNbaV1dOw0KICAgICAgICAgICAgICAgIC8vIGNvbnNvbGUubG9nKGEpOw0KICAgICAgICAgICAgICAgIGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKGEpLnN0eWxlLmRpc3BsYXk9c2hvdzsNCi8vICAgICAgICAgICAgICAgIGlmKGMpew0KLy8gICAgICAgICAgICAgICAgICAgIGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3IoImdbZWRcXDp0b2d0b3BpY2lkPSciK2ErIiddIikuc3R5bGUuZGlzcGxheT1zaG93Ow0KLy8gICAgICAgICAgICAgICAgICAgIGlmKGM9PT0nbWludXMnKXsNCi8vICAgICAgICAgICAgICAgICAgICAgICAgdXRkKGIsc2hvdykNCi8vICAgICAgICAgICAgICAgICAgICB9DQovLyAgICAgICAgICAgICAgICAgICAgaWYgKGIuY2FsbCYmYz09PSdwbHVzJykgew0KLy8gICAgICAgICAgICAgICAgICAgICAgICB1dGQoYixzaG93LHRydWUpDQovLyAgICAgICAgICAgICAgICAgICAgfQ0KLy8gICAgICAgICAgICAgICAgfQ0KLy8gICAgICAgICAgICAgICAgaWYoYi5jYWxsJiYhYykgew0KLy8gICAgICAgICAgICAgICAgICAgIHV0ZChiLHNob3csdHJ1ZSkNCi8vICAgICAgICAgICAgICAgIH0NCiAgICAgICAgICAgICAgICBpZihPYmplY3Qua2V5cyhiKS5sZW5ndGghPT0wKXsNCiAgICAgICAgICAgICAgICAgICAgdXRkKGIsYSxzaG93KQ0KICAgICAgICAgICAgICAgIH0NCiAgICAgICAgICAgIH0NCiAgICAgICAgfQ0KICAgIH0NCiAgICBpZihvYmouYm91bmRhcnkpew0KICAgICAgICB2YXIgYm91bmRhcnlzPU9iamVjdC5rZXlzKG9iai5ib3VuZGFyeSk7DQogICAgICAgIGlmKGNoZWNrSUQhPT1vYmopew0KICAgICAgICAgICAgZm9yKHZhciBpPTA7aTxib3VuZGFyeXMubGVuZ3RoO2krKyl7DQogICAgICAgICAgICAgICAgdmFyIGE9Ym91bmRhcnlzW2ldLnNsaWNlKDEpOw0KICAgICAgICAgICAgICAgIHZhciBiPW9iai5ib3VuZGFyeVtib3VuZGFyeXNbaV1dOw0KICAgICAgICAgICAgICAgIC8vIGNvbnNvbGUubG9nKGEpOw0KICAgICAgICAgICAgICAgIGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKGEpLnN0eWxlLmRpc3BsYXk9c2hvdzsNCi8vICAgICAgICAgICAgICAgIGlmKGMpew0KLy8gICAgICAgICAgICAgICAgICAgIGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3IoImdbZWRcXDp0b2d0b3BpY2lkPSciK2ErIiddIikuc3R5bGUuZGlzcGxheT1zaG93Ow0KLy8gICAgICAgICAgICAgICAgICAgIGlmKGM9PT0nbWludXMnKXsNCi8vICAgICAgICAgICAgICAgICAgICAgICAgdXRkKGIsc2hvdykNCi8vICAgICAgICAgICAgICAgICAgICB9DQovLyAgICAgICAgICAgICAgICAgICAgaWYgKGIuY2FsbCYmYz09PSdwbHVzJykgew0KLy8gICAgICAgICAgICAgICAgICAgICAgICB1dGQoYixzaG93LHRydWUpDQovLyAgICAgICAgICAgICAgICAgICAgfQ0KLy8gICAgICAgICAgICAgICAgfQ0KLy8gICAgICAgICAgICAgICAgaWYoYi5jYWxsJiYhYykgew0KLy8gICAgICAgICAgICAgICAgICAgIHV0ZChiLHNob3csdHJ1ZSkNCi8vICAgICAgICAgICAgICAgIH0NCiAgICAgICAgICAgICAgICBpZihPYmplY3Qua2V5cyhiKS5sZW5ndGghPT0wKXsNCiAgICAgICAgICAgICAgICAgICAgdXRkKGIsYSxzaG93KQ0KICAgICAgICAgICAgICAgIH0NCiAgICAgICAgICAgIH0NCiAgICAgICAgfQ0KICAgIH0NCiAgICBpZighb2MmJm9iai5jaGlsZCkgew0KICAgICAgICB2YXIgY2hpbGRzID0gT2JqZWN0LmtleXMob2JqLmNoaWxkKTsNCiAgICAgICAgZm9yICh2YXIgaSA9IDA7IGkgPCBjaGlsZHMubGVuZ3RoOyBpKyspIHsNCiAgICAgICAgICAgIHZhciBhID0gY2hpbGRzW2ldLnNsaWNlKDEpOw0KICAgICAgICAgICAgdmFyIGIgPSBvYmouY2hpbGRbY2hpbGRzW2ldXTsNCiAgICAgICAgICAgIHZhciBjID0gYi50b2d0eXBlOw0KICAgICAgICAgICAgZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoYSkuc3R5bGUuZGlzcGxheSA9IHNob3c7DQogICAgICAgICAgICBpZiAoYi5yZWxhZnJvbSYmIWMpew0KICAgICAgICAgICAgICAgIGlmKGIucmVsYWZyb20uZGlzcGxheSE9PSBzaG93KXsNCiAgICAgICAgICAgICAgICAgICAgdmFyIHJlbGFmcm9tcz1PYmplY3Qua2V5cyhiLnJlbGFmcm9tKTsNCiAgICAgICAgICAgICAgICAgICAgcmVsYWZyb21zLnNwbGljZShyZWxhZnJvbXMuaW5kZXhPZignZGlzcGxheScpLDEpOw0KICAgICAgICAgICAgICAgICAgICBmb3IodmFyIGs9MDtrPHJlbGFmcm9tcy5sZW5ndGg7aysrKXsNCiAgICAgICAgICAgICAgICAgICAgICAgIHZhciBkPXJlbGFmcm9tc1trXTsNCiAgICAgICAgICAgICAgICAgICAgICAgIGV4dHJhUmVsYVtkXS5pc0M9dHJ1ZTsNCiAgICAgICAgICAgICAgICAgICAgfQ0KICAgICAgICAgICAgICAgICAgICBiLnJlbGFmcm9tLmRpc3BsYXkgPSBzaG93Ow0KICAgICAgICAgICAgICAgIH0NCiAgICAgICAgICAgIH0NCiAgICAgICAgICAgIGlmIChiLnJlbGF0byYmIWMpew0KICAgICAgICAgICAgICAgIGlmKGIucmVsYXRvLmRpc3BsYXkhPT0gc2hvdyl7DQogICAgICAgICAgICAgICAgICAgIHZhciByZWxhdG9zPU9iamVjdC5rZXlzKGIucmVsYXRvKTsNCiAgICAgICAgICAgICAgICAgICAgcmVsYXRvcy5zcGxpY2UocmVsYXRvcy5pbmRleE9mKCdkaXNwbGF5JyksMSk7DQogICAgICAgICAgICAgICAgICAgIGZvcih2YXIgaz0wO2s8cmVsYXRvcy5sZW5ndGg7aysrKXsNCiAgICAgICAgICAgICAgICAgICAgICAgIHZhciBkPXJlbGF0b3Nba107DQogICAgICAgICAgICAgICAgICAgICAgICBleHRyYVJlbGFbZF0uaXNDPXRydWU7DQogICAgICAgICAgICAgICAgICAgIH0NCiAgICAgICAgICAgICAgICAgICAgYi5yZWxhdG8uZGlzcGxheSA9IHNob3c7DQogICAgICAgICAgICAgICAgfQ0KICAgICAgICAgICAgfQ0KICAgICAgICAgICAgaWYgKGMpIHsNCiAgICAgICAgICAgICAgICBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKCJnW2VkXFw6dG9ndG9waWNpZD0nIiArIGEgKyAiJ10iKS5zdHlsZS5kaXNwbGF5ID0gc2hvdzsNCiAgICAgICAgICAgICAgICBpZiAoYyA9PT0gJ21pbnVzJykgew0KICAgICAgICAgICAgICAgICAgICB1dGQoYixhLHNob3cpDQogICAgICAgICAgICAgICAgfQ0KICAgICAgICAgICAgICAgIGlmICgoYi5jYWxsfHxiLmJvdW5kYXJ5fHxiLnN1bW1hcnkpJiZjPT09J3BsdXMnKSB7DQogICAgICAgICAgICAgICAgICAgIHV0ZChiLGEsc2hvdyx0cnVlKQ0KICAgICAgICAgICAgICAgIH0NCiAgICAgICAgICAgIH0NCiAgICAgICAgICAgIGlmIChiLmNhbGwmJiFjKSB7DQogICAgICAgICAgICAgICAgdXRkKGIsYSxzaG93LHRydWUpDQogICAgICAgICAgICB9DQogICAgICAgICAgICBpZiAoYi5zdW1tYXJ5JiYhYykgew0KICAgICAgICAgICAgICAgIHV0ZChiLGEsc2hvdykNCiAgICAgICAgICAgIH0NCiAgICAgICAgICAgIGlmIChiLmJvdW5kYXJ5JiYhYykgew0KICAgICAgICAgICAgICAgIHV0ZChiLGEsc2hvdykNCiAgICAgICAgICAgIH0NCiAgICAgICAgfQ0KICAgIH0NCn0NCg0KZnVuY3Rpb24gZXh0cmFSZWxhRmluKCkgew0KICAgIHZhciBleHRyYWtleXM9T2JqZWN0LmtleXMoZXh0cmFSZWxhKTsNCiAgICBmb3IodmFyIGk9MDtpPGV4dHJha2V5cy5sZW5ndGg7aSsrKXsNCiAgICAgICAgdmFyIGV4dHJhT2JqPWV4dHJhUmVsYVtleHRyYWtleXNbaV1dOw0KICAgICAgICBpZihleHRyYU9iai5pc0MgPT09IHRydWUpew0KICAgICAgICAgICAgdmFyIGZzaG93PWRvY3VtZW50LmdldEVsZW1lbnRCeUlkKGV4dHJhT2JqLmZyb21pZCkuc3R5bGUuZGlzcGxheSAhPT0nbm9uZSc/IHRydWU6IGZhbHNlOw0KICAgICAgICAgICAgdmFyIHRzaG93PWRvY3VtZW50LmdldEVsZW1lbnRCeUlkKGV4dHJhT2JqLnRvaWQpLnN0eWxlLmRpc3BsYXkgIT09J25vbmUnPyB0cnVlOiBmYWxzZTsNCiAgICAgICAgICAgIGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKGV4dHJhT2JqLmlkKS5zdHlsZS5kaXNwbGF5PWZzaG93ICYmIHRzaG93PyAnYmxvY2snOiAnbm9uZSc7DQogICAgICAgICAgICBleHRyYVJlbGFbZXh0cmFrZXlzW2ldXS5pc0MgPSBmYWxzZTsNCiAgICAgICAgfQ0KICAgIH0NCn0='))</script>
+  </body>
+</html>

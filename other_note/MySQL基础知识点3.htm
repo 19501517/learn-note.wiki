@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<!-- saved from url=(0016)http://localhost -->
+<html>
+  <head>
+    <meta charset="utf-8"/>
+    <meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+    <title>MySQL基础知识点3</title>
+    <style>
+        body{
+            margin: 0;
+        }
+        #content-info{
+            width: auto;
+            margin: 0 auto;
+            text-align: center;
+        }
+        #author-info{
+            white-space: nowrap;
+            text-overflow: ellipsis;
+            overflow: hidden;
+        }
+        #title{
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            overflow: hidden;
+            padding-top: 10px;
+            margin-bottom: 2px;
+            font-size: 34px;
+            color: #505050;
+        }
+        .text{
+            white-space:nowrap;
+            text-overflow: ellipsis;
+            display: inline-block;
+            margin-right: 20px;
+            margin-bottom: 2px;
+            font-size: 20px;
+            color: #8c8c8c;
+        }
+        #navBar{
+            width: auto;
+            height: auto;
+            position: fixed;
+            right:0;
+            bottom: 0;
+            background-color: #f0f3f4;
+            overflow-y: auto;
+            text-align: center;
+        }
+        #svg-container{
+            width: 100%;
+            overflow-x: scroll;
+            min-width: 0px;
+            margin: 0 10px;
+        }
+        #nav-thumbs{
+            overflow-y: scroll;
+            padding: 0 5px;
+        }
+        .nav-thumb{
+            position: relative;
+            margin: 10px auto;
+        }
+        .nav-thumb >p{
+            text-align: center;
+            font-size: 12px;
+            margin: 4px 0 0 0;
+        }
+        .nav-thumb >div{
+            position: relative;
+            display: inline-block;
+            border: 1px solid #c6cfd5;
+        }
+        .nav-thumb img{
+            display: block;
+        }
+        #main-content{
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: #d0cfd8;
+            display: flex;
+            height: auto;
+            flex-flow: row wrap;
+            text-align:center;
+        }
+        #svg-container >svg{
+            display: block;
+            margin:10px auto;
+            margin-bottom: 0;
+        }
+        #copyright{
+            bottom: 0;
+            left: 50%;
+            margin: 5px auto;
+            font-size: 16px;
+            color: #515151;
+        }
+        #copyright >a{
+            text-decoration: none;
+            color: #77C;
+        }
+        .number{
+            position: absolute;
+            top:0;
+            left:0;
+            border-top:22px solid #08a1ef;
+            border-right: 22px solid transparent;
+        }
+        .pagenum{
+            font-size: 12px;
+            color: #fff;
+            position: absolute;
+            top: -23px;
+            left: 2px;
+        }
+            #navBar::-webkit-scrollbar{
+            width: 8px;
+            background-color: #f5f5f5;
+        }
+            #navBar::-webkit-scrollbar-track{
+            -webkit-box-shadow: inset 0 0 4px rgba(0,0,0,.3);
+            border-radius: 8px;
+            background-color: #fff;
+        }
+            #navBar::-webkit-scrollbar-thumb{
+            border-radius: 8px;
+            -webkit-box-shadow: inset 0 0 4px rgba(0,0,0,.3);
+            background-color: #6b6b70;
+        }
+        #navBar::-webkit-scrollbar-thumb:hover{
+            background-color: #4a4a4f;
+        }
+</style>
+  </head>
+  <body>
+    <div id="main-area">
+      <div id="content-info">
+        <div id="content-info">
+          <div id="title">MySQL基础知识点3</div>
+        </div>
+        <div id="author-info">
+          <div class="text" id="author-name">Administrator</div>
+          <div class="text" id="share-time">2018-08-23</div>
+        </div>
+      </div>
+      <div id="main-content">
+        <div id="svg-container"><svg xmlns:ev="http://www.w3.org/2001/xml-events" height="2535" xmlns="http://www.w3.org/2000/svg" ed:hSpacing="30" ed:name="Page-1" viewBox="0 0 2299 2535" xmlns:ed="http://www.edrawsoft.cn/xml/2017/SVGExtensions/" ed:vSpacing="30" id="page1" xmlns:xlink="http://www.w3.org/1999/xlink" width="2299" preserveAspectRadio="xMinYMin meet">
+    <style type="text/css"><![CDATA[
+g[ed\:togtopicid],g[ed\:hyperlink],g[ed\:comment],g[ed\:note] {cursor:pointer;}
+g[id] {-moz-user-select: none;-ms-user-select: none;user-select: none;}
+svg text::selection,svg tspan::selection{background-color: #4285f4;color: #ffffff;fill: #ffffff;}
+.st3 {fill:#303030;font-family:微软雅黑;font-size:10pt;font-weight:bold}
+.st2 {fill:#303030;font-family:微软雅黑;font-size:10pt}
+.st1 {fill:#303030;font-family:微软雅黑;font-size:12pt}
+.st9 {fill:#303030;font-family:微软雅黑;font-size:14pt}
+.st6 {fill:#303030;font-weight:normal}
+.st7 {fill:#303030}
+.st5 {fill:#ff0000;font-family:微软雅黑;font-size:10pt;font-weight:bold}
+.st8 {fill:#ff0000;font-family:微软雅黑;font-size:14pt;font-weight:bold}
+.st4 {font-weight:normal}
+]]></style>
+    <defs>
+        <linearGradient y1="0%" x2="0%" x1="0%" y2="100%" id="lg1">
+            <stop offset="0" stop-color="#ffffff"/>
+            <stop offset="0.25" stop-color="#f0f5f0"/>
+            <stop offset="0.75" stop-color="#e1ebe1"/>
+            <stop offset="1" stop-color="#c8d7c8"/>
+        </linearGradient>
+    </defs>
+    <rect height="2535" y="0" x="0" width="2299" fill="#ffffff"/>
+    <g transform="translate(1287,402.95)" ed:width="120" ed:parentid="101" ed:height="43" ed:layout="rightmap" id="102">
+        <path stroke-linejoin="round" stroke="#4486b1" d="M4,0L116,0C118.2,0,120,1.8,120,4L120,39C120,41.2,118.2,43,116,43L4,43C1.8,43,0,41.2,0,39L0,4C0,1.8,1.8,0,4,0z" fill="#f5f9fe"/>
+        <path transform="translate(-79,443.1)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="103" d="M-48.3,389.1C9.2,234.2,-60.3,-421.6,79,-421.6" fill="none"/>
+        <text class="st1">
+            <tspan textLength="77" lengthAdjust="spacing" y="27.5" x="22" style="white-space:pre">1.添加数据</tspan>
+        </text>
+    </g>
+    <g transform="translate(1436,255.6)" ed:width="34" ed:parentid="102" ed:height="24.5" ed:layout="rightmap" id="104">
+        <path transform="translate(-14.5,96.68)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="105" d="M-14.5,72.2C5.8,72.2,-14.5,-72.2,14.5,-72.2" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L34,24.5" fill="none"/>
+        <text class="st2">
+            <tspan textLength="26" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">语法</tspan>
+        </text>
+    </g>
+    <g transform="translate(1436,390.8)" ed:width="34" ed:parentid="102" ed:height="24.5" ed:layout="rightmap" id="106">
+        <path transform="translate(-14.5,29.07)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="107" d="M-14.5,4.6C-1.8,4.6,3.3,-4.6,14.5,-4.6" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L34,24.5" fill="none"/>
+        <text class="st3">
+            <tspan textLength="26" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">注意</tspan>
+        </text>
+    </g>
+    <g transform="translate(1436,547.4)" ed:width="154" ed:parentid="102" ed:height="24.5" ed:layout="rightmap" id="108">
+        <path transform="translate(-14.5,-49.23)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="109" d="M-14.5,-73.7C5.8,-73.7,-14.5,73.7,14.5,73.7" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L154,24.5" fill="none"/>
+        <text class="st2">
+            <tspan textLength="146" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">练习:向user表中插入数据</tspan>
+        </text>
+    </g>
+    <g transform="translate(1499,239)" ed:width="460" ed:parentid="104" ed:height="24.5" ed:layout="rightmap" id="110">
+        <path transform="translate(-14.5,32.8)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="111" d="M-14.5,8.3C-1,8.3,1.3,-8.3,14.5,-8.3" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L460,24.5" fill="none"/>
+        <text class="st3">
+            <tspan class="st4" textLength="94" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">插入指定类的值:</tspan>
+            <tspan textLength="71" lengthAdjust="spacing" x="98" style="white-space:pre">insert into </tspan>
+            <tspan class="st4" textLength="152" lengthAdjust="spacing" x="169" style="white-space:pre">表名 (字段1,字段2,字段3..)</tspan>
+            <tspan textLength="46" lengthAdjust="spacing" x="321" style="white-space:pre"> values</tspan>
+            <tspan class="st4" textLength="89" lengthAdjust="spacing" x="367" style="white-space:pre">(值1,值2,值3...);</tspan>
+        </text>
+    </g>
+    <g transform="translate(1499,272.2)" ed:width="316" ed:parentid="104" ed:height="24.5" ed:layout="rightmap" id="112">
+        <path transform="translate(-14.5,16.2)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="113" d="M-14.5,-8.3C-1,-8.3,1.3,8.3,14.5,8.3" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L316,24.5" fill="none"/>
+        <text class="st2">
+            <tspan textLength="308" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">插入所有的列:insert into 表名 values(值1,值2,值3...); </tspan>
+        </text>
+    </g>
+    <g transform="translate(1499,305.4)" ed:width="229" ed:parentid="106" ed:height="24.5" ed:layout="rightmap" id="114">
+        <path transform="translate(-14.5,67.2)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="115" d="M-14.5,42.7C5.1,42.7,-12.8,-42.7,14.5,-42.7" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L229,24.5" fill="none"/>
+        <text class="st2">
+            <tspan textLength="221" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">插入的数据应与字段的数据类型相同。</tspan>
+        </text>
+    </g>
+    <g transform="translate(1499,338.6)" ed:width="365" ed:parentid="106" ed:height="43.5" ed:layout="rightmap" id="116">
+        <path transform="translate(-14.5,60.1)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="117" d="M-14.5,16.6C0.9,16.6,-3,-16.6,14.5,-16.6" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,43.5L365,43.5" fill="none"/>
+        <text class="st3">
+            <tspan y="17.8" x="3" style="white-space:pre">数据的长度和大小</tspan>
+            <tspan class="st4" style="white-space:pre">应在列的规定范围内，</tspan>
+            <tspan class="st4" y="36.8" x="3" style="white-space:pre">例如：不能将一个长度为80的字符串加入到长度为40的列中。</tspan>
+        </text>
+    </g>
+    <g transform="translate(1499,390.8)" ed:width="384" ed:parentid="106" ed:height="24.5" ed:layout="rightmap" id="118">
+        <path transform="translate(-14.5,24.5)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="119" d="M-14.5,0C-2.9,0,5.8,0,14.5,0" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L384,24.5" fill="none"/>
+        <text class="st2">
+            <tspan textLength="376" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">在values中列出的数据位置必须与被加入的列的排列位置相对应。</tspan>
+        </text>
+    </g>
+    <g transform="translate(1499,424)" ed:width="237" ed:parentid="106" ed:height="24.5" ed:layout="rightmap" id="120">
+        <path transform="translate(-14.5,7.9)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="121" d="M-14.5,-16.6C0.9,-16.6,-3,16.6,14.5,16.6" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L237,24.5" fill="none"/>
+        <text class="st3">
+            <tspan textLength="104" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">字符和日期型数据</tspan>
+            <tspan class="st4" textLength="52" lengthAdjust="spacing" x="108" style="white-space:pre">应包含在</tspan>
+            <tspan textLength="47" lengthAdjust="spacing" x="160" style="white-space:pre">单引号''</tspan>
+            <tspan class="st4" textLength="26" lengthAdjust="spacing" x="207" style="white-space:pre">中。</tspan>
+        </text>
+    </g>
+    <g transform="translate(1499,457.2)" ed:width="347" ed:parentid="106" ed:height="43.5" ed:layout="rightmap" id="122">
+        <path transform="translate(-14.5,0.8)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="123" d="M-14.5,-42.7C5.1,-42.7,-12.8,42.7,14.5,42.7" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,43.5L347,43.5" fill="none"/>
+        <text class="st5">
+            <tspan class="st6" y="17.8" x="3" style="white-space:pre">插入空值:不指定或insert into table values (null), </tspan>
+            <tspan y="36.8" x="3" style="white-space:pre">如果对auto_increment的主键插入null是无效,走自动增长</tspan>
+        </text>
+    </g>
+    <g transform="translate(1619,509.4)" ed:width="529" ed:parentid="108" ed:height="100.5" ed:layout="rightmap" id="128">
+        <path transform="translate(-14.5,81.5)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="129" d="M-14.5,-19C1.4,-19,-4.2,19,14.5,19" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,100.5L529,100.5" fill="none"/>
+        <text class="st2">
+            <tspan y="17.8" x="3" style="white-space:pre">insert into employee values (1,'寒冰','女','1994-10-10','2011-1-1','HR',19000,'adc');</tspan>
+            <tspan y="36.8" x="3" style="white-space:pre">insert into employee values (2,'好运姐','女','1994-10-10','2011-1-1','HR',19000,'adc');</tspan>
+            <tspan y="55.8" x="3" style="white-space:pre">insert into employee values (3,'ezreal','女','1994-10-10','2011-1-1','Boss',21000,'adc');</tspan>
+            <tspan y="74.8" x="3" style="white-space:pre">insert into employee values (4,'金克斯','女','1994-10-10','2011-1-1','HR',1000,'adc');</tspan>
+            <tspan y="93.8" x="3" style="white-space:pre">insert into employee values (5,'小炮','女','1994-10-10','2011-1-1','HR',100,'adc');</tspan>
+        </text>
+    </g>
+    <g transform="translate(784,1657.6)" ed:width="187" ed:parentid="101" ed:height="43" ed:layout="leftmap" id="130">
+        <path stroke-linejoin="round" stroke="#4486b1" d="M4,0L183,0C185.2,0,187,1.8,187,4L187,39C187,41.2,185.2,43,183,43L4,43C1.8,43,0,41.2,0,39L0,4C0,1.8,1.8,0,4,0z" fill="#f5f9fe"/>
+        <path transform="translate(266,-184.23)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="131" d="M40.3,-173.2C-1.3,-76,38.3,205.7,-79,205.7" fill="none"/>
+        <text class="st1">
+            <tspan textLength="144" lengthAdjust="spacing" y="27.5" x="22" style="white-space:pre">解决中文乱码的问题</tspan>
+        </text>
+    </g>
+    <g transform="translate(571,1477.05)" ed:width="184" ed:parentid="130" ed:height="24.5" ed:layout="leftmap" id="144">
+        <path transform="translate(198.5,113.28)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="145" d="M14.5,88.8C-5.8,88.8,14.5,-88.8,-14.5,-88.8" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L184,24.5" fill="none"/>
+        <text class="st2">
+            <tspan textLength="176" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">  1. mysql有六处使用了字符集</tspan>
+        </text>
+    </g>
+    <g transform="translate(491,1394.05)" ed:width="51" ed:parentid="144" ed:height="24.5" ed:layout="leftmap" id="146">
+        <path transform="translate(65.5,66)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="147" d="M14.5,41.5C-4.9,41.5,12.5,-41.5,-14.5,-41.5" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L51,24.5" fill="none"/>
+        <text class="st2">
+            <tspan textLength="43" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">system</tspan>
+        </text>
+    </g>
+    <g transform="translate(497,1427.25)" ed:width="45" ed:parentid="144" ed:height="24.5" ed:layout="leftmap" id="148">
+        <path transform="translate(59.5,49.4)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="149" d="M14.5,24.9C-2.5,24.9,6.9,-24.9,-14.5,-24.9" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L45,24.5" fill="none"/>
+        <text class="st2">
+            <tspan textLength="37" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">server</tspan>
+        </text>
+    </g>
+    <g transform="translate(479,1460.45)" ed:width="63" ed:parentid="144" ed:height="24.5" ed:layout="leftmap" id="150">
+        <path transform="translate(77.5,32.8)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="151" d="M14.5,8.3C1,8.3,-1.3,-8.3,-14.5,-8.3" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L63,24.5" fill="none"/>
+        <text class="st2">
+            <tspan textLength="55" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">database</tspan>
+        </text>
+    </g>
+    <g transform="translate(501,1493.65)" ed:width="41" ed:parentid="144" ed:height="24.5" ed:layout="leftmap" id="152">
+        <path transform="translate(55.5,16.2)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="153" d="M14.5,-8.3C1,-8.3,-1.3,8.3,-14.5,8.3" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L41,24.5" fill="none"/>
+        <text class="st2">
+            <tspan textLength="33" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">client</tspan>
+        </text>
+    </g>
+    <g transform="translate(465,1526.85)" ed:width="77" ed:parentid="144" ed:height="24.5" ed:layout="leftmap" id="154">
+        <path transform="translate(91.5,-0.4)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="155" d="M14.5,-24.9C-2.5,-24.9,6.9,24.9,-14.5,24.9" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L77,24.5" fill="none"/>
+        <text class="st2">
+            <tspan textLength="69" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">connection</tspan>
+        </text>
+    </g>
+    <g transform="translate(494,1560.05)" ed:width="48" ed:parentid="144" ed:height="24.5" ed:layout="leftmap" id="156">
+        <path transform="translate(62.5,-17)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="157" d="M14.5,-41.5C-4.9,-41.5,12.5,41.5,-14.5,41.5" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L48,24.5" fill="none"/>
+        <text class="st2">
+            <tspan textLength="40" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">results</tspan>
+        </text>
+    </g>
+    <g transform="translate(431,1593.25)" ed:width="324" ed:parentid="130" ed:height="24.5" ed:layout="leftmap" id="158">
+        <path transform="translate(338.5,55.17)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="159" d="M14.5,30.7C-3.5,30.7,9.2,-30.7,-14.5,-30.7" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L324,24.5" fill="none"/>
+        <text class="st2">
+            <tspan textLength="316" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">  2. character_set_server 和 character_set_database </tspan>
+        </text>
+    </g>
+    <g transform="translate(474,1671.55)" ed:width="281" ed:parentid="130" ed:height="43.5" ed:layout="leftmap" id="160">
+        <path transform="translate(295.5,25.53)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="161" d="M14.5,-18C-1.2,-18,3.7,18,-14.5,18" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,43.5L281,43.5" fill="none"/>
+        <text class="st3">
+            <tspan class="st4" y="17.8" x="3" style="white-space:pre">  3. </tspan>
+            <tspan style="white-space:pre">default-character-set = charset_name</tspan>
+            <tspan class="st4" y="36.8" x="3" style="white-space:pre"> 配置参数(在my.ini中配置)</tspan>
+        </text>
+    </g>
+    <g transform="translate(543,1768.85)" ed:width="212" ed:parentid="130" ed:height="43.5" ed:layout="leftmap" id="162">
+        <path transform="translate(226.5,-23.13)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="163" d="M14.5,-66.6C-5.8,-66.6,14.5,66.6,-14.5,66.6" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,43.5L212,43.5" fill="none"/>
+        <text class="st3">
+            <tspan class="st4" y="17.8" x="3" style="white-space:pre">  4. 查看当前字符集编码 : </tspan>
+            <tspan class="st4" y="36.8" x="3" style="white-space:pre">show </tspan>
+            <tspan style="white-space:pre">variables</tspan>
+            <tspan class="st4" style="white-space:pre"> like 'character%';</tspan>
+        </text>
+    </g>
+    <g transform="translate(545,1821.05)" ed:width="210" ed:parentid="130" ed:height="43.5" ed:layout="leftmap" id="166">
+        <path transform="translate(224.5,-49.23)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="167" d="M14.5,-92.7C-5.8,-92.7,14.5,92.7,-14.5,92.7" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,43.5L210,43.5" fill="none"/>
+        <text class="st3">
+            <tspan class="st4" y="17.8" x="3" style="white-space:pre">5.查看校对规则:</tspan>
+            <tspan class="st4" y="36.8" x="3" style="white-space:pre"> show </tspan>
+            <tspan style="white-space:pre">variables</tspan>
+            <tspan class="st4" style="white-space:pre"> like 'collation%';</tspan>
+        </text>
+    </g>
+    <g transform="translate(684,1906.45)" ed:width="71" ed:parentid="130" ed:height="24.5" ed:layout="leftmap" id="168">
+        <path transform="translate(85.5,-101.43)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="169" d="M14.5,-125.9C-5.8,-125.9,14.5,125.9,-14.5,125.9" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L71,24.5" fill="none"/>
+        <text class="st2">
+            <tspan textLength="63" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">6.解决方案</tspan>
+        </text>
+    </g>
+    <g transform="translate(306,1873.25)" ed:width="349" ed:parentid="168" ed:height="24.5" ed:layout="leftmap" id="170">
+        <path transform="translate(363.5,41.1)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="171" d="M14.5,16.6C-0.9,16.6,3,-16.6,-14.5,-16.6" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L349,24.5" fill="none"/>
+        <text class="st2">
+            <tspan textLength="341" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">      a. 通过修改my.ini修改字符集编码，重启MySQL的服务</tspan>
+        </text>
+    </g>
+    <g transform="translate(422,1906.45)" ed:width="233" ed:parentid="168" ed:height="24.5" ed:layout="leftmap" id="172">
+        <path transform="translate(247.5,24.5)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="173" d="M14.5,0C2.9,0,-5.8,0,-14.5,0" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L233,24.5" fill="none"/>
+        <text class="st2">
+            <tspan textLength="225" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">      b. set character_set_results=gbk;</tspan>
+        </text>
+    </g>
+    <g transform="translate(551,1939.65)" ed:width="104" ed:parentid="168" ed:height="24.5" ed:layout="leftmap" id="174">
+        <path transform="translate(118.5,7.9)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="175" d="M14.5,-16.6C-0.9,-16.6,3,16.6,-14.5,16.6" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L104,24.5" fill="none"/>
+        <text class="st2">
+            <tspan textLength="96" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">set names gbk; </tspan>
+        </text>
+    </g>
+    <g transform="translate(1287,752.45)" ed:width="120" ed:parentid="101" ed:height="43" ed:layout="rightmap" id="176">
+        <path stroke-linejoin="round" stroke="#4486b1" d="M4,0L116,0C118.2,0,120,1.8,120,4L120,39C120,41.2,118.2,43,116,43L4,43C1.8,43,0,41.2,0,39L0,4C0,1.8,1.8,0,4,0z" fill="#f5f9fe"/>
+        <path transform="translate(-79,268.35)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="177" d="M-42,214.3C3.3,104.4,-48.8,-246.9,79,-246.9" fill="none"/>
+        <text class="st1">
+            <tspan textLength="77" lengthAdjust="spacing" y="27.5" x="22" style="white-space:pre">2.修改语句</tspan>
+        </text>
+    </g>
+    <g transform="translate(1436,654.9)" ed:width="34" ed:parentid="176" ed:height="24.5" ed:layout="rightmap" id="178">
+        <path transform="translate(-14.5,71.77)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="179" d="M-14.5,47.3C5.4,47.3,-13.6,-47.3,14.5,-47.3" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L34,24.5" fill="none"/>
+        <text class="st2">
+            <tspan textLength="26" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">语法</tspan>
+        </text>
+    </g>
+    <g transform="translate(1499,688.1)" ed:width="296" ed:parentid="194" ed:height="81.5" ed:layout="rightmap" id="180">
+        <path transform="translate(-14.5,67.25)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="181" d="M-14.5,-14.3C0.4,-14.3,-1.8,14.3,14.5,14.3" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,81.5L296,81.5" fill="none"/>
+        <text class="st3">
+            <tspan class="st4" y="17.8" x="3" style="white-space:pre">如果</tspan>
+            <tspan style="white-space:pre">没有where条件</tspan>
+            <tspan class="st4" style="white-space:pre">，默认更新所有的记录。</tspan>
+            <tspan y="36.8" x="3" style="white-space:pre">有where提交</tspan>
+            <tspan class="st4" style="white-space:pre">，修改符合条件记录。</tspan>
+            <tspan y="55.8" x="3" style="white-space:pre">UPDATE语法</tspan>
+            <tspan class="st4" style="white-space:pre">可以用新值更新原有表行中的各列。</tspan>
+            <tspan y="74.8" x="3" style="white-space:pre">SET子句</tspan>
+            <tspan class="st4" style="white-space:pre">指示要修改哪些列和要给予哪些值。</tspan>
+        </text>
+    </g>
+    <g transform="translate(1436,823.4)" ed:width="34" ed:parentid="176" ed:height="24.5" ed:layout="rightmap" id="184">
+        <path transform="translate(-14.5,-12.48)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="185" d="M-14.5,-37C4.4,-37,-11.3,37,14.5,37" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L34,24.5" fill="none"/>
+        <text class="st2">
+            <tspan textLength="26" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">练习</tspan>
+        </text>
+    </g>
+    <g transform="translate(1499,654.9)" ed:width="274" ed:parentid="178" ed:height="24.5" ed:layout="rightmap" id="186">
+        <path transform="translate(-14.5,24.5)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="187" d="M-14.5,0C-2.9,0,5.8,0,14.5,0" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L274,24.5" fill="none"/>
+        <text class="st2">
+            <tspan textLength="266" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre"> update 表名 set 字段=值,字段=值... [where ]</tspan>
+        </text>
+    </g>
+    <g transform="translate(1499,811.5)" ed:width="354" ed:parentid="184" ed:height="81.5" ed:layout="rightmap" id="188">
+        <path transform="translate(-14.5,58.95)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="189" d="M-14.5,-22.6C2.1,-22.6,-5.8,22.6,14.5,22.6" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,81.5L354,81.5" fill="none"/>
+        <text class="st2">
+            <tspan y="17.8" x="3" style="white-space:pre">将所有员工薪水修改为5000元。 </tspan>
+            <tspan y="36.8" x="3" style="white-space:pre">将姓名为'小炮'的员工薪水修改为3000元。 </tspan>
+            <tspan y="55.8" x="3" style="white-space:pre">将姓名为'好运姐'的员工薪水修改为4000元,job改为BOSS。 </tspan>
+            <tspan y="74.8" x="3" style="white-space:pre">将'小炮'的薪水在原有基础上增加1000元。 </tspan>
+        </text>
+    </g>
+    <g transform="translate(1499,778.3)" ed:width="275" ed:parentid="184" ed:height="24.5" ed:layout="rightmap" id="190">
+        <path transform="translate(-14.5,47.05)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="191" d="M-14.5,22.6C2.1,22.6,-5.8,-22.6,14.5,-22.6" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L275,24.5" fill="none"/>
+        <text class="st2">
+            <tspan textLength="267" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">在上面创建的employee表中修改表中的纪录。</tspan>
+        </text>
+    </g>
+    <g transform="translate(1287,151)" ed:width="174" ed:parentid="101" ed:height="43" ed:layout="rightmap" id="192">
+        <path stroke-linejoin="round" stroke="#4486b1" d="M4,0L170,0C172.2,0,174,1.8,174,4L174,39C174,41.2,172.2,43,170,43L4,43C1.8,43,0,41.2,0,39L0,4C0,1.8,1.8,0,4,0z" fill="#f5f9fe"/>
+        <path transform="translate(-79,569.08)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="193" d="M-51.3,515.1C11.7,333.5,-62.7,-547.6,79,-547.6" fill="none"/>
+        <text class="st1">
+            <tspan textLength="131" lengthAdjust="spacing" y="27.5" x="22" style="white-space:pre">0.数据–CRUD语句</tspan>
+        </text>
+    </g>
+    <g transform="translate(1436,716.6)" ed:width="34" ed:parentid="176" ed:height="24.5" ed:layout="rightmap" id="194">
+        <path transform="translate(-14.5,40.92)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="195" d="M-14.5,16.4C0.8,16.4,-2.9,-16.4,14.5,-16.4" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L34,24.5" fill="none"/>
+        <text class="st2">
+            <tspan textLength="26" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">注意</tspan>
+        </text>
+    </g>
+    <g transform="translate(1287,1049.75)" ed:width="120" ed:parentid="101" ed:height="43" ed:layout="rightmap" id="196">
+        <path stroke-linejoin="round" stroke="#4486b1" d="M4,0L116,0C118.2,0,120,1.8,120,4L120,39C120,41.2,118.2,43,116,43L4,43C1.8,43,0,41.2,0,39L0,4C0,1.8,1.8,0,4,0z" fill="#f5f9fe"/>
+        <path transform="translate(-79,119.7)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="197" d="M-31.2,65.7C1,9.9,5.4,-98.2,79,-98.2" fill="none"/>
+        <text class="st1">
+            <tspan textLength="77" lengthAdjust="spacing" y="27.5" x="22" style="white-space:pre">3.删除数据</tspan>
+        </text>
+    </g>
+    <g transform="translate(1436,954.6)" ed:width="34" ed:parentid="196" ed:height="24.5" ed:layout="rightmap" id="200">
+        <path transform="translate(-14.5,70.58)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="201" d="M-14.5,46.1C5.4,46.1,-13.5,-46.1,14.5,-46.1" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L34,24.5" fill="none"/>
+        <text class="st2">
+            <tspan textLength="26" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">语法</tspan>
+        </text>
+    </g>
+    <g transform="translate(1499,971.2)" ed:width="188" ed:parentid="200" ed:height="24.5" ed:layout="rightmap" id="202">
+        <path transform="translate(-14.5,16.2)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="203" d="M-14.5,-8.3C-1,-8.3,1.3,8.3,14.5,8.3" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L188,24.5" fill="none"/>
+        <text class="st2">
+            <tspan textLength="180" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">truncate 表名; 删除所有的数据</tspan>
+        </text>
+    </g>
+    <g transform="translate(1499,938)" ed:width="161" ed:parentid="200" ed:height="24.5" ed:layout="rightmap" id="204">
+        <path transform="translate(-14.5,32.8)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="205" d="M-14.5,8.3C-1,8.3,1.3,-8.3,14.5,-8.3" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L161,24.5" fill="none"/>
+        <text class="st2">
+            <tspan textLength="153" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">delete from 表名 [where];</tspan>
+        </text>
+    </g>
+    <g transform="translate(1436,1056.6)" ed:width="149" ed:parentid="196" ed:height="24.5" ed:layout="rightmap" id="206">
+        <path transform="translate(-14.5,19.58)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="207" d="M-14.5,-4.9C-1.7,-4.9,3.1,4.9,14.5,4.9" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L149,24.5" fill="none"/>
+        <text class="st2">
+            <tspan textLength="141" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">truncate和delete的区别</tspan>
+        </text>
+    </g>
+    <g transform="translate(1614,1004.4)" ed:width="187" ed:parentid="206" ed:height="62.5" ed:layout="rightmap" id="208">
+        <path transform="translate(-14.5,69.6)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="209" d="M-14.5,7.1C-1.2,7.1,1.9,-7.1,14.5,-7.1" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,62.5L187,62.5" fill="none"/>
+        <text class="st5">
+            <tspan class="st6" y="17.8" x="3" style="white-space:pre">truncate删除数据，</tspan>
+            <tspan class="st7" y="36.8" x="3" style="white-space:pre">先删除整个表</tspan>
+            <tspan class="st6" style="white-space:pre">。</tspan>
+            <tspan class="st7" y="55.8" x="3" style="white-space:pre">再创建一个新的空的表(</tspan>
+            <tspan style="white-space:pre">效率</tspan>
+            <tspan class="st7" style="white-space:pre">)</tspan>
+            <tspan class="st6" style="white-space:pre">。</tspan>
+        </text>
+    </g>
+    <g transform="translate(1614,1075.6)" ed:width="201" ed:parentid="206" ed:height="24.5" ed:layout="rightmap" id="210">
+        <path transform="translate(-14.5,15)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="211" d="M-14.5,-9.5C-0.7,-9.5,0.6,9.5,14.5,9.5" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L201,24.5" fill="none"/>
+        <text class="st5">
+            <tspan class="st6" textLength="102" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">delete删除数据，</tspan>
+            <tspan textLength="78" lengthAdjust="spacing" x="106" style="white-space:pre">一条一条删除</tspan>
+            <tspan class="st6" textLength="13" lengthAdjust="spacing" x="184" style="white-space:pre">。</tspan>
+        </text>
+    </g>
+    <g transform="translate(1614,1108.8)" ed:width="211" ed:parentid="206" ed:height="24.5" ed:layout="rightmap" id="212">
+        <path transform="translate(-14.5,-1.6)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="213" d="M-14.5,-26.1C2.8,-26.1,-7.4,26.1,14.5,26.1" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L211,24.5" fill="none"/>
+        <text class="st2">
+            <tspan textLength="203" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">事务(insert update delete)(后面讲)</tspan>
+        </text>
+    </g>
+    <g transform="translate(1436,1161)" ed:width="57" ed:parentid="196" ed:height="24.5" ed:layout="rightmap" id="214">
+        <path transform="translate(-14.5,-32.63)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="215" d="M-14.5,-57.1C5.8,-57.1,-14.5,57.1,14.5,57.1" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L57,24.5" fill="none"/>
+        <text class="st2">
+            <tspan textLength="49" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">  3. 练习</tspan>
+        </text>
+    </g>
+    <g transform="translate(1522,1142)" ed:width="187" ed:parentid="214" ed:height="62.5" ed:layout="rightmap" id="216">
+        <path transform="translate(-14.5,53)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="217" d="M-14.5,-9.5C-0.7,-9.5,0.6,9.5,14.5,9.5" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,62.5L187,62.5" fill="none"/>
+        <text class="st2">
+            <tspan y="17.8" x="3" style="white-space:pre">删除表中名称为'小炮'的记录。 </tspan>
+            <tspan y="36.8" x="3" style="white-space:pre">删除表中所有记录。 </tspan>
+            <tspan y="55.8" x="3" style="white-space:pre">使用truncate删除表中记录。 </tspan>
+        </text>
+    </g>
+    <g transform="translate(1287,1472.85)" ed:width="107" ed:parentid="101" ed:height="43" ed:layout="rightmap" id="218">
+        <path stroke-linejoin="round" stroke="#4486b1" d="M4,0L103,0C105.2,0,107,1.8,107,4L107,39C107,41.2,105.2,43,103,43L4,43C1.8,43,0,41.2,0,39L0,4C0,1.8,1.8,0,4,0z" fill="#f5f9fe"/>
+        <path transform="translate(-79,-91.85)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="219" d="M-33.5,-80.8C0,-18.2,-2.1,113.3,79,113.3" fill="none"/>
+        <text class="st1">
+            <tspan textLength="64" lengthAdjust="spacing" y="27.5" x="22" style="white-space:pre">查询语句</tspan>
+        </text>
+    </g>
+    <g transform="translate(1423,1282.7)" ed:width="34" ed:parentid="218" ed:height="24.5" ed:layout="rightmap" id="220">
+        <path transform="translate(-14.5,118.08)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="221" d="M-14.5,93.6C5.8,93.6,-14.5,-93.6,14.5,-93.6" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L34,24.5" fill="none"/>
+        <text class="st2">
+            <tspan textLength="26" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">语法</tspan>
+        </text>
+    </g>
+    <g transform="translate(1486,1249.5)" ed:width="232" ed:parentid="220" ed:height="24.5" ed:layout="rightmap" id="222">
+        <path transform="translate(-14.5,41.1)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="223" d="M-14.5,16.6C0.9,16.6,-3,-16.6,14.5,-16.6" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L232,24.5" fill="none"/>
+        <text class="st3">
+            <tspan class="st4" textLength="43" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre"> select </tspan>
+            <tspan textLength="6" lengthAdjust="spacing" x="47" style="white-space:pre">*</tspan>
+            <tspan class="st4" textLength="175" lengthAdjust="spacing" x="53" style="white-space:pre"> from 表名; 查询所有（字段）</tspan>
+        </text>
+    </g>
+    <g transform="translate(1486,1282.7)" ed:width="358" ed:parentid="220" ed:height="24.5" ed:layout="rightmap" id="224">
+        <path transform="translate(-14.5,24.5)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="225" d="M-14.5,0C-2.9,0,5.8,0,14.5,0" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L358,24.5" fill="none"/>
+        <text class="st3">
+            <tspan class="st4" textLength="35" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">select</tspan>
+            <tspan textLength="153" lengthAdjust="spacing" x="39" style="white-space:pre"> 字段名1,字段名2,字段名3</tspan>
+            <tspan class="st4" textLength="162" lengthAdjust="spacing" x="192" style="white-space:pre"> from 表名; 显示查询字段名</tspan>
+        </text>
+    </g>
+    <g transform="translate(1486,1315.9)" ed:width="327" ed:parentid="220" ed:height="24.5" ed:layout="rightmap" id="226">
+        <path transform="translate(-14.5,7.9)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="227" d="M-14.5,-16.6C0.9,-16.6,-3,16.6,14.5,16.6" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L327,24.5" fill="none"/>
+        <text class="st3">
+            <tspan class="st4" textLength="39" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">select </tspan>
+            <tspan textLength="66" lengthAdjust="spacing" x="43" style="white-space:pre">DISTINCT </tspan>
+            <tspan class="st4" textLength="214" lengthAdjust="spacing" x="109" style="white-space:pre">字段名 from 表名; 去除重复的数据。</tspan>
+        </text>
+    </g>
+    <g transform="translate(1423,1365.7)" ed:width="34" ed:parentid="218" ed:height="24.5" ed:layout="rightmap" id="228">
+        <path transform="translate(-14.5,76.58)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="229" d="M-14.5,52.1C5.7,52.1,-14.2,-52.1,14.5,-52.1" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L34,24.5" fill="none"/>
+        <text class="st2">
+            <tspan textLength="26" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">注意</tspan>
+        </text>
+    </g>
+    <g transform="translate(1486,1349.1)" ed:width="190" ed:parentid="228" ed:height="24.5" ed:layout="rightmap" id="230">
+        <path transform="translate(-14.5,32.8)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="231" d="M-14.5,8.3C-1,8.3,1.3,-8.3,14.5,-8.3" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L190,24.5" fill="none"/>
+        <text class="st2">
+            <tspan textLength="182" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">select 指定查询哪些列的数据。</tspan>
+        </text>
+    </g>
+    <g transform="translate(1486,1382.3)" ed:width="122" ed:parentid="228" ed:height="24.5" ed:layout="rightmap" id="232">
+        <path transform="translate(-14.5,16.2)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="233" d="M-14.5,-8.3C-1,-8.3,1.3,8.3,14.5,8.3" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L122,24.5" fill="none"/>
+        <text class="st2">
+            <tspan textLength="114" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">* 代表查询所有列。</tspan>
+        </text>
+    </g>
+    <g transform="translate(1423,1565.1)" ed:width="57" ed:parentid="218" ed:height="24.5" ed:layout="rightmap" id="234">
+        <path transform="translate(-14.5,-23.13)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="235" d="M-14.5,-47.6C5.5,-47.6,-13.7,47.6,14.5,47.6" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L57,24.5" fill="none"/>
+        <text class="st2">
+            <tspan textLength="49" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">  3. 练习</tspan>
+        </text>
+    </g>
+    <g transform="translate(1509,1415.5)" ed:width="332" ed:parentid="234" ed:height="252.5" ed:layout="rightmap" id="236">
+        <path transform="translate(-14.5,213.3)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="237" d="M-14.5,-39.2C4.7,-39.2,-11.9,39.2,14.5,39.2" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,252.5L332,252.5" fill="none"/>
+        <text class="st2">
+            <tspan y="17.8" x="3" style="white-space:pre">create table stuScore(</tspan>
+            <tspan y="36.8" x="3" style="white-space:pre">    id int primary key auto_increment,</tspan>
+            <tspan y="55.8" x="3" style="white-space:pre">    name varchar(20),</tspan>
+            <tspan y="74.8" x="3" style="white-space:pre">    chinese  int,</tspan>
+            <tspan y="93.8" x="3" style="white-space:pre">    math int,</tspan>
+            <tspan y="112.8" x="3" style="white-space:pre">    english int</tspan>
+            <tspan y="131.8" x="3" style="white-space:pre">);</tspan>
+            <tspan y="150.8" x="3" style="white-space:pre">insert into stuScore values(null,'ezreal',98,91,92);  </tspan>
+            <tspan y="169.8" x="3" style="white-space:pre">insert into stuScore values(null,'蛮王',18,11,62);</tspan>
+            <tspan y="188.8" x="3" style="white-space:pre">insert into stuScore values(null,'图奇',68,81,52);</tspan>
+            <tspan y="207.8" x="3" style="white-space:pre">insert into stuScore values(null,'索拉卡',100,100,100);</tspan>
+            <tspan y="226.8" x="3" style="white-space:pre">insert into stuScore values(null,'霞',98,91,92);	</tspan>
+            <tspan y="245.8" x="3" style="white-space:pre">insert into stuScore values(null,'ez',98,91,92);	</tspan>
+        </text>
+    </g>
+    <g transform="translate(1509,1676.7)" ed:width="272" ed:parentid="234" ed:height="62.5" ed:layout="rightmap" id="238">
+        <path transform="translate(-14.5,-12.3)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="239" d="M-14.5,-74.8C5.8,-74.8,-14.5,74.8,14.5,74.8" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,62.5L272,62.5" fill="none"/>
+        <text class="st2">
+            <tspan y="17.8" x="3" style="white-space:pre">查询表中所有学生的信息。 </tspan>
+            <tspan y="36.8" x="3" style="white-space:pre">查询表中所有学生的姓名和对应的英语成绩。 </tspan>
+            <tspan y="55.8" x="3" style="white-space:pre">过滤表中重复数据。</tspan>
+        </text>
+    </g>
+    <g transform="translate(1287,1898.35)" ed:width="133" ed:parentid="101" ed:height="43" ed:layout="rightmap" id="262">
+        <path stroke-linejoin="round" stroke="#4486b1" d="M4,0L129,0C131.2,0,133,1.8,133,4L133,39C133,41.2,131.2,43,129,43L4,43C1.8,43,0,41.2,0,39L0,4C0,1.8,1.8,0,4,0z" fill="#f5f9fe"/>
+        <path transform="translate(-79,-304.6)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="263" d="M-45.1,-293.6C6.6,-161.8,-57.7,326.1,79,326.1" fill="none"/>
+        <text class="st1">
+            <tspan textLength="90" lengthAdjust="spacing" y="27.5" x="22" style="white-space:pre">查询语句(续)</tspan>
+        </text>
+    </g>
+    <g transform="translate(1449,1784.2)" ed:width="151" ed:parentid="262" ed:height="24.5" ed:layout="rightmap" id="264">
+        <path transform="translate(-14.5,80.08)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="265" d="M-14.5,55.6C5.8,55.6,-14.5,-55.6,14.5,-55.6" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L151,24.5" fill="none"/>
+        <text class="st2">
+            <tspan textLength="143" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">select 语句中别名的使用</tspan>
+        </text>
+    </g>
+    <g transform="translate(1629,1784.2)" ed:width="225" ed:parentid="264" ed:height="24.5" ed:layout="rightmap" id="266">
+        <path transform="translate(-14.5,24.5)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="267" d="M-14.5,0C-2.9,0,5.8,0,14.5,0" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L225,24.5" fill="none"/>
+        <text class="st2">
+            <tspan textLength="217" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">SELECT column [as] 别名 from 表名;</tspan>
+        </text>
+    </g>
+    <g transform="translate(1449,1853)" ed:width="123" ed:parentid="262" ed:height="24.5" ed:layout="rightmap" id="268">
+        <path transform="translate(-14.5,45.67)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="269" d="M-14.5,21.2C1.8,21.2,-5.2,-21.2,14.5,-21.2" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L123,24.5" fill="none"/>
+        <text class="st2">
+            <tspan textLength="115" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">使用where条件过滤</tspan>
+        </text>
+    </g>
+    <g transform="translate(1601,1817.4)" ed:width="205" ed:parentid="268" ed:height="24.5" ed:layout="rightmap" id="270">
+        <path transform="translate(-14.5,42.3)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="271" d="M-14.5,17.8C1.1,17.8,-3.6,-17.8,14.5,-17.8" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L205,24.5" fill="none"/>
+        <text class="st2">
+            <tspan textLength="197" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">在where子句中经常使用的运算符 </tspan>
+        </text>
+    </g>
+    <g transform="translate(1601,1869.6)" ed:width="95" ed:parentid="268" ed:height="24.5" ed:layout="rightmap" id="272">
+        <path transform="translate(-14.5,16.2)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="273" d="M-14.5,-8.3C-1,-8.3,1.3,8.3,14.5,8.3" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L95,24.5" fill="none"/>
+        <text class="st2">
+            <tspan textLength="87" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">like – 模糊查询</tspan>
+        </text>
+    </g>
+    <g transform="translate(1725,1869.6)" ed:width="65" ed:parentid="272" ed:height="24.5" ed:layout="rightmap" id="274">
+        <path transform="translate(-14.5,24.5)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="275" d="M-14.5,0C-2.9,0,5.8,0,14.5,0" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L65,24.5" fill="none"/>
+        <text class="st2">
+            <tspan textLength="57" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">_和%区别</tspan>
+        </text>
+    </g>
+    <g transform="translate(1819,1850.6)" ed:width="86" ed:parentid="274" ed:height="62.5" ed:layout="rightmap" id="276">
+        <path transform="translate(-14.5,53)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="277" d="M-14.5,-9.5C-0.7,-9.5,0.6,9.5,14.5,9.5" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,62.5L86,62.5" fill="none"/>
+        <text class="st2">
+            <tspan y="17.8" x="3" style="white-space:pre">都是占位符。</tspan>
+            <tspan y="36.8" x="3" style="white-space:pre"> _只一个 </tspan>
+            <tspan y="55.8" x="3" style="white-space:pre">%可以有多个</tspan>
+        </text>
+    </g>
+    <g transform="translate(1287,2119.75)" ed:width="103" ed:parentid="101" ed:height="43" ed:layout="rightmap" id="278">
+        <path stroke-linejoin="round" stroke="#4486b1" d="M4,0L99,0C101.2,0,103,1.8,103,4L103,39C103,41.2,101.2,43,99,43L4,43C1.8,43,0,41.2,0,39L0,4C0,1.8,1.8,0,4,0z" fill="#f5f9fe"/>
+        <path transform="translate(-79,-415.3)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="279" d="M-48.7,-404.3C9.6,-246,-60.7,436.8,79,436.8" fill="none"/>
+        <text class="st1">
+            <tspan textLength="60" lengthAdjust="spacing" y="27.5" x="22" style="white-space:pre">  3. 练习</tspan>
+        </text>
+    </g>
+    <g transform="translate(1419,2100.5)" ed:width="254" ed:parentid="278" ed:height="81.5" ed:layout="rightmap" id="280">
+        <path transform="translate(-14.5,61.13)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="281" d="M-14.5,-20.4C1.7,-20.4,-4.8,20.4,14.5,20.4" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,81.5L254,81.5" fill="none"/>
+        <text class="st2">
+            <tspan y="17.8" x="3" style="white-space:pre">查询英语分数在 80－90之间的同学。</tspan>
+            <tspan y="36.8" x="3" style="white-space:pre">查询数学分数为18,78,46的同学（in）。</tspan>
+            <tspan y="55.8" x="3" style="white-space:pre">查询所有name开头为ez的学生成绩。</tspan>
+            <tspan y="74.8" x="3" style="white-space:pre">查询数学分>80 或者 语文分>80的同学。 </tspan>
+        </text>
+    </g>
+    <g transform="translate(1449,1976.4)" ed:width="34" ed:parentid="262" ed:height="24.5" ed:layout="rightmap" id="282">
+        <path transform="translate(-14.5,-16.03)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="283" d="M-14.5,-40.5C4.8,-40.5,-12.3,40.5,14.5,40.5" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L34,24.5" fill="none"/>
+        <text class="st2">
+            <tspan textLength="26" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">排序</tspan>
+        </text>
+    </g>
+    <g transform="translate(1512,1921.8)" ed:width="251" ed:parentid="282" ed:height="24.5" ed:layout="rightmap" id="284">
+        <path transform="translate(-14.5,51.8)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="285" d="M-14.5,27.3C3,27.3,-7.9,-27.3,14.5,-27.3" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L251,24.5" fill="none"/>
+        <text class="st2">
+            <tspan textLength="243" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">使用order by 默认是升序(asc)/降序(desc)</tspan>
+        </text>
+    </g>
+    <g transform="translate(1512,1993)" ed:width="34" ed:parentid="282" ed:height="24.5" ed:layout="rightmap" id="286">
+        <path transform="translate(-14.5,16.2)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="287" d="M-14.5,-8.3C-1,-8.3,1.3,8.3,14.5,8.3" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L34,24.5" fill="none"/>
+        <text class="st2">
+            <tspan textLength="26" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">练习</tspan>
+        </text>
+    </g>
+    <g transform="translate(1575,1955)" ed:width="224" ed:parentid="286" ed:height="100.5" ed:layout="rightmap" id="288">
+        <path transform="translate(-14.5,81.5)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="289" d="M-14.5,-19C1.4,-19,-4.2,19,14.5,19" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,100.5L224,100.5" fill="none"/>
+        <text class="st2">
+            <tspan y="17.8" x="3" style="white-space:pre">对数学成绩排序后输出。</tspan>
+            <tspan y="36.8" x="3" style="white-space:pre">对总分排序按从高到低的顺序输出</tspan>
+            <tspan y="55.8" x="3" style="white-space:pre">对学生成绩按照英语进行降序排序，</tspan>
+            <tspan y="74.8" x="3" style="white-space:pre">       英语相同学员按照数学降序</tspan>
+            <tspan y="93.8" x="3" style="white-space:pre">对name开头为ez的学生成绩排序输出</tspan>
+        </text>
+    </g>
+    <g transform="translate(864,718.2)" ed:width="107" ed:parentid="101" ed:height="43" ed:layout="leftmap" id="290">
+        <path stroke-linejoin="round" stroke="#4486b1" d="M4,0L103,0C105.2,0,107,1.8,107,4L107,39C107,41.2,105.2,43,103,43L4,43C1.8,43,0,41.2,0,39L0,4C0,1.8,1.8,0,4,0z" fill="#f5f9fe"/>
+        <path transform="translate(186,285.48)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="291" d="M42.6,231.5C-4.1,116.5,52,-264,-79,-264" fill="none"/>
+        <text class="st1">
+            <tspan textLength="64" lengthAdjust="spacing" y="27.5" x="22" style="white-space:pre">聚集函数</tspan>
+        </text>
+    </g>
+    <g transform="translate(728,302.65)" ed:width="44" ed:parentid="476" ed:height="24.5" ed:layout="leftmap" id="292">
+        <path transform="translate(58.5,112.3)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="293" d="M14.5,87.8C-5.8,87.8,14.5,-87.8,-14.5,-87.8" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L44,24.5" fill="none"/>
+        <text class="st2">
+            <tspan textLength="36" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">count</tspan>
+        </text>
+    </g>
+    <g transform="translate(738,454.55)" ed:width="34" ed:parentid="476" ed:height="24.5" ed:layout="leftmap" id="294">
+        <path transform="translate(48.5,36.35)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="295" d="M14.5,11.9C0.2,11.9,0.6,-11.9,-14.5,-11.9" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L34,24.5" fill="none"/>
+        <text class="st2">
+            <tspan textLength="26" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">sum</tspan>
+        </text>
+    </g>
+    <g transform="translate(742,577.95)" ed:width="30" ed:parentid="476" ed:height="24.5" ed:layout="leftmap" id="296">
+        <path transform="translate(44.5,-25.35)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="297" d="M14.5,-49.8C-5.6,-49.8,14,49.8,-14.5,49.8" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L30,24.5" fill="none"/>
+        <text class="st2">
+            <tspan textLength="22" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">avg</tspan>
+        </text>
+    </g>
+    <g transform="translate(709,672.85)" ed:width="63" ed:parentid="476" ed:height="24.5" ed:layout="leftmap" id="298">
+        <path transform="translate(77.5,-72.8)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="299" d="M14.5,-97.3C-5.8,-97.3,14.5,97.3,-14.5,97.3" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L63,24.5" fill="none"/>
+        <text class="st2">
+            <tspan textLength="55" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">max/min</tspan>
+        </text>
+    </g>
+    <g transform="translate(786,974.25)" ed:width="49" ed:parentid="290" ed:height="24.5" ed:layout="leftmap" id="300">
+        <path transform="translate(63.5,-105.02)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="301" d="M14.5,-129.5C-5.8,-129.5,14.5,129.5,-14.5,129.5" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L49,24.5" fill="none"/>
+        <text class="st3">
+            <tspan textLength="41" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">group</tspan>
+        </text>
+    </g>
+    <g transform="translate(491,267.05)" ed:width="208" ed:parentid="292" ed:height="24.5" ed:layout="leftmap" id="302">
+        <path transform="translate(222.5,42.3)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="303" d="M14.5,17.8C-1.1,17.8,3.6,-17.8,-14.5,-17.8" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L208,24.5" fill="none"/>
+        <text class="st2">
+            <tspan textLength="200" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">count(列名)返回符合条件行的总数</tspan>
+        </text>
+    </g>
+    <g transform="translate(287,248.05)" ed:width="175" ed:parentid="302" ed:height="62.5" ed:layout="leftmap" id="304">
+        <path transform="translate(189.5,53)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="305" d="M14.5,-9.5C0.7,-9.5,-0.6,9.5,-14.5,9.5" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,62.5L175,62.5" fill="none"/>
+        <text class="st2">
+            <tspan y="17.8" x="3" style="white-space:pre">select count(*)|count(列名) </tspan>
+            <tspan y="36.8" x="3" style="white-space:pre">from tablename </tspan>
+            <tspan y="55.8" x="3" style="white-space:pre">[WHERE where_condition]; </tspan>
+        </text>
+    </g>
+    <g transform="translate(665,338.25)" ed:width="34" ed:parentid="292" ed:height="24.5" ed:layout="leftmap" id="306">
+        <path transform="translate(48.5,6.7)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="307" d="M14.5,-17.8C-1.1,-17.8,3.6,17.8,-14.5,17.8" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L34,24.5" fill="none"/>
+        <text class="st2">
+            <tspan textLength="26" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">练习</tspan>
+        </text>
+    </g>
+    <g transform="translate(400,319.25)" ed:width="236" ed:parentid="306" ed:height="62.5" ed:layout="leftmap" id="308">
+        <path transform="translate(250.5,53)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="309" d="M14.5,-9.5C0.7,-9.5,-0.6,9.5,-14.5,9.5" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,62.5L236,62.5" fill="none"/>
+        <text class="st2">
+            <tspan y="17.8" x="3" style="white-space:pre">统计一个班级共有多少学生？ </tspan>
+            <tspan y="36.8" x="3" style="white-space:pre">统计数学成绩大于90的学生有多少个？ </tspan>
+            <tspan y="55.8" x="3" style="white-space:pre">统计总分大于150的人数有多少？ </tspan>
+        </text>
+    </g>
+    <g transform="translate(427,399.95)" ed:width="282" ed:parentid="294" ed:height="43.5" ed:layout="leftmap" id="310">
+        <path transform="translate(296.5,61.3)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="311" d="M14.5,17.8C-1.1,17.8,3.6,-17.8,-14.5,-17.8" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,43.5L282,43.5" fill="none"/>
+        <text class="st5">
+            <tspan class="st6" y="17.8" x="3" style="white-space:pre">sum函数返回满足where条件的行中指定列的和</tspan>
+            <tspan class="st7" y="36.8" x="3" style="white-space:pre">(默认忽略NULL,将其当做是0,即</tspan>
+            <tspan style="white-space:pre">ifnull(xxx,0)</tspan>
+            <tspan class="st7" style="white-space:pre"> )</tspan>
+        </text>
+    </g>
+    <g transform="translate(187,390.45)" ed:width="211" ed:parentid="310" ed:height="62.5" ed:layout="leftmap" id="312">
+        <path transform="translate(225.5,57.75)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="313" d="M14.5,-4.8C1.8,-4.8,-3.2,4.8,-14.5,4.8" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,62.5L211,62.5" fill="none"/>
+        <text class="st2">
+            <tspan y="17.8" x="3" style="white-space:pre">select sum(列名)｛,sum(列名)…｝ </tspan>
+            <tspan y="36.8" x="3" style="white-space:pre">from tablename </tspan>
+            <tspan y="55.8" x="3" style="white-space:pre">[WHERE where_condition];  </tspan>
+        </text>
+    </g>
+    <g transform="translate(675,490.15)" ed:width="34" ed:parentid="294" ed:height="24.5" ed:layout="leftmap" id="314">
+        <path transform="translate(48.5,6.7)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="315" d="M14.5,-17.8C-1.1,-17.8,3.6,17.8,-14.5,17.8" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L34,24.5" fill="none"/>
+        <text class="st2">
+            <tspan textLength="26" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">练习</tspan>
+        </text>
+    </g>
+    <g transform="translate(374,461.65)" ed:width="272" ed:parentid="314" ed:height="81.5" ed:layout="leftmap" id="316">
+        <path transform="translate(286.5,67.25)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="317" d="M14.5,-14.3C-0.4,-14.3,1.8,14.3,-14.5,14.3" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,81.5L272,81.5" fill="none"/>
+        <text class="st2">
+            <tspan y="17.8" x="3" style="white-space:pre">统计一个班级数学总成绩？ </tspan>
+            <tspan y="36.8" x="3" style="white-space:pre">统计一个班级语文、英语、数学各科的总成绩 </tspan>
+            <tspan y="55.8" x="3" style="white-space:pre">统计一个班级语文、英语、数学的成绩总和 </tspan>
+            <tspan y="74.8" x="3" style="white-space:pre">统计一个班级语文成绩平均分 </tspan>
+        </text>
+    </g>
+    <g transform="translate(412,551.85)" ed:width="301" ed:parentid="296" ed:height="24.5" ed:layout="leftmap" id="318">
+        <path transform="translate(315.5,37.55)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="319" d="M14.5,13.1C-0.1,13.1,1.2,-13.1,-14.5,-13.1" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L301,24.5" fill="none"/>
+        <text class="st2">
+            <tspan textLength="293" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">avg函数返回满足where条件的行中指定列的平均值</tspan>
+        </text>
+    </g>
+    <g transform="translate(679,594.55)" ed:width="34" ed:parentid="296" ed:height="24.5" ed:layout="leftmap" id="320">
+        <path transform="translate(48.5,16.2)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="321" d="M14.5,-8.3C1,-8.3,-1.3,8.3,-14.5,8.3" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L34,24.5" fill="none"/>
+        <text class="st2">
+            <tspan textLength="26" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">练习</tspan>
+        </text>
+    </g>
+    <g transform="translate(495,585.05)" ed:width="155" ed:parentid="320" ed:height="43.5" ed:layout="leftmap" id="322">
+        <path transform="translate(169.5,38.75)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="323" d="M14.5,-4.8C1.8,-4.8,-3.2,4.8,-14.5,4.8" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,43.5L155,43.5" fill="none"/>
+        <text class="st2">
+            <tspan y="17.8" x="3" style="white-space:pre">求一个班级数学平均分？ </tspan>
+            <tspan y="36.8" x="3" style="white-space:pre">求一个班级总分平均分</tspan>
+        </text>
+    </g>
+    <g transform="translate(450,637.25)" ed:width="230" ed:parentid="298" ed:height="43.5" ed:layout="leftmap" id="324">
+        <path transform="translate(244.5,51.8)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="325" d="M14.5,8.3C1,8.3,-1.3,-8.3,-14.5,-8.3" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,43.5L230,43.5" fill="none"/>
+        <text class="st2">
+            <tspan y="17.8" x="3" style="white-space:pre">max/min函数返回满足where条件的行</tspan>
+            <tspan y="36.8" x="3" style="white-space:pre">中指定列中的最大/最小值</tspan>
+        </text>
+    </g>
+    <g transform="translate(646,698.95)" ed:width="34" ed:parentid="298" ed:height="24.5" ed:layout="leftmap" id="326">
+        <path transform="translate(48.5,11.45)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="327" d="M14.5,-13.1C-0.1,-13.1,1.2,13.1,-14.5,13.1" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L34,24.5" fill="none"/>
+        <text class="st2">
+            <tspan textLength="26" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">练习</tspan>
+        </text>
+    </g>
+    <g transform="translate(458,689.45)" ed:width="159" ed:parentid="326" ed:height="43.5" ed:layout="leftmap" id="328">
+        <path transform="translate(173.5,38.75)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="329" d="M14.5,-4.8C1.8,-4.8,-3.2,4.8,-14.5,4.8" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,43.5L159,43.5" fill="none"/>
+        <text class="st2">
+            <tspan y="17.8" x="3" style="white-space:pre">求一个班级数学最高分？  </tspan>
+            <tspan y="36.8" x="3" style="white-space:pre">求一个班级数学最低分？</tspan>
+        </text>
+    </g>
+    <g transform="translate(292,741.65)" ed:width="465" ed:parentid="300" ed:height="62.5" ed:layout="leftmap" id="330">
+        <path transform="translate(479.5,159.8)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="331" d="M14.5,97.3C-5.8,97.3,14.5,-97.3,-14.5,-97.3" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,62.5L465,62.5" fill="none"/>
+        <text class="st5">
+            <tspan class="st6" y="17.8" x="3" style="white-space:pre">GROUP BY子句可以将查询结果按</tspan>
+            <tspan style="white-space:pre">属性列或属性列组合</tspan>
+            <tspan class="st6" style="white-space:pre">在行的方向上进行分组，</tspan>
+            <tspan class="st6" y="36.8" x="3" style="white-space:pre">每组在属性列或属性列组合上具有相同的值</tspan>
+            <tspan class="st6" y="55.8" x="3" style="white-space:pre">(eg.按男和女分组, 男的都在男一组, 女的都在女的一组)。</tspan>
+        </text>
+    </g>
+    <g transform="translate(723,881.65)" ed:width="34" ed:parentid="300" ed:height="24.5" ed:layout="leftmap" id="332">
+        <path transform="translate(48.5,70.8)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="333" d="M14.5,46.3C-5.4,46.3,13.5,-46.3,-14.5,-46.3" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L34,24.5" fill="none"/>
+        <text class="st5">
+            <tspan textLength="26" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">注意</tspan>
+        </text>
+    </g>
+    <g transform="translate(634,865.05)" ed:width="60" ed:parentid="332" ed:height="24.5" ed:layout="leftmap" id="334">
+        <path transform="translate(74.5,32.8)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="335" d="M14.5,8.3C1,8.3,-1.3,-8.3,-14.5,-8.3" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L60,24.5" fill="none"/>
+        <text class="st5">
+            <tspan textLength="52" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">汇总函数</tspan>
+        </text>
+    </g>
+    <g transform="translate(534,898.25)" ed:width="160" ed:parentid="332" ed:height="24.5" ed:layout="leftmap" id="336">
+        <path transform="translate(174.5,16.2)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="337" d="M14.5,-8.3C1,-8.3,-1.3,8.3,-14.5,8.3" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L160,24.5" fill="none"/>
+        <text class="st5">
+            <tspan textLength="152" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">GROUP BY 中出现的列名</tspan>
+        </text>
+    </g>
+    <g transform="translate(537,931.45)" ed:width="157" ed:parentid="332" ed:height="43.5" ed:layout="leftmap" id="338">
+        <path transform="translate(171.5,9.1)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="339" d="M14.5,-34.4C-4.1,-34.4,10.5,34.4,-14.5,34.4" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,43.5L157,43.5" fill="none"/>
+        <text class="st5">
+            <tspan y="17.8" x="3" style="white-space:pre">条件过滤需要是having，</tspan>
+            <tspan y="36.8" x="3" style="white-space:pre">不能使用where</tspan>
+        </text>
+    </g>
+    <g transform="translate(723,1095.25)" ed:width="34" ed:parentid="300" ed:height="24.5" ed:layout="leftmap" id="340">
+        <path transform="translate(48.5,-36)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="341" d="M14.5,-60.5C-5.8,-60.5,14.5,60.5,-14.5,60.5" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L34,24.5" fill="none"/>
+        <text class="st2">
+            <tspan textLength="26" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">练习</tspan>
+        </text>
+    </g>
+    <g transform="translate(328,983.65)" ed:width="366" ed:parentid="340" ed:height="195.5" ed:layout="leftmap" id="342">
+        <path transform="translate(380.5,165.8)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="343" d="M14.5,-29.7C-3.4,-29.7,8.8,29.7,-14.5,29.7" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,195.5L366,195.5" fill="none"/>
+        <text class="st2">
+            <tspan y="17.8" x="3" style="white-space:pre">create table orders(</tspan>
+            <tspan y="36.8" x="3" style="white-space:pre">    id int,</tspan>
+            <tspan y="55.8" x="3" style="white-space:pre">    product varchar(20),</tspan>
+            <tspan y="74.8" x="3" style="white-space:pre">    price float</tspan>
+            <tspan y="93.8" x="3" style="white-space:pre">);</tspan>
+            <tspan y="112.8" x="3" style="white-space:pre">insert into orders(id,product,price) values(1,'三相之力',900);</tspan>
+            <tspan y="131.8" x="3" style="white-space:pre">insert into orders(id,product,price) values(2,'BF大剑',100);</tspan>
+            <tspan y="150.8" x="3" style="white-space:pre">insert into orders(id,product,price) values(3,'小弯刀',90);</tspan>
+            <tspan y="169.8" x="3" style="white-space:pre">insert into orders(id,product,price) values(4,'红药水',9);</tspan>
+            <tspan y="188.8" x="3" style="white-space:pre">insert into orders(id,product,price) values(5,'小弯刀',90);</tspan>
+        </text>
+    </g>
+    <g transform="translate(398,1187.85)" ed:width="296" ed:parentid="340" ed:height="43.5" ed:layout="leftmap" id="344">
+        <path transform="translate(310.5,-12.3)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="345" d="M14.5,-55.8C-5.8,-55.8,14.5,55.8,-14.5,55.8" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,43.5L296,43.5" fill="none"/>
+        <text class="st2">
+            <tspan y="17.8" x="3" style="white-space:pre">对订单表中商品归类后，显示每一类商品的总价</tspan>
+            <tspan y="36.8" x="3" style="white-space:pre">查询购买了哪几类商品且每类总价大于100的商品 </tspan>
+        </text>
+    </g>
+    <g transform="translate(666,1288.7)" ed:width="305" ed:parentid="101" ed:height="48" ed:layout="leftmap" id="346">
+        <path stroke-linejoin="round" stroke="#4486b1" d="M4,0L301,0C303.2,0,305,1.8,305,4L305,44C305,46.2,303.2,48,301,48L4,48C1.8,48,0,46.2,0,44L0,4C0,1.8,1.8,0,4,0z" fill="#f5f9fe"/>
+        <path transform="translate(384,1.48)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="347" d="M-16,6.1C-35.1,15,-54.5,22.5,-79,22.5" fill="none"/>
+        <text class="st8">
+            <tspan textLength="262" lengthAdjust="spacing" y="30.5" x="22" style="white-space:pre">select语句书写顺序&amp;执行顺序</tspan>
+        </text>
+    </g>
+    <g transform="translate(253,1276.35)" ed:width="384" ed:parentid="346" ed:height="32" ed:layout="leftmap" id="348">
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,0L384,0L384,32L0,32L0,0z" fill="none"/>
+        <path transform="translate(398.5,26.17)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="349" d="M14.5,10.2C0.5,10.2,-0.3,-10.2,-14.5,-10.2" fill="none"/>
+        <text class="st8">
+            <tspan textLength="373" lengthAdjust="spacing" y="22.5" x="6" style="white-space:pre">书写顺序(S-D-F-J-O-W-G-W-H-O-L 组合)</tspan>
+        </text>
+    </g>
+    <g transform="translate(253,1317.05)" ed:width="384" ed:parentid="346" ed:height="32" ed:layout="leftmap" id="350">
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,0L384,0L384,32L0,32L0,0z" fill="none"/>
+        <path transform="translate(398.5,5.82)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="351" d="M14.5,-10.2C0.5,-10.2,-0.3,10.2,-14.5,10.2" fill="none"/>
+        <text class="st8">
+            <tspan textLength="373" lengthAdjust="spacing" y="22.5" x="6" style="white-space:pre">执行顺序(F-O-J-W-G-W-H-S-D-O-L 组合)</tspan>
+        </text>
+    </g>
+    <g transform="translate(800,2170.7)" ed:width="171" ed:parentid="101" ed:height="43" ed:layout="leftmap" id="352">
+        <path stroke-linejoin="round" stroke="#4486b1" d="M4,0L167,0C169.2,0,171,1.8,171,4L171,39C171,41.2,169.2,43,167,43L4,43C1.8,43,0,41.2,0,39L0,4C0,1.8,1.8,0,4,0z" fill="#f5f9fe"/>
+        <path transform="translate(250,-440.78)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="353" d="M49.4,-429.8C-10.1,-265.9,61.2,462.3,-79,462.3" fill="none"/>
+        <text class="st1">
+            <tspan textLength="128" lengthAdjust="spacing" y="27.5" x="22" style="white-space:pre">备份、恢复数据库</tspan>
+        </text>
+    </g>
+    <g transform="translate(698,2113.55)" ed:width="73" ed:parentid="352" ed:height="24.5" ed:layout="leftmap" id="356">
+        <path transform="translate(87.5,51.58)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="357" d="M14.5,27.1C-2.9,27.1,7.8,-27.1,-14.5,-27.1" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L73,24.5" fill="none"/>
+        <text class="st2">
+            <tspan textLength="65" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">备份数据库</tspan>
+        </text>
+    </g>
+    <g transform="translate(698,2300.95)" ed:width="73" ed:parentid="352" ed:height="24.5" ed:layout="leftmap" id="358">
+        <path transform="translate(87.5,-42.13)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="359" d="M14.5,-66.6C-5.8,-66.6,14.5,66.6,-14.5,66.6" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L73,24.5" fill="none"/>
+        <text class="st2">
+            <tspan textLength="65" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">恢复数据库</tspan>
+        </text>
+    </g>
+    <g transform="translate(635,2113.55)" ed:width="34" ed:parentid="356" ed:height="24.5" ed:layout="leftmap" id="360">
+        <path transform="translate(48.5,24.5)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="361" d="M14.5,0C2.9,0,-5.8,0,-14.5,0" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L34,24.5" fill="none"/>
+        <text class="st2">
+            <tspan textLength="26" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">语法</tspan>
+        </text>
+    </g>
+    <g transform="translate(151,2009.15)" ed:width="455" ed:parentid="360" ed:height="43.5" ed:layout="leftmap" id="362">
+        <path transform="translate(469.5,86.2)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="363" d="M14.5,42.7C-5.1,42.7,12.8,-42.7,-14.5,-42.7" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,43.5L455,43.5" fill="none"/>
+        <text class="st2">
+            <tspan y="17.8" x="3" style="white-space:pre">导出整个数据库(包括数据）</tspan>
+            <tspan y="36.8" x="3" style="white-space:pre">mysqldump -u username -p dbname > dbname.sql(或SQL文件磁盘路径)  </tspan>
+        </text>
+    </g>
+    <g transform="translate(250,2061.35)" ed:width="356" ed:parentid="360" ed:height="43.5" ed:layout="leftmap" id="364">
+        <path transform="translate(370.5,60.1)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="365" d="M14.5,16.6C-0.9,16.6,3,-16.6,-14.5,-16.6" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,43.5L356,43.5" fill="none"/>
+        <text class="st2">
+            <tspan y="17.8" x="3" style="white-space:pre">导出数据库结构（只有建表语句，不含数据）</tspan>
+            <tspan y="36.8" x="3" style="white-space:pre">mysqldump -u username -p -d dbname > dbname.sql    </tspan>
+        </text>
+    </g>
+    <g transform="translate(186,2113.55)" ed:width="420" ed:parentid="360" ed:height="43.5" ed:layout="leftmap" id="366">
+        <path transform="translate(434.5,34)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="367" d="M14.5,-9.5C0.7,-9.5,-0.6,9.5,-14.5,9.5" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,43.5L420,43.5" fill="none"/>
+        <text class="st2">
+            <tspan y="17.8" x="3" style="white-space:pre">导出数据库中的某张数据表（包含数据）</tspan>
+            <tspan y="36.8" x="3" style="white-space:pre">mysqldump -u username -p dbname tablename > tablename.sql    </tspan>
+        </text>
+    </g>
+    <g transform="translate(180,2165.75)" ed:width="426" ed:parentid="360" ed:height="43.5" ed:layout="leftmap" id="368">
+        <path transform="translate(440.5,7.9)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="369" d="M14.5,-35.6C-4.2,-35.6,10.9,35.6,-14.5,35.6" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,43.5L426,43.5" fill="none"/>
+        <text class="st2">
+            <tspan y="17.8" x="3" style="white-space:pre">导出数据库中的某张数据表的表结构（只有建表语句，不含数据）</tspan>
+            <tspan y="36.8" x="3" style="white-space:pre">mysqldump -u username -p -d dbname tablename > tablename.sql </tspan>
+        </text>
+    </g>
+    <g transform="translate(419,2217.95)" ed:width="187" ed:parentid="360" ed:height="24.5" ed:layout="leftmap" id="370">
+        <path transform="translate(201.5,-27.7)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="371" d="M14.5,-52.2C-5.7,-52.2,14.3,52.2,-14.5,52.2" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L187,24.5" fill="none"/>
+        <text class="st2">
+            <tspan textLength="179" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">注:mysqldump还有其他的参数</tspan>
+        </text>
+    </g>
+    <g transform="translate(393,2251.15)" ed:width="276" ed:parentid="358" ed:height="24.5" ed:layout="leftmap" id="372">
+        <path transform="translate(290.5,49.4)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="373" d="M14.5,24.9C-2.5,24.9,6.9,-24.9,-14.5,-24.9" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L276,24.5" fill="none"/>
+        <text class="st2">
+            <tspan textLength="268" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">前提创建空的数据库，并且use切换到该数据库</tspan>
+        </text>
+    </g>
+    <g transform="translate(635,2284.35)" ed:width="34" ed:parentid="358" ed:height="24.5" ed:layout="leftmap" id="374">
+        <path transform="translate(48.5,32.8)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="375" d="M14.5,8.3C1,8.3,-1.3,-8.3,-14.5,-8.3" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L34,24.5" fill="none"/>
+        <text class="st2">
+            <tspan textLength="26" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">语法</tspan>
+        </text>
+    </g>
+    <g transform="translate(305,2284.35)" ed:width="301" ed:parentid="374" ed:height="24.5" ed:layout="leftmap" id="376">
+        <path transform="translate(315.5,24.5)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="377" d="M14.5,0C2.9,0,-5.8,0,-14.5,0" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L301,24.5" fill="none"/>
+        <text class="st2">
+            <tspan textLength="293" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">mysql -u 用户名 -p 数据库名 &lt; SQL文件路径磁盘</tspan>
+        </text>
+    </g>
+    <g transform="translate(309,2317.55)" ed:width="360" ed:parentid="358" ed:height="24.5" ed:layout="leftmap" id="378">
+        <path transform="translate(374.5,16.2)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="379" d="M14.5,-8.3C1,-8.3,-1.3,8.3,-14.5,8.3" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L360,24.5" fill="none"/>
+        <text class="st2">
+            <tspan textLength="352" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">恢复SQL也可以在数据库内部执行 source  SQL文件磁盘路径</tspan>
+        </text>
+    </g>
+    <g transform="translate(612,2350.75)" ed:width="57" ed:parentid="358" ed:height="24.5" ed:layout="leftmap" id="380">
+        <path transform="translate(71.5,-0.4)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="381" d="M14.5,-24.9C-2.5,-24.9,6.9,24.9,-14.5,24.9" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L57,24.5" fill="none"/>
+        <text class="st2">
+            <tspan textLength="49" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">  5. 练习</tspan>
+        </text>
+    </g>
+    <g transform="translate(409,2350.75)" ed:width="174" ed:parentid="380" ed:height="24.5" ed:layout="leftmap" id="382">
+        <path transform="translate(188.5,24.5)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="383" d="M14.5,0C2.9,0,-5.8,0,-14.5,0" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L174,24.5" fill="none"/>
+        <text class="st2">
+            <tspan textLength="166" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">备份test库中的数据，并恢复</tspan>
+        </text>
+    </g>
+    <g transform="translate(1287,2285.15)" ed:width="116" ed:parentid="101" ed:height="41" ed:layout="rightmap" id="462">
+        <path stroke-linejoin="round" stroke="#4486b1" d="M4,0L112,0C114.2,0,116,1.8,116,4L116,37C116,39.2,114.2,41,112,41L4,41C1.8,41,0,39.2,0,37L0,4C0,1.8,1.8,0,4,0z" fill="#f5f9fe"/>
+        <path transform="translate(-79,-498.5)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="463" d="M-50.7,-486.5C11.2,-310.7,-62.3,519,79,519" fill="none"/>
+        <text class="st5">
+            <tspan textLength="73" lengthAdjust="spacing" y="25.5" x="22" style="white-space:pre">总结:关键字 </tspan>
+        </text>
+    </g>
+    <g transform="translate(1432,2227)" ed:width="137" ed:parentid="462" ed:height="24.5" ed:layout="rightmap" id="464">
+        <path transform="translate(-14.5,51.58)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="465" d="M-14.5,27.1C2.9,27.1,-7.8,-27.1,14.5,-27.1" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L137,24.5" fill="none"/>
+        <text class="st5">
+            <tspan textLength="129" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">insert into ... values</tspan>
+        </text>
+    </g>
+    <g transform="translate(1432,2260.2)" ed:width="94" ed:parentid="462" ed:height="24.5" ed:layout="rightmap" id="468">
+        <path transform="translate(-14.5,34.97)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="469" d="M-14.5,10.5C-0.5,10.5,0.1,-10.5,14.5,-10.5" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L94,24.5" fill="none"/>
+        <text class="st5">
+            <tspan textLength="86" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">update ... set</tspan>
+        </text>
+    </g>
+    <g transform="translate(1432,2293.4)" ed:width="78" ed:parentid="462" ed:height="24.5" ed:layout="rightmap" id="470">
+        <path transform="translate(-14.5,18.38)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="471" d="M-14.5,-6.1C-1.5,-6.1,2.4,6.1,14.5,6.1" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L78,24.5" fill="none"/>
+        <text class="st5">
+            <tspan textLength="70" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">drop from</tspan>
+        </text>
+    </g>
+    <g transform="translate(1432,2326.6)" ed:width="63" ed:parentid="462" ed:height="24.5" ed:layout="rightmap" id="472">
+        <path transform="translate(-14.5,1.78)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="473" d="M-14.5,-22.7C2.1,-22.7,-5.9,22.7,14.5,22.7" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L63,24.5" fill="none"/>
+        <text class="st5">
+            <tspan textLength="55" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">truncate</tspan>
+        </text>
+    </g>
+    <g transform="translate(1432,2359.8)" ed:width="157" ed:parentid="462" ed:height="24.5" ed:layout="rightmap" id="474">
+        <path transform="translate(-14.5,-14.82)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="475" d="M-14.5,-39.3C4.7,-39.3,-12,39.3,14.5,39.3" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L157,24.5" fill="none"/>
+        <text class="st5">
+            <tspan textLength="149" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">select [distinct]... from</tspan>
+        </text>
+    </g>
+    <g transform="translate(801,478.25)" ed:width="34" ed:parentid="290" ed:height="24.5" ed:layout="leftmap" id="476">
+        <path transform="translate(48.5,142.97)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="477" d="M14.5,118.5C-5.8,118.5,14.5,-118.5,-14.5,-118.5" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,24.5L34,24.5" fill="none"/>
+        <text class="st2">
+            <tspan textLength="26" lengthAdjust="spacing" y="17.8" x="4" style="white-space:pre">函数</tspan>
+        </text>
+    </g>
+    <g transform="translate(896,160.05)" ed:width="75" ed:parentid="101" ed:height="43" ed:layout="leftmap" id="478">
+        <path stroke-linejoin="round" stroke="#4486b1" d="M4,0L71,0C73.2,0,75,1.8,75,4L75,39C75,41.2,73.2,43,71,43L4,43C1.8,43,0,41.2,0,39L0,4C0,1.8,1.8,0,4,0z" fill="#f5f9fe"/>
+        <path transform="translate(154,564.55)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="479" d="M51.2,510.5C-11.6,329.8,62.6,-543,-79,-543" fill="none"/>
+        <text class="st1">
+            <tspan textLength="32" lengthAdjust="spacing" y="27.5" x="22" style="white-space:pre">主题</tspan>
+        </text>
+    </g>
+    <g transform="translate(484,812.85)" ed:width="210" ed:parentid="332" ed:height="43.5" ed:layout="leftmap" id="480">
+        <path transform="translate(224.5,68.4)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="481" d="M14.5,24.9C-2.5,24.9,6.9,-24.9,-14.5,-24.9" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,43.5L210,43.5" fill="none"/>
+        <text class="st5">
+            <tspan y="17.8" x="3" style="white-space:pre">在使用GROUP BY时，</tspan>
+            <tspan y="36.8" x="3" style="white-space:pre">SELECT子句中只能由以下部分组成</tspan>
+        </text>
+    </g>
+    <g transform="translate(254,1626.45)" ed:width="191" ed:parentid="160" ed:height="81.5" ed:layout="leftmap" id="482">
+        <path transform="translate(205.5,85.05)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="483" d="M14.5,3.5C2.1,3.5,-3.9,-3.5,-14.5,-3.5" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,81.5L191,81.5" fill="none"/>
+        <text class="st2">
+            <tspan y="17.8" x="3" style="white-space:pre">同时指定</tspan>
+            <tspan y="36.8" x="3" style="white-space:pre">character_set_client和</tspan>
+            <tspan y="55.8" x="3" style="white-space:pre">character_set_connection以及</tspan>
+            <tspan y="74.8" x="3" style="white-space:pre">character-set-results的值</tspan>
+        </text>
+    </g>
+    <g transform="translate(240,1716.65)" ed:width="205" ed:parentid="160" ed:height="43.5" ed:layout="leftmap" id="484">
+        <path transform="translate(219.5,20.95)" stroke-linecap="round" stroke-linejoin="round" stroke="#4486b1" id="485" d="M14.5,-22.6C-2.1,-22.6,5.8,22.5,-14.5,22.5" fill="none"/>
+        <path stroke-linejoin="round" stroke="#4486b1" d="M0,43.5L205,43.5" fill="none"/>
+        <text class="st3">
+            <tspan class="st4" y="17.8" x="3" style="white-space:pre">default-character-set的作用和</tspan>
+            <tspan y="36.8" x="3" style="white-space:pre">set names 'xxx' </tspan>
+            <tspan class="st4" style="white-space:pre">的作用是一样的</tspan>
+        </text>
+    </g>
+    <g transform="translate(1034,1235.15)" ed:width="190" ed:topictype="mainidea" ed:height="65" ed:layout="map" id="101">
+        <path stroke-linejoin="round" stroke-width="3" stroke="#4486b1" d="M8,0L182,0C186.4,0,190,3.6,190,8L190,57C190,61.4,186.4,65,182,65L8,65C3.6,65,0,61.4,0,57L0,8C0,3.6,3.6,0,8,0z" fill="#eaf3fc"/>
+        <text class="st9">
+            <tspan textLength="137" lengthAdjust="spacing" y="39.5" x="27" style="white-space:pre">MySQL Base(3)</tspan>
+        </text>
+    </g>
+    <g transform="translate(1225,1261.65)" ed:togtopicid="101">
+        <use xlink:href="#minus"/>
+    </g>
+    <g transform="translate(1408,418.45)" ed:togtopicid="102">
+        <use xlink:href="#minus"/>
+    </g>
+    <g transform="translate(1471,261.85)" ed:togtopicid="104">
+        <use xlink:href="#minus"/>
+    </g>
+    <g transform="translate(1471,397.05)" ed:togtopicid="106">
+        <use xlink:href="#minus"/>
+    </g>
+    <g transform="translate(1591,553.65)" ed:togtopicid="108">
+        <use xlink:href="#minus"/>
+    </g>
+    <g transform="translate(771,1673.1)" ed:togtopicid="130">
+        <use xlink:href="#minus"/>
+    </g>
+    <g transform="translate(558,1483.3)" ed:togtopicid="144">
+        <use xlink:href="#minus"/>
+    </g>
+    <g transform="translate(461,1687.3)" ed:togtopicid="160">
+        <use xlink:href="#minus"/>
+    </g>
+    <g transform="translate(671,1912.7)" ed:togtopicid="168">
+        <use xlink:href="#minus"/>
+    </g>
+    <g transform="translate(1408,767.95)" ed:togtopicid="176">
+        <use xlink:href="#minus"/>
+    </g>
+    <g transform="translate(1471,661.15)" ed:togtopicid="178">
+        <use xlink:href="#minus"/>
+    </g>
+    <g transform="translate(1471,829.65)" ed:togtopicid="184">
+        <use xlink:href="#minus"/>
+    </g>
+    <g transform="translate(1471,722.85)" ed:togtopicid="194">
+        <use xlink:href="#minus"/>
+    </g>
+    <g transform="translate(1408,1065.25)" ed:togtopicid="196">
+        <use xlink:href="#minus"/>
+    </g>
+    <g transform="translate(1471,960.85)" ed:togtopicid="200">
+        <use xlink:href="#minus"/>
+    </g>
+    <g transform="translate(1586,1062.85)" ed:togtopicid="206">
+        <use xlink:href="#minus"/>
+    </g>
+    <g transform="translate(1494,1167.25)" ed:togtopicid="214">
+        <use xlink:href="#minus"/>
+    </g>
+    <g transform="translate(1395,1488.35)" ed:togtopicid="218">
+        <use xlink:href="#minus"/>
+    </g>
+    <g transform="translate(1458,1288.95)" ed:togtopicid="220">
+        <use xlink:href="#minus"/>
+    </g>
+    <g transform="translate(1458,1371.95)" ed:togtopicid="228">
+        <use xlink:href="#minus"/>
+    </g>
+    <g transform="translate(1481,1571.35)" ed:togtopicid="234">
+        <use xlink:href="#minus"/>
+    </g>
+    <g transform="translate(1421,1913.85)" ed:togtopicid="262">
+        <use xlink:href="#minus"/>
+    </g>
+    <g transform="translate(1601,1790.45)" ed:togtopicid="264">
+        <use xlink:href="#minus"/>
+    </g>
+    <g transform="translate(1573,1859.25)" ed:togtopicid="268">
+        <use xlink:href="#minus"/>
+    </g>
+    <g transform="translate(1697,1875.85)" ed:togtopicid="272">
+        <use xlink:href="#minus"/>
+    </g>
+    <g transform="translate(1791,1875.85)" ed:togtopicid="274">
+        <use xlink:href="#minus"/>
+    </g>
+    <g transform="translate(1391,2135.25)" ed:togtopicid="278">
+        <use xlink:href="#minus"/>
+    </g>
+    <g transform="translate(1484,1982.65)" ed:togtopicid="282">
+        <use xlink:href="#minus"/>
+    </g>
+    <g transform="translate(1547,1999.25)" ed:togtopicid="286">
+        <use xlink:href="#minus"/>
+    </g>
+    <g transform="translate(851,733.7)" ed:togtopicid="290">
+        <use xlink:href="#minus"/>
+    </g>
+    <g transform="translate(715,308.9)" ed:togtopicid="292">
+        <use xlink:href="#minus"/>
+    </g>
+    <g transform="translate(725,460.8)" ed:togtopicid="294">
+        <use xlink:href="#minus"/>
+    </g>
+    <g transform="translate(729,584.2)" ed:togtopicid="296">
+        <use xlink:href="#minus"/>
+    </g>
+    <g transform="translate(696,679.1)" ed:togtopicid="298">
+        <use xlink:href="#minus"/>
+    </g>
+    <g transform="translate(773,980.5)" ed:togtopicid="300">
+        <use xlink:href="#minus"/>
+    </g>
+    <g transform="translate(478,273.3)" ed:togtopicid="302">
+        <use xlink:href="#minus"/>
+    </g>
+    <g transform="translate(652,344.5)" ed:togtopicid="306">
+        <use xlink:href="#minus"/>
+    </g>
+    <g transform="translate(414,415.7)" ed:togtopicid="310">
+        <use xlink:href="#minus"/>
+    </g>
+    <g transform="translate(662,496.4)" ed:togtopicid="314">
+        <use xlink:href="#minus"/>
+    </g>
+    <g transform="translate(666,600.8)" ed:togtopicid="320">
+        <use xlink:href="#minus"/>
+    </g>
+    <g transform="translate(633,705.2)" ed:togtopicid="326">
+        <use xlink:href="#minus"/>
+    </g>
+    <g transform="translate(710,887.9)" ed:togtopicid="332">
+        <use xlink:href="#minus"/>
+    </g>
+    <g transform="translate(710,1101.5)" ed:togtopicid="340">
+        <use xlink:href="#minus"/>
+    </g>
+    <g transform="translate(653,1306.7)" ed:togtopicid="346">
+        <use xlink:href="#minus"/>
+    </g>
+    <g transform="translate(787,2186.2)" ed:togtopicid="352">
+        <use xlink:href="#minus"/>
+    </g>
+    <g transform="translate(685,2119.8)" ed:togtopicid="356">
+        <use xlink:href="#minus"/>
+    </g>
+    <g transform="translate(685,2307.2)" ed:togtopicid="358">
+        <use xlink:href="#minus"/>
+    </g>
+    <g transform="translate(622,2119.8)" ed:togtopicid="360">
+        <use xlink:href="#minus"/>
+    </g>
+    <g transform="translate(622,2290.6)" ed:togtopicid="374">
+        <use xlink:href="#minus"/>
+    </g>
+    <g transform="translate(599,2357)" ed:togtopicid="380">
+        <use xlink:href="#minus"/>
+    </g>
+    <g transform="translate(1404,2299.65)" ed:togtopicid="462">
+        <use xlink:href="#minus"/>
+    </g>
+    <g transform="translate(788,484.5)" ed:togtopicid="476">
+        <use xlink:href="#minus"/>
+    </g>
+    <symbol id="plus">
+        <path d="M11,6C11,8.8,8.8,11,6,11C3.2,11,1,8.8,1,6C1,3.2,3.2,1,6,1C8.8,1,11,3.2,11,6z" fill="url(#lg1)"/>
+        <path stroke="#46a000" d="M11,6C11,8.8,8.8,11,6,11C3.2,11,1,8.8,1,6C1,3.2,3.2,1,6,1C8.8,1,11,3.2,11,6zM3,6L9,6M6,3L6,9" fill="none"/>
+    </symbol>
+    <symbol id="minus">
+        <path d="M11,6C11,8.8,8.8,11,6,11C3.2,11,1,8.8,1,6C1,3.2,3.2,1,6,1C8.8,1,11,3.2,11,6z" fill="url(#lg1)"/>
+        <path stroke="#46a000" d="M11,6C11,8.8,8.8,11,6,11C3.2,11,1,8.8,1,6C1,3.2,3.2,1,6,1C8.8,1,11,3.2,11,6zM3,6L9,6" fill="none"/>
+    </symbol>
+</svg>
+</div>
+        <div id="copyright">Created With  <a href="https://www.edrawsoft.com/" target="_blank" title="edrawsoft">MindMaster</a></div>
+      </div>
+    </div>
+    <script>eval(atob('dmFyIG11YT13aW5kb3cubmF2aWdhdG9yLnVzZXJBZ2VudDsNCnZhciB1YT0obXVhLmluZGV4T2YoJ3J2OjExJykrbXVhLmluZGV4T2YoJ01TSUUnKSk+PTA7DQpOdW1iZXIucHJvdG90eXBlLnRvc3VpdHN2Zz1mdW5jdGlvbiAoKSB7DQogICAgdmFyIG51bT10aGlzLnZhbHVlT2YoKTsNCiAgICBpZihudW0lMT09PTApew0KICAgICAgICByZXR1cm4gbnVtKzAuNQ0KICAgIH1lbHNlIHJldHVybiBudW07DQp9Ow0KTnVtYmVyLnByb3RvdHlwZS5wbHVzej1mdW5jdGlvbigpIHsNCiAgICB2YXIgbnVtPXRoaXMudmFsdWVPZigpOw0KICAgIHJldHVybiBudW08MTA/JzAnK251bTpudW07DQp9Ow0KZnVuY3Rpb24gcGFyc2VEYXRlKG51bSkgew0KICAgIHZhciBkYXRlID0gbmV3IERhdGUobnVtKTsNCiAgICB2YXIgWSA9IGRhdGUuZ2V0RnVsbFllYXIoKSArICctJzsNCiAgICB2YXIgTSA9IChkYXRlLmdldE1vbnRoKCkrMSkucGx1c3ooKSArICctJzsNCiAgICB2YXIgRCA9IGRhdGUuZ2V0RGF0ZSgpLnBsdXN6KCkgKyAnICc7DQogICAgdmFyIGggPSBkYXRlLmdldEhvdXJzKCkucGx1c3ooKSArICc6JzsNCiAgICB2YXIgbW0gPSBkYXRlLmdldE1pbnV0ZXMoKS5wbHVzeigpICsgJzonOw0KICAgIHZhciBzID0gZGF0ZS5nZXRTZWNvbmRzKCkucGx1c3ooKTsNCiAgICByZXR1cm4gWStNK0QraCttbStzOw0KfQ0KLy8tLXByZWRlZmluZWQNCi8vY29tbWVudC0tDQp2YXIgY29tbWVudHM9ZG9jdW1lbnQucXVlcnlTZWxlY3RvckFsbCgnZz5nW2VkXFw6Y29tbWVudF0nKTsNCmZ1bmN0aW9uIGdldGN3aChwb3B1cCkgew0KICAgIGRvY3VtZW50LmJvZHkuZ2V0RWxlbWVudHNCeVRhZ05hbWUoJ3N2ZycpWzBdLmFwcGVuZENoaWxkKHBvcHVwKTsNCiAgICB2YXIgdz1wb3B1cC5nZXRCb3VuZGluZ0NsaWVudFJlY3QoKS53aWR0aDsNCiAgICB2YXIgaD1wb3B1cC5nZXRCb3VuZGluZ0NsaWVudFJlY3QoKS5oZWlnaHQ7DQogICAgcmV0dXJuIFt3LGhdDQp9DQpmb3IodmFyIGk9MDtpPGNvbW1lbnRzLmxlbmd0aDtpKyspew0KICAgIHZhciBwb3B1cD1kb2N1bWVudC5jcmVhdGVFbGVtZW50TlMoJ2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJywnZycpOw0KICAgIHZhciBob3Zlcj1kb2N1bWVudC5jcmVhdGVFbGVtZW50TlMoJ2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJywncmVjdCcpOw0KICAgIHZhciBvbGluZT1kb2N1bWVudC5jcmVhdGVFbGVtZW50TlMoJ2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJywncmVjdCcpOw0KICAgIGhvdmVyLnNldEF0dHJpYnV0ZSgnZmlsbCcsJyNjZGNkZmYnKTsNCiAgICBob3Zlci5zZXRBdHRyaWJ1dGUoJ3gnLCcwJyk7DQogICAgaG92ZXIuc2V0QXR0cmlidXRlKCd5JywnMCcpOw0KICAgIGhvdmVyLnNldEF0dHJpYnV0ZSgnaGVpZ2h0JywnMTYnKTsNCiAgICBob3Zlci5zZXRBdHRyaWJ1dGUoJ3dpZHRoJywnMTYnKTsNCiAgICBob3Zlci5zZXRBdHRyaWJ1dGUoJ2ZpbGwtb3BhY2l0eScsJzAuNicpOw0KICAgIGhvdmVyLnNldEF0dHJpYnV0ZSgndHJhbnNmb3JtJyxjb21tZW50c1tpXS5xdWVyeVNlbGVjdG9yKCd1c2UnKS5nZXRBdHRyaWJ1dGUoJ3RyYW5zZm9ybScpKTsNCiAgICBob3Zlci5zdHlsZS5kaXNwbGF5PSdub25lJzsNCiAgICBjb21tZW50c1tpXS5hcHBlbmRDaGlsZChob3Zlcik7DQogICAgdmFyIGE9SlNPTi5wYXJzZShjb21tZW50c1tpXS5nZXRBdHRyaWJ1dGUoJ2VkOmNvbW1lbnQnKSk7DQogICAgdmFyIGhlaWdodD0wOw0KICAgIHZhciBjYXJyPVtdOw0KICAgIGZvcih2YXIgaj0wO2o8YS5sZW5ndGg7aisrKXsNCiAgICAgICAgdmFyIHN0YW1wPU51bWJlcihhW2pdLkRhdGUpKjEwMDA7DQogICAgICAgIHZhciB0aW1lPXBhcnNlRGF0ZShzdGFtcCk7DQogICAgICAgIHZhciBuYW1lPWFbal0uTmFtZTsNCiAgICAgICAgdmFyIG1lc3NhZ2U9YVtqXS5NZXNzYWdlOw0KICAgICAgICB2YXIgbWVzc2FnZUFycj1tZXNzYWdlLnNwbGl0KC9cbi8pOw0KICAgICAgICB2YXIgbz1kb2N1bWVudC5jcmVhdGVFbGVtZW50TlMoJ2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJywnZycpOw0KICAgICAgICB2YXIgbj1kb2N1bWVudC5jcmVhdGVFbGVtZW50TlMoJ2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJywndGV4dCcpOw0KICAgICAgICB2YXIgdD1kb2N1bWVudC5jcmVhdGVFbGVtZW50TlMoJ2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJywndGV4dCcpOw0KICAgICAgICB2YXIgbT1kb2N1bWVudC5jcmVhdGVFbGVtZW50TlMoJ2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJywndGV4dCcpOw0KICAgICAgICBuLnNldEF0dHJpYnV0ZSgneCcsNSk7DQogICAgICAgIG4uc2V0QXR0cmlidXRlKCd5JywxMik7DQogICAgICAgIG4uc2V0QXR0cmlidXRlKCdmaWxsJywnIzAwNmVmZicpOw0KICAgICAgICBuLnRleHRDb250ZW50PW5hbWUrJ++8mic7DQogICAgICAgIG4uc2V0QXR0cmlidXRlKCdmb250LXNpemUnLCcxMicpOw0KICAgICAgICB0LnNldEF0dHJpYnV0ZSgneCcsMjAwKTsNCiAgICAgICAgdC5zZXRBdHRyaWJ1dGUoJ3knLDEyKTsNCiAgICAgICAgdC5zZXRBdHRyaWJ1dGUoJ2ZpbGwnLCcjOTY5Njk2Jyk7DQogICAgICAgIHQudGV4dENvbnRlbnQ9dGltZTsNCiAgICAgICAgdC5zZXRBdHRyaWJ1dGUoJ2ZvbnQtc2l6ZScsJzEwJyk7DQogICAgICAgIG0uc2V0QXR0cmlidXRlKCd0cmFuc2Zvcm0nLCd0cmFuc2xhdGUoMjAsMjcpJyk7DQogICAgICAgIG0uc2V0QXR0cmlidXRlKCdmb250LXNpemUnLCcxMicpOw0KICAgICAgICBmb3IodmFyIGs9MDtrPG1lc3NhZ2VBcnIubGVuZ3RoO2srKyl7DQogICAgICAgICAgICB2YXIgdHM9ZG9jdW1lbnQuY3JlYXRlRWxlbWVudE5TKCdodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZycsJ3RzcGFuJyk7DQogICAgICAgICAgICB0cy5zZXRBdHRyaWJ1dGUoJ3gnLCcwJyk7DQogICAgICAgICAgICB0cy5zZXRBdHRyaWJ1dGUoJ3knLGsqMTYpOw0KICAgICAgICAgICAgdHMudGV4dENvbnRlbnQ9bWVzc2FnZUFycltrXTsNCiAgICAgICAgICAgIG0uYXBwZW5kQ2hpbGQodHMpOw0KICAgICAgICB9DQogICAgICAgIG8uc2V0QXR0cmlidXRlKCd0cmFuc2Zvcm0nLCd0cmFuc2xhdGUoMCwnK2hlaWdodCsnKScpOw0KICAgICAgICBvLmFwcGVuZENoaWxkKG4pOw0KICAgICAgICBvLmFwcGVuZENoaWxkKHQpOw0KICAgICAgICBvLmFwcGVuZENoaWxkKG0pOw0KICAgICAgICBjYXJyLnB1c2gobyk7DQogICAgICAgIHBvcHVwLmFwcGVuZENoaWxkKG8pOw0KICAgICAgICBoZWlnaHQ9KG1lc3NhZ2VBcnIubGVuZ3RoKzEpKjE2K2hlaWdodDsNCiAgICB9DQogICAgdmFyIHdhcnI9Z2V0Y3doKHBvcHVwKTsNCiAgICBvbGluZS5zZXRBdHRyaWJ1dGUoJ3gnLCcwJyk7DQogICAgb2xpbmUuc2V0QXR0cmlidXRlKCd5JywnMCcpOw0KICAgIHZhciBvdz13YXJyWzBdKzEwLjU7DQogICAgdmFyIG9oPXdhcnJbMV0rMzsNCiAgICBvbGluZS5zZXRBdHRyaWJ1dGUoJ3dpZHRoJyxvdyk7DQogICAgb2xpbmUuc2V0QXR0cmlidXRlKCdoZWlnaHQnLG9oKTsNCiAgICBvbGluZS5zZXRBdHRyaWJ1dGUoJ2ZpbGwnLCd3aGl0ZScpOw0KICAgIG9saW5lLnNldEF0dHJpYnV0ZSgnc3Ryb2tlJywnIzY1NjU2NScpOw0KICAgIHBvcHVwLmFwcGVuZENoaWxkKG9saW5lKTsNCiAgICB2YXIgbD1jYXJyLmxlbmd0aDsNCiAgICB3aGlsZShsLS0pew0KICAgICAgICBwb3B1cC5hcHBlbmRDaGlsZChjYXJyW2xdKTsNCiAgICB9DQogICAgcG9wdXAub25tb3VzZW92ZXI9ZnVuY3Rpb24gKCkgew0KICAgICAgICB0aGlzLnN0eWxlLmRpc3BsYXk9J2Jsb2NrJzsNCiAgICB9Ow0KICAgIHBvcHVwLm9ubW91c2VvdXQ9ZnVuY3Rpb24gKCkgew0KICAgICAgICB0aGlzLnN0eWxlLmRpc3BsYXkgPSAnbm9uZSc7DQogICAgfTsNCiAgICB2YXIgY3M9Y29tbWVudHNbaV0ucXVlcnlTZWxlY3RvcigndXNlJykuZ2V0QXR0cmlidXRlKCd0cmFuc2Zvcm0nKS5tYXRjaCgvXCgoXFMqfFxTKlxzXFMqKVwpLylbMV0uc3BsaXQoLyB8LC8pOw0KICAgIHZhciBwcz1jb21tZW50c1tpXS5wYXJlbnROb2RlLmdldEF0dHJpYnV0ZSgndHJhbnNmb3JtJykubWF0Y2goL1woKFxTKnxcUypcc1xTKilcKS8pWzFdLnNwbGl0KC8gfCwvKTsNCiAgICB2YXIgeD1wYXJzZUZsb2F0KGNzWzBdKStwYXJzZUZsb2F0KHBzWzBdKTsNCiAgICB2YXIgeT1wYXJzZUZsb2F0KHBzWzFdKTsNCiAgICB4PXgudG9zdWl0c3ZnKCk7DQogICAgeT15LnRvc3VpdHN2ZygpOw0KICAgIHBvcHVwLnNldEF0dHJpYnV0ZSgndHJhbnNmb3JtJywndHJhbnNsYXRlKCcreCsnLCcreSsnKScpOw0KICAgIHBvcHVwLnNldEF0dHJpYnV0ZSgnY29tbWVudCcsJycpOw0KICAgIHBvcHVwLnN0eWxlLmRpc3BsYXk9J25vbmUnOw0KICAgIHBvcHVwLnNldEF0dHJpYnV0ZSgnZWQ6Y29tbWVudGlkJyxjb21tZW50c1tpXS5wYXJlbnROb2RlLmlkKTsNCiAgICBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKCcjc3ZnLWNvbnRhaW5lciA+IHN2ZycpLmFwcGVuZENoaWxkKHBvcHVwKTsNCiAgICBjb21tZW50c1tpXS5vbm1vdXNlb3Zlcj1mdW5jdGlvbiAoKSB7DQogICAgICAgIHZhciBjb21tZW50aWQ9dGhpcy5wYXJlbnROb2RlLmlkOw0KICAgICAgICB0aGlzLnF1ZXJ5U2VsZWN0b3IoJ3JlY3QnKS5zdHlsZS5kaXNwbGF5PSdibG9jayc7DQogICAgICAgIGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3IoImdbZWRcXDpjb21tZW50aWQ9JyIrY29tbWVudGlkKyInXVtjb21tZW50XSIpLnN0eWxlLmRpc3BsYXk9J2Jsb2NrJzsNCiAgICB9Ow0KICAgIGNvbW1lbnRzW2ldLm9ubW91c2VvdXQ9ZnVuY3Rpb24gKCkgew0KICAgICAgICB2YXIgY29tbWVudGlkPXRoaXMucGFyZW50Tm9kZS5pZDsNCi8vICAgICAgICB3aW5kb3cuZ2V0U2VsZWN0aW9uKCkucmVtb3ZlQWxsUmFuZ2VzKCk7DQogICAgICAgIHRoaXMucXVlcnlTZWxlY3RvcigncmVjdCcpLnN0eWxlLmRpc3BsYXk9J25vbmUnOw0KICAgICAgICBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKCJnW2VkXFw6Y29tbWVudGlkPSciK2NvbW1lbnRpZCsiJ11bY29tbWVudF0iKS5zdHlsZS5kaXNwbGF5PSdub25lJzsNCiAgICB9DQp9DQovLy0tY29tbWVudA0KLy9ub3RlLS0NCmlmKCF1YSl7DQogICAgdmFyIG5vdGVzPWRvY3VtZW50LnF1ZXJ5U2VsZWN0b3JBbGwoJ2c+Z1tlZFxcOm5vdGVdJyk7DQogICAgZnVuY3Rpb24gZ2V0d2gocyxwKSB7DQogICAgICAgIHZhciBtYWlucD1kb2N1bWVudC5jcmVhdGVFbGVtZW50KCdkaXYnKTsNCiAgICAgICAgbWFpbnAuc3R5bGUuY3NzVGV4dD1zOw0KICAgICAgICBtYWlucC5zdHlsZS5kaXNwbGF5PSdpbmxpbmUtYmxvY2snOw0KICAgICAgICBtYWlucC5pbm5lckhUTUw9cDsNCiAgICAgICAgZG9jdW1lbnQuYm9keS5hcHBlbmRDaGlsZChtYWlucCk7DQogICAgICAgIHZhciB3PW1haW5wLmNsaWVudFdpZHRoOw0KICAgICAgICB2YXIgaD1tYWlucC5jbGllbnRIZWlnaHQ7DQogICAgICAgIGRvY3VtZW50LmJvZHkucmVtb3ZlQ2hpbGQobWFpbnApOw0KICAgICAgICByZXR1cm4gW3csaF0NCiAgICB9DQogICAgZm9yKHZhciBpPTA7aTxub3Rlcy5sZW5ndGg7aSsrKXsNCiAgICAgICAgdmFyIGE9bm90ZXNbaV0uZ2V0QXR0cmlidXRlKCdlZDpub3RlJyk7DQogICAgICAgIHZhciBtYWlucD1hLm1hdGNoKC88cChbXFNcc10qKTxcL3A+L2cpWzBdOw0KICAgICAgICB2YXIgbWFpbnM9YS5tYXRjaCgvc3R5bGU9IiguKj8pIi8pWzFdOw0KICAgICAgICB2YXIgb3V0PWRvY3VtZW50LmNyZWF0ZUVsZW1lbnROUygnaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnLCdnJyk7DQogICAgICAgIHZhciBvbGluZT1kb2N1bWVudC5jcmVhdGVFbGVtZW50TlMoJ2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJywncmVjdCcpOw0KICAgICAgICB2YXIgcG9wdXA9ZG9jdW1lbnQuY3JlYXRlRWxlbWVudE5TKCdodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZycsJ2ZvcmVpZ25PYmplY3QnKTsNCiAgICAgICAgdmFyIGhvdmVyPWRvY3VtZW50LmNyZWF0ZUVsZW1lbnROUygnaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnLCdyZWN0Jyk7DQogICAgICAgIGhvdmVyLnNldEF0dHJpYnV0ZSgnZmlsbCcsJyNjZGNkZmYnKTsNCiAgICAgICAgaG92ZXIuc2V0QXR0cmlidXRlKCd4JywnMCcpOw0KICAgICAgICBob3Zlci5zZXRBdHRyaWJ1dGUoJ3knLCcwJyk7DQogICAgICAgIGhvdmVyLnNldEF0dHJpYnV0ZSgnaGVpZ2h0JywnMTYnKTsNCiAgICAgICAgaG92ZXIuc2V0QXR0cmlidXRlKCd3aWR0aCcsJzE2Jyk7DQogICAgICAgIGhvdmVyLnNldEF0dHJpYnV0ZSgnZmlsbC1vcGFjaXR5JywnMC42Jyk7DQogICAgICAgIGhvdmVyLnNldEF0dHJpYnV0ZSgndHJhbnNmb3JtJyxub3Rlc1tpXS5xdWVyeVNlbGVjdG9yKCd1c2UnKS5nZXRBdHRyaWJ1dGUoJ3RyYW5zZm9ybScpKTsNCiAgICAgICAgaG92ZXIuc3R5bGUuZGlzcGxheT0nbm9uZSc7DQogICAgICAgIG5vdGVzW2ldLmFwcGVuZENoaWxkKGhvdmVyKTsNCiAgICAgICAgcG9wdXAuc3R5bGUuY3NzVGV4dD1tYWluczsNCiAgICAgICAgcG9wdXAuaW5uZXJIVE1MPW1haW5wOw0KICAgICAgICB2YXIgd2g9Z2V0d2gobWFpbnMsbWFpbnApOw0KICAgICAgICBwb3B1cC5zZXRBdHRyaWJ1dGUoJ3dpZHRoJyx3aFswXSsxNik7DQogICAgICAgIHBvcHVwLnNldEF0dHJpYnV0ZSgnaGVpZ2h0Jyx3aFsxXSs4KTsNCiAgICAgICAgcG9wdXAuc2V0QXR0cmlidXRlKCd0cmFuc2Zvcm0nLCd0cmFuc2xhdGUoOCw0KScpOw0KICAgICAgICBwb3B1cC5zdHlsZS50ZXh0QWxpZ249J2xlZnQnOw0KICAgICAgICBvbGluZS5zZXRBdHRyaWJ1dGUoJ3gnLCcwJyk7DQogICAgICAgIG9saW5lLnNldEF0dHJpYnV0ZSgneScsJzAnKTsNCiAgICAgICAgb2xpbmUuc2V0QXR0cmlidXRlKCd3aWR0aCcsd2hbMF0rMTYpOw0KICAgICAgICBvbGluZS5zZXRBdHRyaWJ1dGUoJ2hlaWdodCcsd2hbMV0rOCk7DQogICAgICAgIG9saW5lLnNldEF0dHJpYnV0ZSgnc3Ryb2tlJywnI2EyN2EwMCcpOw0KICAgICAgICBvbGluZS5zZXRBdHRyaWJ1dGUoJ2ZpbGwnLCcjZmZlNzlkJyk7DQogICAgICAgIG91dC5hcHBlbmRDaGlsZChvbGluZSk7DQogICAgICAgIG91dC5hcHBlbmRDaGlsZChwb3B1cCk7DQogICAgICAgIG91dC5zZXRBdHRyaWJ1dGUoJ25vdGUnLCcnKTsNCiAgICAgICAgb3V0LnN0eWxlLmRpc3BsYXk9J25vbmUnOw0KICAgICAgICBvdXQuc2V0QXR0cmlidXRlKCdlZDpub3RlaWQnLG5vdGVzW2ldLnBhcmVudE5vZGUuaWQpOw0KICAgICAgICBvdXQub25tb3VzZW92ZXI9ZnVuY3Rpb24gKCkgew0KICAgICAgICAgICAgdGhpcy5zdHlsZS5kaXNwbGF5PSdibG9jayc7DQogICAgICAgIH07DQogICAgICAgIG91dC5vbm1vdXNlb3V0PWZ1bmN0aW9uICgpIHsNCi8vICAgICAgICB3aW5kb3cuZ2V0U2VsZWN0aW9uID8gd2luZG93LmdldFNlbGVjdGlvbigpLnJlbW92ZVJhbmdlKHdpbmRvdy5nZXRTZWxlY3Rpb24oKS5yZSk6ZG9jdW1lbnQuc2VsZWN0aW9uLmVtcHR5KCk7DQoNCiAgICAgICAgICAgIHRoaXMuc3R5bGUuZGlzcGxheT0nbm9uZSc7DQogICAgICAgIH07DQogICAgICAgIHZhciBjcz1ub3Rlc1tpXS5xdWVyeVNlbGVjdG9yKCd1c2UnKS5nZXRBdHRyaWJ1dGUoJ3RyYW5zZm9ybScpLm1hdGNoKC9cKChcUyp8XFMqXHNcUyopXCkvKVsxXS5zcGxpdCgvIHwsLyk7DQogICAgICAgIHZhciBwcz1ub3Rlc1tpXS5wYXJlbnROb2RlLmdldEF0dHJpYnV0ZSgndHJhbnNmb3JtJykubWF0Y2goL1woKFxTKnxcUypcc1xTKilcKS8pWzFdLnNwbGl0KC8gfCwvKTsNCiAgICAgICAgdmFyIHg9cGFyc2VGbG9hdChjc1swXSkrcGFyc2VGbG9hdChwc1swXSk7DQogICAgICAgIHZhciB5PXBhcnNlRmxvYXQocHNbMV0pOw0KICAgICAgICB4PXgudG9zdWl0c3ZnKCk7DQogICAgICAgIHk9eS50b3N1aXRzdmcoKTsNCiAgICAgICAgb3V0LnNldEF0dHJpYnV0ZSgndHJhbnNmb3JtJywndHJhbnNsYXRlKCcreCsnLCcreSsnKScpOw0KICAgICAgICBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKCcjc3ZnLWNvbnRhaW5lciA+IHN2ZycpLmFwcGVuZENoaWxkKG91dCk7DQogICAgICAgIG5vdGVzW2ldLm9ubW91c2VvdmVyPWZ1bmN0aW9uICgpIHsNCiAgICAgICAgICAgIHZhciBub3RlaWQ9dGhpcy5wYXJlbnROb2RlLmlkOw0KICAgICAgICAgICAgdGhpcy5xdWVyeVNlbGVjdG9yKCdyZWN0Jykuc3R5bGUuZGlzcGxheT0nYmxvY2snOw0KICAgICAgICAgICAgZG9jdW1lbnQucXVlcnlTZWxlY3RvcigiZ1tlZFxcOm5vdGVpZD0nIitub3RlaWQrIiddW25vdGVdIikuc3R5bGUuZGlzcGxheT0nYmxvY2snOw0KICAgICAgICB9Ow0KICAgICAgICBub3Rlc1tpXS5vbm1vdXNlb3V0PWZ1bmN0aW9uICgpIHsNCiAgICAgICAgICAgIHZhciBub3RlaWQ9dGhpcy5wYXJlbnROb2RlLmlkOw0KLy8gICAgICAgIHdpbmRvdy5nZXRTZWxlY3Rpb24oKS5yZW1vdmVBbGxSYW5nZXMoKTsNCiAgICAgICAgICAgIHRoaXMucXVlcnlTZWxlY3RvcigncmVjdCcpLnN0eWxlLmRpc3BsYXk9J25vbmUnOw0KICAgICAgICAgICAgZG9jdW1lbnQucXVlcnlTZWxlY3RvcigiZ1tlZFxcOm5vdGVpZD0nIitub3RlaWQrIiddW25vdGVdIikuc3R5bGUuZGlzcGxheT0nbm9uZSc7DQogICAgICAgIH0NCiAgICB9DQp9ZWxzZXsNCiAgICBjb25zb2xlLmxvZygn5oqx5q2J77yMSUXmtY/op4jlmajkuI3mlK/mjIFub3Rl6Kej5p6Q77yM6K+35L2/55So5YW25LuW5YaF5qC45rWP6KeI5Zmo44CC6LCi6LCi77yBJykNCn0NCi8vLS1ub3RlDQovL2h5cGVybGluay0tDQp2YXIgbGlua3M9ZG9jdW1lbnQucXVlcnlTZWxlY3RvckFsbCgnZz5nW2VkXFw6aHlwZXJsaW5rXScpOw0KZnVuY3Rpb24gZ2V0bWF4bGVuKGFycixicnIpIHsNCiAgICB2YXIgbD0wOw0KICAgIHZhciBsbD0wOw0KICAgIGZvcih2YXIgaj0wO2o8YXJyLmxlbmd0aDtqKyspew0KICAgICAgICB2YXIgZT1kb2N1bWVudC5jcmVhdGVFbGVtZW50TlMoJ2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJywndGV4dCcpOw0KICAgICAgICBpZighaXNOYU4obGlua2FycltqXSkpew0KICAgICAgICAgICAgZS50ZXh0Q29udGVudD0nUGFnZS0nK2FycltqXTsNCiAgICAgICAgfWVsc2V7DQogICAgICAgICAgICBlLnRleHRDb250ZW50PWFycltqXTsNCiAgICAgICAgfQ0KICAgICAgICBlLnN0eWxlLmZvbnRTaXplPScxMnB4JzsNCiAgICAgICAgZG9jdW1lbnQuYm9keS5nZXRFbGVtZW50c0J5VGFnTmFtZSgnc3ZnJylbMF0uYXBwZW5kQ2hpbGQoZSk7DQogICAgICAgIHZhciBldz1lLmdldEJCb3goKS53aWR0aDsNCiAgICAgICAgZG9jdW1lbnQuYm9keS5nZXRFbGVtZW50c0J5VGFnTmFtZSgnc3ZnJylbMF0ucmVtb3ZlQ2hpbGQoZSk7DQogICAgICAgIHZhciBoPWRvY3VtZW50LmNyZWF0ZUVsZW1lbnROUygnaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnLCd0ZXh0Jyk7DQogICAgICAgIGgudGV4dENvbnRlbnQ9YnJyW2pdOw0KICAgICAgICBoLnN0eWxlLmZvbnRTaXplPScxMnB4JzsNCiAgICAgICAgaC5zdHlsZS5mb250V2VpZ2h0PSdib2xkJzsNCiAgICAgICAgZG9jdW1lbnQuYm9keS5nZXRFbGVtZW50c0J5VGFnTmFtZSgnc3ZnJylbMF0uYXBwZW5kQ2hpbGQoaCk7DQogICAgICAgIHZhciBodz1oLmdldEJCb3goKS53aWR0aDsNCiAgICAgICAgZG9jdW1lbnQuYm9keS5nZXRFbGVtZW50c0J5VGFnTmFtZSgnc3ZnJylbMF0ucmVtb3ZlQ2hpbGQoaCk7DQogICAgICAgIGw9ZXc+aHc/ZXc6aHc7DQogICAgICAgIGxsPWw+bGw/bDpsbDsNCiAgICB9DQogICAgcmV0dXJuIGxsOw0KfQ0KZm9yKHZhciBpPTA7aTxsaW5rcy5sZW5ndGg7aSsrKXsNCiAgICB2YXIgcG9wdXA9ZG9jdW1lbnQuY3JlYXRlRWxlbWVudE5TKCdodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZycsJ2cnKTsNCiAgICB2YXIgaG92ZXI9ZG9jdW1lbnQuY3JlYXRlRWxlbWVudE5TKCdodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZycsJ3JlY3QnKTsNCiAgICB2YXIgZGVzY2Fycj1bXTsNCiAgICB2YXIgbGlua2Fycj1bXTsNCiAgICBob3Zlci5zZXRBdHRyaWJ1dGUoJ2ZpbGwnLCcjY2RjZGZmJyk7DQogICAgaG92ZXIuc2V0QXR0cmlidXRlKCd4JywnMCcpOw0KICAgIGhvdmVyLnNldEF0dHJpYnV0ZSgneScsJzAnKTsNCiAgICBob3Zlci5zZXRBdHRyaWJ1dGUoJ2hlaWdodCcsJzE2Jyk7DQogICAgaG92ZXIuc2V0QXR0cmlidXRlKCd3aWR0aCcsJzE2Jyk7DQogICAgaG92ZXIuc2V0QXR0cmlidXRlKCdmaWxsLW9wYWNpdHknLCcwLjYnKTsNCiAgICBob3Zlci5zZXRBdHRyaWJ1dGUoJ3RyYW5zZm9ybScsbGlua3NbaV0ucXVlcnlTZWxlY3RvcigndXNlJykuZ2V0QXR0cmlidXRlKCd0cmFuc2Zvcm0nKSk7DQogICAgaG92ZXIuc3R5bGUuZGlzcGxheT0nbm9uZSc7DQogICAgbGlua3NbaV0uYXBwZW5kQ2hpbGQoaG92ZXIpOw0KICAgIC8vIGNvbnNvbGUubG9nKGxpbmtzW2ldLmdldEF0dHJpYnV0ZSgnZWQ6aHlwZXJsaW5rJykpOw0KICAgIHZhciBhPUpTT04ucGFyc2UobGlua3NbaV0uZ2V0QXR0cmlidXRlKCdlZDpoeXBlcmxpbmsnKSk7DQogICAgdmFyIGNzPWxpbmtzW2ldLnF1ZXJ5U2VsZWN0b3IoJ3VzZScpLmdldEF0dHJpYnV0ZSgndHJhbnNmb3JtJykubWF0Y2goL1woKFxTKnxcUypcc1xTKilcKS8pWzFdLnNwbGl0KC8gfCwvKTsNCiAgICB2YXIgcHM9bGlua3NbaV0ucGFyZW50Tm9kZS5nZXRBdHRyaWJ1dGUoJ3RyYW5zZm9ybScpLm1hdGNoKC9cKChcUyp8XFMqXHNcUyopXCkvKVsxXS5zcGxpdCgvIHwsLyk7DQogICAgdmFyIHg9cGFyc2VGbG9hdChjc1swXSkrcGFyc2VGbG9hdChwc1swXSk7DQogICAgdmFyIHk9cGFyc2VGbG9hdChwc1sxXSk7DQogICAgeD14LnRvc3VpdHN2ZygpOw0KICAgIHk9eS50b3N1aXRzdmcoKTsNCiAgICB2YXIgYWw9YS5sZW5ndGg7DQogICAgZm9yKHZhciBqPTA7ajxhbDtqKyspew0KICAgICAgICBsaW5rYXJyLnB1c2goYVtqXS5saW5rKTsNCiAgICAgICAgZGVzY2Fyci5wdXNoKGFbal0uZGVzYyk7DQogICAgfQ0KICAgIHBvcHVwLnNldEF0dHJpYnV0ZSgndHJhbnNmb3JtJywndHJhbnNsYXRlKCcreCsnLCcreSsnKScpOw0KICAgIHZhciBtYXg9Z2V0bWF4bGVuKGxpbmthcnIsZGVzY2Fycik7DQogICAgZm9yKHZhciBrPTA7azxhbDtrKyspew0KICAgICAgICB2YXIgYz1kb2N1bWVudC5jcmVhdGVFbGVtZW50TlMoJ2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJywnYScpOw0KICAgICAgICB2YXIgZD1kb2N1bWVudC5jcmVhdGVFbGVtZW50TlMoJ2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJywncmVjdCcpOw0KICAgICAgICB2YXIgZT1kb2N1bWVudC5jcmVhdGVFbGVtZW50TlMoJ2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJywndGV4dCcpOw0KICAgICAgICB2YXIgZj1kb2N1bWVudC5jcmVhdGVFbGVtZW50TlMoJ2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJywndGV4dCcpOw0KICAgICAgICBpZihpc05hTihsaW5rYXJyW2tdKSl7DQogICAgICAgICAgICBjLnNldEF0dHJpYnV0ZSgnaHJlZicsbGlua2FycltrXSk7DQogICAgICAgICAgICBjLnNldEF0dHJpYnV0ZSgndGFyZ2V0JywnX2JsYW5rJyk7DQogICAgICAgICAgICBlLnRleHRDb250ZW50PWxpbmthcnJba107DQogICAgICAgIH1lbHNlew0KICAgICAgICAgICAgZS50ZXh0Q29udGVudD0nUGFnZS0nK2xpbmthcnJba107DQogICAgICAgICAgICBjLnNldEF0dHJpYnV0ZSgnaHJlZicsJyMnK2xpbmthcnJba10pOw0KICAgICAgICB9DQogICAgICAgIGQuc2V0QXR0cmlidXRlKCd3aWR0aCcsbWF4KzEwKTsNCiAgICAgICAgZC5zZXRBdHRyaWJ1dGUoJ2hlaWdodCcsJzMzJyk7DQogICAgICAgIGQuc2V0QXR0cmlidXRlKCdzdHJva2UnLCcjOTk5OTk5Jyk7DQogICAgICAgIGQuc2V0QXR0cmlidXRlKCdmaWxsJywnd2hpdGUnKTsNCiAgICAgICAgZC5zZXRBdHRyaWJ1dGUoJ3knLDMzKmspOw0KICAgICAgICBmLnRleHRDb250ZW50PWRlc2NhcnJba107DQogICAgICAgIGYuc3R5bGUuZm9udFNpemU9JzEycHgnOw0KICAgICAgICBmLnN0eWxlLmZvbnRXZWlnaHQ9J2JvbGQnOw0KICAgICAgICBmLnNldEF0dHJpYnV0ZSgneCcsNSk7DQogICAgICAgIGYuc2V0QXR0cmlidXRlKCd5JywzMyprKzEyKTsNCiAgICAgICAgZS5zdHlsZS5mb250U2l6ZT0nMTJweCc7DQogICAgICAgIGUuc2V0QXR0cmlidXRlKCd5JywzMyprKzI4KTsNCiAgICAgICAgZS5zZXRBdHRyaWJ1dGUoJ3gnLDUpOw0KICAgICAgICBjLmFwcGVuZENoaWxkKGQpOw0KICAgICAgICBjLmFwcGVuZENoaWxkKGYpOw0KICAgICAgICBjLmFwcGVuZENoaWxkKGUpOw0KICAgICAgICBjLm9ubW91c2VvdmVyPWZ1bmN0aW9uICgpIHsNCiAgICAgICAgICAgIHRoaXMucXVlcnlTZWxlY3RvcigncmVjdCcpLnN0eWxlLmZpbGw9JyNlMWUxZmYnDQogICAgICAgIH07DQogICAgICAgIGMub25tb3VzZW91dD1mdW5jdGlvbiAoKSB7DQogICAgICAgICAgICB0aGlzLnF1ZXJ5U2VsZWN0b3IoJ3JlY3QnKS5zdHlsZS5maWxsPSd3aGl0ZScNCiAgICAgICAgfTsNCiAgICAgICAgcG9wdXAuYXBwZW5kQ2hpbGQoYyk7DQogICAgfQ0KICAgIHBvcHVwLnN0eWxlLmRpc3BsYXk9J25vbmUnOw0KICAgIHBvcHVwLnNldEF0dHJpYnV0ZSgnaHlwZXJsaW5rJywnJyk7DQogICAgcG9wdXAuc2V0QXR0cmlidXRlKCdlZDpsaW5raWQnLGxpbmtzW2ldLnBhcmVudE5vZGUuaWQpOw0KICAgIHBvcHVwLm9ubW91c2VvdmVyPWZ1bmN0aW9uICgpIHsNCiAgICAgICAgdGhpcy5zdHlsZS5kaXNwbGF5PSdibG9jayc7DQogICAgfTsNCiAgICBwb3B1cC5vbmNsaWNrPWZ1bmN0aW9uICgpIHsNCiAgICAgICAgdGhpcy5zdHlsZS5kaXNwbGF5PSdub25lJzsNCiAgICB9Ow0KICAgIHBvcHVwLm9ubW91c2VvdXQ9ZnVuY3Rpb24gKCkgew0KICAgICAgICB0aGlzLnN0eWxlLmRpc3BsYXk9J25vbmUnOw0KICAgIH07DQogICAgZG9jdW1lbnQucXVlcnlTZWxlY3RvcignI3N2Zy1jb250YWluZXIgPiBzdmcnKS5hcHBlbmRDaGlsZChwb3B1cCk7DQogICAgbGlua3NbaV0ub25tb3VzZW92ZXI9ZnVuY3Rpb24gKCkgew0KICAgICAgICB2YXIgbGlua2lkPXRoaXMucGFyZW50Tm9kZS5pZDsNCiAgICAgICAgdGhpcy5xdWVyeVNlbGVjdG9yKCdyZWN0Jykuc3R5bGUuZGlzcGxheT0nYmxvY2snOw0KICAgICAgICBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKCJnW2VkXFw6bGlua2lkPSciK2xpbmtpZCsiJ11baHlwZXJsaW5rXSIpLnN0eWxlLmRpc3BsYXk9J2Jsb2NrJzsNCiAgICB9DQogICAgbGlua3NbaV0ub25tb3VzZW91dD1mdW5jdGlvbiAoKSB7DQogICAgICAgIHZhciBsaW5raWQ9dGhpcy5wYXJlbnROb2RlLmlkOw0KICAgICAgICB0aGlzLnF1ZXJ5U2VsZWN0b3IoJ3JlY3QnKS5zdHlsZS5kaXNwbGF5PSdub25lJzsNCiAgICAgICAgZG9jdW1lbnQucXVlcnlTZWxlY3RvcigiZ1tlZFxcOmxpbmtpZD0nIitsaW5raWQrIiddW2h5cGVybGlua10iKS5zdHlsZS5kaXNwbGF5PSdub25lJzsNCiAgICB9DQp9DQovLy0taHlwZXJsaW5rDQovL2luaXRpYWxpemUtLQ0KdmFyIHNoYXBlPWRvY3VtZW50LnF1ZXJ5U2VsZWN0b3JBbGwoJ2dbZWRcXDp0b2d0b3BpY2lkXScpOw0KdmFyIG1JZD1kb2N1bWVudC5xdWVyeVNlbGVjdG9yQWxsKCdnW2VkXFw6dG9waWN0eXBlXScpOw0KdmFyIGRhdGFUcmVlPXt9Ow0KdmFyIGV4dHJhUmVsYT17fTsNCnZhciBjaGVja0lEPScnOw0KZm9yKHZhciBpPTA7aTxtSWQubGVuZ3RoO2krKyl7DQogICAgdmFyIHR5cGU9bUlkW2ldLmdldEF0dHJpYnV0ZSgnZWQ6dG9waWN0eXBlJyk7DQogICAgdmFyIHNpZD1tSWRbaV0uaWQ7DQogICAgaWYodHlwZSE9PSdjYWxsb3V0Jyl7DQogICAgICAgIGluaXQoc2lkLGRhdGFUcmVlKQ0KICAgIH0NCn0NCmZ1bmN0aW9uIGluaXQoaWQsIG9iaikgew0KICAgIHZhciBjaGlsZHMgPSBkb2N1bWVudC5xdWVyeVNlbGVjdG9yQWxsKCJnW2VkXFw6cGFyZW50aWQ9JyIgKyBpZCArICInXTpub3QoW2VkXFw6dG9waWN0eXBlXSkiKTsNCiAgICB2YXIgY2FsbHMgPSBkb2N1bWVudC5xdWVyeVNlbGVjdG9yQWxsKCJnW2VkXFw6cGFyZW50aWQ9JyIgKyBpZCArICInXVtlZFxcOnRvcGljdHlwZV0iKTsNCiAgICB2YXIgc3VtbWFyeSA9IGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3JBbGwoInBhdGhbZWRcXDpwYXJlbnRpZCo9JyIgKyBpZCArICInXVtlZFxcOnR5cGU9J3N1bW1hcnknXSIpOw0KICAgIHZhciBib3VuZGFyeT0gZG9jdW1lbnQucXVlcnlTZWxlY3RvckFsbCgicGF0aFtlZFxcOnBhcmVudGlkKj0nIiArIGlkICsgIiddW2VkXFw6dHlwZT0nYm91bmRhcnknXSIpOw0KICAgIHZhciByZWxhZnJvbT1kb2N1bWVudC5xdWVyeVNlbGVjdG9yQWxsKCJnW2VkXFw6ZnJvbWlkKj0nIiArIGlkICsgIiddW2VkXFw6dHlwZT0ncmVsYXRpb24nXSIpOw0KICAgIHZhciByZWxhdG89ZG9jdW1lbnQucXVlcnlTZWxlY3RvckFsbCgiZ1tlZFxcOnRvaWQqPSciICsgaWQgKyAiJ11bZWRcXDp0eXBlPSdyZWxhdGlvbiddIik7DQogICAgb2JqWyJtIiArIGlkXSA9IHt9Ow0KICAgIHZhciB0eXBlID0gZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoaWQpLmdldEF0dHJpYnV0ZSgnZWQ6dG9waWN0eXBlJyk7DQogICAgdmFyIGl3PWRvY3VtZW50LmdldEVsZW1lbnRCeUlkKGlkKS5nZXRBdHRyaWJ1dGUoJ2VkOndpZHRoJyk7DQogICAgdmFyIGloPWRvY3VtZW50LmdldEVsZW1lbnRCeUlkKGlkKS5nZXRBdHRyaWJ1dGUoJ2VkOmhlaWdodCcpOw0KICAgIGlmICh0eXBlKSB7DQogICAgICAgIG9ialsibSIgKyBpZF0udHlwZSA9IHR5cGU7DQogICAgfQ0KICAgIGlmKGl3JiZpaCl7DQogICAgICAgIG9ialsibSIgKyBpZF0ud2lkdGggPWl3Ow0KICAgICAgICBvYmpbIm0iICsgaWRdLmhlaWdodCA9aWg7DQogICAgfQ0KICAgIGlmIChyZWxhZnJvbS5sZW5ndGggIT09IDApIHsNCiAgICAgICAgb2JqWyJtIiArIGlkXS5yZWxhZnJvbSA9IHt9Ow0KICAgICAgICBmb3IgKHZhciBpID0gMDsgaSA8IHJlbGFmcm9tLmxlbmd0aDsgaSsrKSB7DQogICAgICAgICAgICB2YXIgaW5kZXhpZCA9IHJlbGFmcm9tW2ldLmlkOw0KICAgICAgICAgICAgdmFyIHRvaWQgPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZChpbmRleGlkKS5nZXRBdHRyaWJ1dGUoJ2VkOnRvaWQnKTsNCiAgICAgICAgICAgIGlmIChleHRyYVJlbGFbaW5kZXhpZF0gPT09IHVuZGVmaW5lZCkgew0KICAgICAgICAgICAgICAgIGV4dHJhUmVsYVtpbmRleGlkXSA9IHsNCiAgICAgICAgICAgICAgICAgICAgaWQ6IGluZGV4aWQsDQogICAgICAgICAgICAgICAgICAgIGZyb21pZDogaWQsDQogICAgICAgICAgICAgICAgICAgIHRvaWQ6IHRvaWQsDQogICAgICAgICAgICAgICAgICAgIGlzQzogZmFsc2UNCiAgICAgICAgICAgICAgICB9Ow0KICAgICAgICAgICAgfQ0KICAgICAgICAgICAgb2JqWyJtIiArIGlkXS5yZWxhZnJvbVtpbmRleGlkXT17fTsNCiAgICAgICAgICAgIG9ialsibSIgKyBpZF0ucmVsYWZyb20uZGlzcGxheT1kb2N1bWVudC5nZXRFbGVtZW50QnlJZChpZCkuc3R5bGUuZGlzcGxheSAhPT0gJ25vbmUnPydibG9jayc6J25vbmUnOw0KICAgICAgICB9DQogICAgfQ0KICAgIGlmIChyZWxhdG8ubGVuZ3RoICE9PSAwKSB7DQogICAgICAgIG9ialsibSIgKyBpZF0ucmVsYXRvID0ge307DQogICAgICAgIGZvciAodmFyIGkgPSAwOyBpIDwgcmVsYXRvLmxlbmd0aDsgaSsrKSB7DQogICAgICAgICAgICB2YXIgaW5kZXhpZD1yZWxhdG9baV0uaWQ7DQogICAgICAgICAgICB2YXIgZnJvbWlkPWRvY3VtZW50LmdldEVsZW1lbnRCeUlkKGluZGV4aWQpLmdldEF0dHJpYnV0ZSgnZWQ6ZnJvbWlkJyk7DQogICAgICAgICAgICBpZihleHRyYVJlbGFbaW5kZXhpZF0gPT09IHVuZGVmaW5lZCl7DQogICAgICAgICAgICAgICAgZXh0cmFSZWxhW2luZGV4aWRdPXsNCiAgICAgICAgICAgICAgICAgICAgaWQ6aW5kZXhpZCwNCiAgICAgICAgICAgICAgICAgICAgZnJvbWlkOmZyb21pZCwNCiAgICAgICAgICAgICAgICAgICAgdG9pZDppZCwNCiAgICAgICAgICAgICAgICAgICAgaXNDOmZhbHNlDQogICAgICAgICAgICAgICAgfTsNCiAgICAgICAgICAgIH0NCiAgICAgICAgICAgIG9ialsibSIgKyBpZF0ucmVsYXRvW2luZGV4aWRdPXt9Ow0KICAgICAgICAgICAgb2JqWyJtIiArIGlkXS5yZWxhdG8uZGlzcGxheT1kb2N1bWVudC5nZXRFbGVtZW50QnlJZChpZCkuc3R5bGUuZGlzcGxheSAhPT0gJ25vbmUnPydibG9jayc6J25vbmUnOw0KICAgICAgICB9DQogICAgfQ0KICAgIGlmIChjaGlsZHMubGVuZ3RoICE9PSAwKSB7DQogICAgICAgIG9ialsibSIgKyBpZF0uY2hpbGQgPSB7fTsNCiAgICAgICAgaWYgKGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3IoImdbZWRcXDp0b2d0b3BpY2lkPSciICsgaWQgKyAiJ10iKSkgew0KICAgICAgICAgICAgLy8gY29uc29sZS5sb2coZG9jdW1lbnQucXVlcnlTZWxlY3RvcigiZ1tlZFxcOnRvZ3RvcGljaWQ9JyIgKyBpZCArICInXSIpLmNoaWxkTm9kZXNbMF0uZ2V0QXR0cmlidXRlKCd4bGluazpocmVmJykpOw0KICAgICAgICAgICAgdmFyIHRvZyA9IGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3IoImdbZWRcXDp0b2d0b3BpY2lkPSciICsgaWQgKyAiJ10iKS5jaGlsZHJlblswXS5nZXRBdHRyaWJ1dGUoJ3hsaW5rOmhyZWYnKS5zbGljZSgxKTsNCiAgICAgICAgICAgIG9ialsibSIgKyBpZF0udG9ndHlwZSA9IHRvZzsNCiAgICAgICAgfQ0KICAgICAgICBmb3IgKHZhciBpID0gMDsgaSA8IGNoaWxkcy5sZW5ndGg7IGkrKykgew0KICAgICAgICAgICAgdmFyIGNpZCA9IGNoaWxkc1tpXS5pZDsNCiAgICAgICAgICAgIGluaXQoY2lkLCBvYmpbIm0iICsgaWRdLmNoaWxkKTsNCiAgICAgICAgfQ0KICAgIH0NCiAgICBpZiAoY2FsbHMubGVuZ3RoICE9PSAwKSB7DQogICAgICAgIG9ialsibSIgKyBpZF0uY2FsbCA9IHt9Ow0KICAgICAgICBmb3IgKHZhciBpID0gMDsgaSA8IGNhbGxzLmxlbmd0aDsgaSsrKSB7DQogICAgICAgICAgICB2YXIgY2lkID0gY2FsbHNbaV0uaWQ7DQogICAgICAgICAgICBpbml0KGNpZCwgb2JqWyJtIiArIGlkXS5jYWxsKTsNCiAgICAgICAgfQ0KICAgIH0NCiAgICBpZiAoYm91bmRhcnkubGVuZ3RoICE9PSAwKSB7DQogICAgICAgIG9ialsibSIgKyBpZF0uYm91bmRhcnkgPSB7fTsNCiAgICAgICAgZm9yICh2YXIgaSA9IDA7IGkgPCBib3VuZGFyeS5sZW5ndGg7IGkrKykgew0KICAgICAgICAgICAgdmFyIGNpZCA9Ym91bmRhcnlbaV0uaWQ7DQogICAgICAgICAgICBpbml0KGNpZCwgb2JqWyJtIiArIGlkXS5ib3VuZGFyeSk7DQogICAgICAgIH0NCiAgICB9DQogICAgaWYgKHN1bW1hcnkubGVuZ3RoICE9PSAwKSB7DQogICAgICAgIG9ialsibSIgKyBpZF0uc3VtbWFyeSA9IHt9Ow0KICAgICAgICBmb3IgKHZhciBpID0gMDsgaSA8IHN1bW1hcnkubGVuZ3RoOyBpKyspIHsNCiAgICAgICAgICAgIHZhciBjaWQgPSBzdW1tYXJ5W2ldLmlkOw0KICAgICAgICAgICAgaW5pdChjaWQsIG9ialsibSIgKyBpZF0uc3VtbWFyeSk7DQogICAgICAgIH0NCiAgICB9DQp9DQovLy0taW5pdGlhbGl6ZQ0KLy90b2dnbGVkaXNwbGF5LS0NCnZhciBjaGFpbkFycj1bXTsNCmZ1bmN0aW9uIGdldGNoYWluKGlkKXsNCiAgICBjaGFpbkFyci51bnNoaWZ0KCdtJytpZCk7DQogICAgdmFyIHBhcmVudD1kb2N1bWVudC5nZXRFbGVtZW50QnlJZChpZCkuZ2V0QXR0cmlidXRlKCdlZDpwYXJlbnRpZCcpOw0KICAgIGlmKCFwYXJlbnQpew0KICAgICAgICByZXR1cm47DQogICAgfQ0KICAgIGdldGNoYWluKHBhcmVudCk7DQp9DQpmdW5jdGlvbiBnZXRvYmooaWQpIHsNCiAgICBjaGFpbkFycj1bXTsNCiAgICBnZXRjaGFpbihpZCk7DQogICAgdmFyIG1haW49Y2hhaW5BcnJbMF07DQogICAgaWYoY2hhaW5BcnIubGVuZ3RoPjEpew0KICAgICAgICB2YXIgb2JqPWRhdGFUcmVlW21haW5dOw0KICAgICAgICAvLyBjb25zb2xlLmxvZyhjaGFpbkFycik7DQogICAgICAgIGZvcih2YXIgaT0xO2k8Y2hhaW5BcnIubGVuZ3RoO2krKykgew0KICAgICAgICAgICAgdmFyIGEgPSBjaGFpbkFycltpXTsNCiAgICAgICAgICAgIGZvcih2YXIgaj0wO2o8T2JqZWN0LmtleXMob2JqKS5sZW5ndGg7aisrKXsNCiAgICAgICAgICAgICAgICB2YXIgY29iaj0gb2JqW09iamVjdC5rZXlzKG9iailbal1dW2FdOw0KICAgICAgICAgICAgICAgIGlmKGNvYmopew0KICAgICAgICAgICAgICAgICAgICBvYmo9Y29iajsNCiAgICAgICAgICAgICAgICAgICAgY29udGludWUNCiAgICAgICAgICAgICAgICB9DQogICAgICAgICAgICB9DQogICAgICAgIH0NCiAgICAgICAgcmV0dXJuIG9iag0KICAgIH1lbHNlew0KICAgICAgICB2YXIgb2JqPWRhdGFUcmVlW21haW5dOw0KICAgICAgICByZXR1cm4gb2JqDQogICAgfQ0KDQp9DQpmb3IodmFyIGk9MDtpPHNoYXBlLmxlbmd0aDtpKyspew0KICAgIHNoYXBlW2ldLm9uY2xpY2s9ZnVuY3Rpb24gKCkgew0KICAgICAgICB2YXIgaWQ9TnVtYmVyKHRoaXMuZ2V0QXR0cmlidXRlKCdlZDp0b2d0b3BpY2lkJykpOw0KICAgICAgICB2YXIgb2JqPWdldG9iaihpZCk7DQoNCiAgICAgICAgdmFyIHR5cGU9b2JqLnRvZ3R5cGU9PT0nbWludXMnPydwbHVzJzonbWludXMnOw0KICAgICAgICB2YXIgZGlzcGxheT1vYmoudG9ndHlwZT09PSdtaW51cyc/J25vbmUnOidibG9jayc7DQogICAgICAgIHRoaXMuY2hpbGRyZW5bMF0uc2V0QXR0cmlidXRlKCd4bGluazpocmVmJywnIycrdHlwZSk7DQogICAgICAgIG9iai50b2d0eXBlPXR5cGU7DQogICAgICAgIGNoZWNrSUQ9b2JqOw0KDQogICAgICAgIHV0ZChvYmosaWQsZGlzcGxheSk7DQogICAgICAgIGV4dHJhUmVsYUZpbigpOw0KICAgIH0NCn0NCmZ1bmN0aW9uIHV0ZChvYmosaWQsc2hvdyxvYykgew0KDQogICAgdmFyIHBzaG93PWRvY3VtZW50LmdldEVsZW1lbnRCeUlkKGlkKS5zdHlsZS5kaXNwbGF5IT09ICdub25lJz8nYmxvY2snOidub25lJzsNCiAgICBpZiAob2JqLnJlbGFmcm9tKXsNCiAgICAgICAgaWYob2JqLnJlbGFmcm9tLmRpc3BsYXkhPT0gcHNob3cpew0KICAgICAgICAgICAgdmFyIHJlbGFmcm9tcz1PYmplY3Qua2V5cyhvYmoucmVsYWZyb20pOw0KICAgICAgICAgICAgcmVsYWZyb21zLnNwbGljZShyZWxhZnJvbXMuaW5kZXhPZignZGlzcGxheScpLDEpOw0KICAgICAgICAgICAgZm9yKHZhciBrPTA7azxyZWxhZnJvbXMubGVuZ3RoO2srKyl7DQogICAgICAgICAgICAgICAgdmFyIGQ9cmVsYWZyb21zW2tdOw0KICAgICAgICAgICAgICAgIGV4dHJhUmVsYVtkXS5pc0M9dHJ1ZTsNCiAgICAgICAgICAgIH0NCiAgICAgICAgICAgIG9iai5yZWxhZnJvbS5kaXNwbGF5ID0gcHNob3c7DQogICAgICAgIH0NCiAgICB9DQogICAgaWYgKG9iai5yZWxhdG8pew0KICAgICAgICBpZihvYmoucmVsYXRvLmRpc3BsYXkhPT0gcHNob3cpew0KICAgICAgICAgICAgdmFyIHJlbGF0b3M9T2JqZWN0LmtleXMob2JqLnJlbGF0byk7DQogICAgICAgICAgICByZWxhdG9zLnNwbGljZShyZWxhdG9zLmluZGV4T2YoJ2Rpc3BsYXknKSwxKTsNCiAgICAgICAgICAgIGZvcih2YXIgaz0wO2s8cmVsYXRvcy5sZW5ndGg7aysrKXsNCiAgICAgICAgICAgICAgICB2YXIgZD1yZWxhdG9zW2tdOw0KICAgICAgICAgICAgICAgIGV4dHJhUmVsYVtkXS5pc0M9dHJ1ZTsNCiAgICAgICAgICAgIH0NCiAgICAgICAgICAgIG9iai5yZWxhdG8uZGlzcGxheSA9IHBzaG93Ow0KICAgICAgICB9DQogICAgfQ0KICAgIGlmKG9iai5jYWxsKXsNCiAgICAgICAgdmFyIGNhbGxzPU9iamVjdC5rZXlzKG9iai5jYWxsKTsNCiAgICAgICAgaWYoY2hlY2tJRCE9PW9iail7DQogICAgICAgICAgICBmb3IodmFyIGk9MDtpIDwgY2FsbHMubGVuZ3RoO2krKyl7DQogICAgICAgICAgICAgICAgdmFyIGE9Y2FsbHNbaV0uc2xpY2UoMSk7DQogICAgICAgICAgICAgICAgdmFyIGI9b2JqLmNhbGxbY2FsbHNbaV1dOw0KICAgICAgICAgICAgICAgIHZhciBjPWIudG9ndHlwZTsNCiAgICAgICAgICAgICAgICBkb2N1bWVudC5nZXRFbGVtZW50QnlJZChhKS5zdHlsZS5kaXNwbGF5PXNob3c7DQogICAgICAgICAgICAgICAgaWYgKGIucmVsYWZyb20mJiFjKXsNCiAgICAgICAgICAgICAgICAgICAgaWYoYi5yZWxhZnJvbS5kaXNwbGF5IT09IHNob3cpew0KICAgICAgICAgICAgICAgICAgICAgICAgdmFyIHJlbGFmcm9tcz1PYmplY3Qua2V5cyhiLnJlbGFmcm9tKTsNCiAgICAgICAgICAgICAgICAgICAgICAgIHJlbGFmcm9tcy5zcGxpY2UocmVsYWZyb21zLmluZGV4T2YoJ2Rpc3BsYXknKSwxKTsNCiAgICAgICAgICAgICAgICAgICAgICAgIGZvcih2YXIgaz0wO2s8cmVsYWZyb21zLmxlbmd0aDtrKyspew0KICAgICAgICAgICAgICAgICAgICAgICAgICAgIHZhciBkPXJlbGFmcm9tc1trXTsNCiAgICAgICAgICAgICAgICAgICAgICAgICAgICBleHRyYVJlbGFbZF0uaXNDPXRydWU7DQogICAgICAgICAgICAgICAgICAgICAgICB9DQogICAgICAgICAgICAgICAgICAgICAgICBiLnJlbGFmcm9tLmRpc3BsYXkgPSBzaG93Ow0KICAgICAgICAgICAgICAgICAgICB9DQogICAgICAgICAgICAgICAgfQ0KICAgICAgICAgICAgICAgIGlmIChiLnJlbGF0byYmIWMpew0KICAgICAgICAgICAgICAgICAgICBpZihiLnJlbGF0by5kaXNwbGF5IT09IHNob3cpew0KICAgICAgICAgICAgICAgICAgICAgICAgdmFyIHJlbGF0b3M9T2JqZWN0LmtleXMoYi5yZWxhdG8pOw0KICAgICAgICAgICAgICAgICAgICAgICAgcmVsYXRvcy5zcGxpY2UocmVsYXRvcy5pbmRleE9mKCdkaXNwbGF5JyksMSk7DQogICAgICAgICAgICAgICAgICAgICAgICBmb3IodmFyIGs9MDtrPHJlbGF0b3MubGVuZ3RoO2srKyl7DQogICAgICAgICAgICAgICAgICAgICAgICAgICAgdmFyIGQ9cmVsYXRvc1trXTsNCiAgICAgICAgICAgICAgICAgICAgICAgICAgICBleHRyYVJlbGFbZF0uaXNDPXRydWU7DQogICAgICAgICAgICAgICAgICAgICAgICB9DQogICAgICAgICAgICAgICAgICAgICAgICBiLnJlbGF0by5kaXNwbGF5ID0gc2hvdzsNCiAgICAgICAgICAgICAgICAgICAgfQ0KICAgICAgICAgICAgICAgIH0NCiAgICAgICAgICAgICAgICBpZihjKXsNCiAgICAgICAgICAgICAgICAgICAgZG9jdW1lbnQucXVlcnlTZWxlY3RvcigiZ1tlZFxcOnRvZ3RvcGljaWQ9JyIrYSsiJ10iKS5zdHlsZS5kaXNwbGF5PXNob3c7DQogICAgICAgICAgICAgICAgICAgIGlmKGM9PT0nbWludXMnKXsNCiAgICAgICAgICAgICAgICAgICAgICAgIHV0ZChiLGEsc2hvdykNCiAgICAgICAgICAgICAgICAgICAgfQ0KICAgICAgICAgICAgICAgICAgICBpZiAoKGIuY2FsbHx8Yi5ib3VuZGFyeXx8Yi5zdW1tYXJ5KSYmYz09PSdwbHVzJykgew0KICAgICAgICAgICAgICAgICAgICAgICAgdXRkKGIsYSxzaG93LHRydWUpDQogICAgICAgICAgICAgICAgICAgIH0NCiAgICAgICAgICAgICAgICB9DQogICAgICAgICAgICAgICAgaWYoYi5jYWxsJiYhYykgew0KICAgICAgICAgICAgICAgICAgICB1dGQoYixhLHNob3csdHJ1ZSkNCiAgICAgICAgICAgICAgICB9DQogICAgICAgICAgICAgICAgaWYgKGIuc3VtbWFyeSYmIWMpIHsNCiAgICAgICAgICAgICAgICAgICAgdXRkKGIsYSxzaG93KQ0KICAgICAgICAgICAgICAgIH0NCiAgICAgICAgICAgICAgICBpZiAoYi5ib3VuZGFyeSYmIWMpIHsNCiAgICAgICAgICAgICAgICAgICAgdXRkKGIsYSxzaG93KQ0KICAgICAgICAgICAgICAgIH0NCg0KICAgICAgICAgICAgfQ0KICAgICAgICB9DQogICAgfQ0KICAgIGlmKG9iai5zdW1tYXJ5KXsNCiAgICAgICAgdmFyIHN1bW1hcnlzPU9iamVjdC5rZXlzKG9iai5zdW1tYXJ5KTsNCiAgICAgICAgaWYoKGNoZWNrSUQhPT1vYmomJihvYmoudG9ndHlwZT09PSdtaW51cyd8fCFvYmoudG9ndHlwZSkpfHxjaGVja0lEPT09b2JqKXsNCiAgICAgICAgICAgIGZvcih2YXIgaT0wO2k8c3VtbWFyeXMubGVuZ3RoO2krKyl7DQogICAgICAgICAgICAgICAgdmFyIGE9c3VtbWFyeXNbaV0uc2xpY2UoMSk7DQogICAgICAgICAgICAgICAgdmFyIGI9b2JqLnN1bW1hcnlbc3VtbWFyeXNbaV1dOw0KICAgICAgICAgICAgICAgIC8vIGNvbnNvbGUubG9nKGEpOw0KICAgICAgICAgICAgICAgIGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKGEpLnN0eWxlLmRpc3BsYXk9c2hvdzsNCi8vICAgICAgICAgICAgICAgIGlmKGMpew0KLy8gICAgICAgICAgICAgICAgICAgIGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3IoImdbZWRcXDp0b2d0b3BpY2lkPSciK2ErIiddIikuc3R5bGUuZGlzcGxheT1zaG93Ow0KLy8gICAgICAgICAgICAgICAgICAgIGlmKGM9PT0nbWludXMnKXsNCi8vICAgICAgICAgICAgICAgICAgICAgICAgdXRkKGIsc2hvdykNCi8vICAgICAgICAgICAgICAgICAgICB9DQovLyAgICAgICAgICAgICAgICAgICAgaWYgKGIuY2FsbCYmYz09PSdwbHVzJykgew0KLy8gICAgICAgICAgICAgICAgICAgICAgICB1dGQoYixzaG93LHRydWUpDQovLyAgICAgICAgICAgICAgICAgICAgfQ0KLy8gICAgICAgICAgICAgICAgfQ0KLy8gICAgICAgICAgICAgICAgaWYoYi5jYWxsJiYhYykgew0KLy8gICAgICAgICAgICAgICAgICAgIHV0ZChiLHNob3csdHJ1ZSkNCi8vICAgICAgICAgICAgICAgIH0NCiAgICAgICAgICAgICAgICBpZihPYmplY3Qua2V5cyhiKS5sZW5ndGghPT0wKXsNCiAgICAgICAgICAgICAgICAgICAgdXRkKGIsYSxzaG93KQ0KICAgICAgICAgICAgICAgIH0NCiAgICAgICAgICAgIH0NCiAgICAgICAgfQ0KICAgIH0NCiAgICBpZihvYmouYm91bmRhcnkpew0KICAgICAgICB2YXIgYm91bmRhcnlzPU9iamVjdC5rZXlzKG9iai5ib3VuZGFyeSk7DQogICAgICAgIGlmKGNoZWNrSUQhPT1vYmopew0KICAgICAgICAgICAgZm9yKHZhciBpPTA7aTxib3VuZGFyeXMubGVuZ3RoO2krKyl7DQogICAgICAgICAgICAgICAgdmFyIGE9Ym91bmRhcnlzW2ldLnNsaWNlKDEpOw0KICAgICAgICAgICAgICAgIHZhciBiPW9iai5ib3VuZGFyeVtib3VuZGFyeXNbaV1dOw0KICAgICAgICAgICAgICAgIC8vIGNvbnNvbGUubG9nKGEpOw0KICAgICAgICAgICAgICAgIGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKGEpLnN0eWxlLmRpc3BsYXk9c2hvdzsNCi8vICAgICAgICAgICAgICAgIGlmKGMpew0KLy8gICAgICAgICAgICAgICAgICAgIGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3IoImdbZWRcXDp0b2d0b3BpY2lkPSciK2ErIiddIikuc3R5bGUuZGlzcGxheT1zaG93Ow0KLy8gICAgICAgICAgICAgICAgICAgIGlmKGM9PT0nbWludXMnKXsNCi8vICAgICAgICAgICAgICAgICAgICAgICAgdXRkKGIsc2hvdykNCi8vICAgICAgICAgICAgICAgICAgICB9DQovLyAgICAgICAgICAgICAgICAgICAgaWYgKGIuY2FsbCYmYz09PSdwbHVzJykgew0KLy8gICAgICAgICAgICAgICAgICAgICAgICB1dGQoYixzaG93LHRydWUpDQovLyAgICAgICAgICAgICAgICAgICAgfQ0KLy8gICAgICAgICAgICAgICAgfQ0KLy8gICAgICAgICAgICAgICAgaWYoYi5jYWxsJiYhYykgew0KLy8gICAgICAgICAgICAgICAgICAgIHV0ZChiLHNob3csdHJ1ZSkNCi8vICAgICAgICAgICAgICAgIH0NCiAgICAgICAgICAgICAgICBpZihPYmplY3Qua2V5cyhiKS5sZW5ndGghPT0wKXsNCiAgICAgICAgICAgICAgICAgICAgdXRkKGIsYSxzaG93KQ0KICAgICAgICAgICAgICAgIH0NCiAgICAgICAgICAgIH0NCiAgICAgICAgfQ0KICAgIH0NCiAgICBpZighb2MmJm9iai5jaGlsZCkgew0KICAgICAgICB2YXIgY2hpbGRzID0gT2JqZWN0LmtleXMob2JqLmNoaWxkKTsNCiAgICAgICAgZm9yICh2YXIgaSA9IDA7IGkgPCBjaGlsZHMubGVuZ3RoOyBpKyspIHsNCiAgICAgICAgICAgIHZhciBhID0gY2hpbGRzW2ldLnNsaWNlKDEpOw0KICAgICAgICAgICAgdmFyIGIgPSBvYmouY2hpbGRbY2hpbGRzW2ldXTsNCiAgICAgICAgICAgIHZhciBjID0gYi50b2d0eXBlOw0KICAgICAgICAgICAgZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoYSkuc3R5bGUuZGlzcGxheSA9IHNob3c7DQogICAgICAgICAgICBpZiAoYi5yZWxhZnJvbSYmIWMpew0KICAgICAgICAgICAgICAgIGlmKGIucmVsYWZyb20uZGlzcGxheSE9PSBzaG93KXsNCiAgICAgICAgICAgICAgICAgICAgdmFyIHJlbGFmcm9tcz1PYmplY3Qua2V5cyhiLnJlbGFmcm9tKTsNCiAgICAgICAgICAgICAgICAgICAgcmVsYWZyb21zLnNwbGljZShyZWxhZnJvbXMuaW5kZXhPZignZGlzcGxheScpLDEpOw0KICAgICAgICAgICAgICAgICAgICBmb3IodmFyIGs9MDtrPHJlbGFmcm9tcy5sZW5ndGg7aysrKXsNCiAgICAgICAgICAgICAgICAgICAgICAgIHZhciBkPXJlbGFmcm9tc1trXTsNCiAgICAgICAgICAgICAgICAgICAgICAgIGV4dHJhUmVsYVtkXS5pc0M9dHJ1ZTsNCiAgICAgICAgICAgICAgICAgICAgfQ0KICAgICAgICAgICAgICAgICAgICBiLnJlbGFmcm9tLmRpc3BsYXkgPSBzaG93Ow0KICAgICAgICAgICAgICAgIH0NCiAgICAgICAgICAgIH0NCiAgICAgICAgICAgIGlmIChiLnJlbGF0byYmIWMpew0KICAgICAgICAgICAgICAgIGlmKGIucmVsYXRvLmRpc3BsYXkhPT0gc2hvdyl7DQogICAgICAgICAgICAgICAgICAgIHZhciByZWxhdG9zPU9iamVjdC5rZXlzKGIucmVsYXRvKTsNCiAgICAgICAgICAgICAgICAgICAgcmVsYXRvcy5zcGxpY2UocmVsYXRvcy5pbmRleE9mKCdkaXNwbGF5JyksMSk7DQogICAgICAgICAgICAgICAgICAgIGZvcih2YXIgaz0wO2s8cmVsYXRvcy5sZW5ndGg7aysrKXsNCiAgICAgICAgICAgICAgICAgICAgICAgIHZhciBkPXJlbGF0b3Nba107DQogICAgICAgICAgICAgICAgICAgICAgICBleHRyYVJlbGFbZF0uaXNDPXRydWU7DQogICAgICAgICAgICAgICAgICAgIH0NCiAgICAgICAgICAgICAgICAgICAgYi5yZWxhdG8uZGlzcGxheSA9IHNob3c7DQogICAgICAgICAgICAgICAgfQ0KICAgICAgICAgICAgfQ0KICAgICAgICAgICAgaWYgKGMpIHsNCiAgICAgICAgICAgICAgICBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKCJnW2VkXFw6dG9ndG9waWNpZD0nIiArIGEgKyAiJ10iKS5zdHlsZS5kaXNwbGF5ID0gc2hvdzsNCiAgICAgICAgICAgICAgICBpZiAoYyA9PT0gJ21pbnVzJykgew0KICAgICAgICAgICAgICAgICAgICB1dGQoYixhLHNob3cpDQogICAgICAgICAgICAgICAgfQ0KICAgICAgICAgICAgICAgIGlmICgoYi5jYWxsfHxiLmJvdW5kYXJ5fHxiLnN1bW1hcnkpJiZjPT09J3BsdXMnKSB7DQogICAgICAgICAgICAgICAgICAgIHV0ZChiLGEsc2hvdyx0cnVlKQ0KICAgICAgICAgICAgICAgIH0NCiAgICAgICAgICAgIH0NCiAgICAgICAgICAgIGlmIChiLmNhbGwmJiFjKSB7DQogICAgICAgICAgICAgICAgdXRkKGIsYSxzaG93LHRydWUpDQogICAgICAgICAgICB9DQogICAgICAgICAgICBpZiAoYi5zdW1tYXJ5JiYhYykgew0KICAgICAgICAgICAgICAgIHV0ZChiLGEsc2hvdykNCiAgICAgICAgICAgIH0NCiAgICAgICAgICAgIGlmIChiLmJvdW5kYXJ5JiYhYykgew0KICAgICAgICAgICAgICAgIHV0ZChiLGEsc2hvdykNCiAgICAgICAgICAgIH0NCiAgICAgICAgfQ0KICAgIH0NCn0NCg0KZnVuY3Rpb24gZXh0cmFSZWxhRmluKCkgew0KICAgIHZhciBleHRyYWtleXM9T2JqZWN0LmtleXMoZXh0cmFSZWxhKTsNCiAgICBmb3IodmFyIGk9MDtpPGV4dHJha2V5cy5sZW5ndGg7aSsrKXsNCiAgICAgICAgdmFyIGV4dHJhT2JqPWV4dHJhUmVsYVtleHRyYWtleXNbaV1dOw0KICAgICAgICBpZihleHRyYU9iai5pc0MgPT09IHRydWUpew0KICAgICAgICAgICAgdmFyIGZzaG93PWRvY3VtZW50LmdldEVsZW1lbnRCeUlkKGV4dHJhT2JqLmZyb21pZCkuc3R5bGUuZGlzcGxheSAhPT0nbm9uZSc/IHRydWU6IGZhbHNlOw0KICAgICAgICAgICAgdmFyIHRzaG93PWRvY3VtZW50LmdldEVsZW1lbnRCeUlkKGV4dHJhT2JqLnRvaWQpLnN0eWxlLmRpc3BsYXkgIT09J25vbmUnPyB0cnVlOiBmYWxzZTsNCiAgICAgICAgICAgIGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKGV4dHJhT2JqLmlkKS5zdHlsZS5kaXNwbGF5PWZzaG93ICYmIHRzaG93PyAnYmxvY2snOiAnbm9uZSc7DQogICAgICAgICAgICBleHRyYVJlbGFbZXh0cmFrZXlzW2ldXS5pc0MgPSBmYWxzZTsNCiAgICAgICAgfQ0KICAgIH0NCn0='))</script>
+  </body>
+</html>
