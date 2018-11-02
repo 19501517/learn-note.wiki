@@ -6,4 +6,4 @@
 * [java内存模型](java_memory_model)
 * [volatile关键字详解](volatile)
 # 读书收获
-* [Head First 设计模式](head_first_understanding)
+* [设计模式体会(Head First 设计模式)](design_pattern_understanding)
