@@ -5,3 +5,5 @@
 * [并发编程问题](concurrent_programming)
 * [java内存模型](java_memory_model)
 * [volatile关键字详解](volatile)
+# 读书收获
+* [Head First 设计模式](head_first_understanding)
