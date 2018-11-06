@@ -82,3 +82,5 @@ private static int num;
           }
 ```
 可以看到，如果是volatile，会调用对应的带release开头的方法，并且在执行最后，会执行```OrderAccess::storeload();```这一行代码，也就是在每一次的volatile写之后插入一个storeload屏障。
+
+[扩展阅读](https://www.hollischuang.com/archives/2673)
