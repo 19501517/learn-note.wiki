@@ -4,12 +4,12 @@
 ### 策略模式
 策略模式定义了算法族，分别封装起来，让他们之间可以相互替换。
 
-![策略模式类图](image\design_pattern\stratgy_pattern.jpg)
+![策略模式类图](image/design_pattern/stratgy_pattern.jpg)
 
 
 ### 观察者模式（监听器模式）
 在对象之间定义<b>一对多</b>的依赖（注意：这种依赖并没有先后次序关系），这样一来，当主体对象发生改变，依赖他的对象都能收到通知，并且自动更新。
-![观察者模式类图](image\design_pattern\observer_pattern.jpg)
+![观察者模式类图](image/design_pattern/observer_pattern.jpg)
 
 
 ### 装饰者模式
@@ -19,4 +19,4 @@
 
 装饰者模式个人觉得有两个缺点，一个是下一个装饰者持有上一个装饰者，最前面一个装饰者持有者被装饰者，这种链式持有不小心处理没有释放的话，容易导致OOM。另外一个缺点是对新手不友好，新手分不清一个对象是装饰者还是被装饰者，容易在一个接受被装饰者的地方传了装饰者，导致异常。例如书里面的咖啡例子，如果客人需要一杯加了糖的咖啡，系统错误返回了糖（糖和咖啡都继承自饮料，所以返回的糖在客户看来也是饮料）这个装饰者，那么客人无法享用咖啡。
 
- ![装饰者模式类图、流程示意图](image\design_pattern\decorator_pattern.jpg)
+ ![装饰者模式类图、流程示意图](image/design_pattern/decorator_pattern.jpg)
