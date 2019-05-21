@@ -1,4 +1,4 @@
-# 介绍git svn
+# 简单介绍利用官方git svn插件迁移svn仓库
 ## 简介
 git svn是一个把代码从svn仓库迁移到git仓库的工具，官方的使用文档参考[Git - 迁移到Git](https://git-scm.com/book/zh/v1/Git-%E4%B8%8E%E5%85%B6%E4%BB%96%E7%B3%BB%E7%BB%9F-%E8%BF%81%E7%A7%BB%E5%88%B0-Git)，本文中对几个具体的步骤进行提炼。
 
